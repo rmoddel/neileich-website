@@ -54,6 +54,14 @@ function BannerSection({ section, selected, onSelect }) {
   </section>
 }
 
+function OtherNotices({ section, selected, onSelect }) {
+  if (!section) return null
+  return <section className="atc-other-notices" aria-label="Other Notices">
+    <h2 className="atc-section-heading">Other Notices</h2>
+    {section.entries.length ? <div className="atc-other-notices-items">{section.entries.map((entry, index) => <Announcement key={entry.id || index} entry={entry} selected={selected} onSelect={onSelect} />)}</div> : <div className="atc-empty-section" />}
+  </section>
+}
+
 function Footer({ entries, selected, onSelect }) {
   if (!entries.length) return null
   return <footer className="atc-footer">{entries.map((entry, index) => <div key={entry.id || index} className={`atc-footer-item ${selected === entry ? 'is-selected' : ''}`} dir="auto" {...selectable(entry, onSelect)}>
@@ -68,7 +76,7 @@ const blockHeight = node => node?.getBoundingClientRect().height || 0
 // (a band cannot split across columns or pages, so a very long Mazel Tovs list must flow instead).
 function arrangements(sections) {
   const byName = name => sections.find(section => section.name === name)
-  const rest = sections.filter(section => !bannerOrder.includes(section.name))
+  const rest = sections.filter(section => !bannerOrder.includes(section.name) && section.name !== 'Other Notices')
   const [lead, ...others] = bannerOrder.map(byName).filter(Boolean)
   return [
     { banners: [lead, ...others].filter(Boolean), regular: rest },
@@ -79,6 +87,7 @@ function arrangements(sections) {
 export default function AtcNewsletter({ issue, entries, selected, onSelect }) {
   const sections = useMemo(() => assembleSections(entries, issue.categories), [entries, issue.categories])
   const footer = useMemo(() => assembleFooter(entries), [entries])
+  const otherNotices = sections.find(section => section.name === 'Other Notices')
   const options = useMemo(() => arrangements(sections), [sections])
   // Every section that might print in a column; all are measured for each font size.
   const columnCandidates = options.at(-1).regular
@@ -108,17 +117,19 @@ export default function AtcNewsletter({ issue, entries, selected, onSelect }) {
         measure.style.setProperty('--atc-copy-size', `${size}pt`)
         const bannerHeight = option.banners.reduce((sum, section) => sum + blockHeight(measure.querySelector(`[data-measure-banner="${CSS.escape(section.name)}"]`)), 0)
         const footerHeight = blockHeight(measure.querySelector('[data-measure-footer]'))
+        const noticesHeight = blockHeight(measure.querySelector('[data-measure-other-notices]'))
+        const bottomHeight = footerHeight + noticesHeight
         const heights = Object.fromEntries([...measure.querySelectorAll('[data-measure-key]')].map(node => [node.dataset.measureKey, Math.ceil(blockHeight(node))]))
         const pageOne = baseOne - bannerHeight - SAFETY_PX - slackPx
         const continuation = baseTwo - SAFETY_PX - slackPx
         // The footer prints on the last page: try a single page first, then two pages.
-        let capacities = [pageOne - footerHeight]
+        let capacities = [pageOne - bottomHeight]
         let packed = packSections(option.regular, heights, capacities)
         if (!fits(packed, 1)) {
-          capacities = [pageOne, continuation - footerHeight]
+          capacities = [pageOne, continuation - bottomHeight]
           packed = packSections(option.regular, heights, capacities)
         }
-        if (bannerHeight + footerHeight > baseOne - 40) packed.unfit.push(...option.banners.flatMap(section => section.entries))
+        if (bannerHeight + bottomHeight > baseOne - 40) packed.unfit.push(...option.banners.flatMap(section => section.entries))
         best = { ...option, fontSize: size, columns: packed.columns, unfit: packed.unfit, heights, capacities }
         if (fits(best)) break search
       }
@@ -136,7 +147,7 @@ export default function AtcNewsletter({ issue, entries, selected, onSelect }) {
     // Layout is measured from the actual DOM and must update before the preview paints.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLayout({ sections, banners: best.banners, regular: best.regular, fontSize: best.fontSize, columns: best.columns, unfit: best.unfit })
-  }, [sections, options, footer, fontRevision, shabbos, slack])
+  }, [sections, options, footer, otherNotices, fontRevision, shabbos, slack])
 
   // Page-break guard: after layout, verify no column runs past the bottom of its page.
   // If one does (font fallback, rounding, wrapped "continued" headings...), re-pack with less room.
@@ -177,12 +188,14 @@ export default function AtcNewsletter({ issue, entries, selected, onSelect }) {
             return <Announcement key={`${index}-e`} entry={section.entries[block.entryIndex]} selected={selected} onSelect={onSelect} />
           })}</div>)}
         </div>
+        {page === pages.length - 1 && <OtherNotices section={otherNotices} selected={selected} onSelect={onSelect} />}
         {page === pages.length - 1 && <Footer entries={footer} selected={selected} onSelect={onSelect} />}
       </div>)}
       <div className="atc-page atc-probe" aria-hidden="true"><Masthead first shabbos={shabbos} onLoad={refresh} /><div className="atc-page-columns" ref={probeOneRef} /></div>
       <div className="atc-page atc-probe" aria-hidden="true"><Masthead first={false} onLoad={refresh} /><div className="atc-page-columns" ref={probeTwoRef} /></div>
       <div className="atc-measure" ref={measureRef} aria-hidden="true">
         {options[0].banners.map(section => <div key={section.name} data-measure-banner={section.name}><BannerSection section={section} /></div>)}
+        {otherNotices && <div data-measure-other-notices><OtherNotices section={otherNotices} /></div>}
         {footer.length > 0 && <div data-measure-footer><Footer entries={footer} /></div>}
         {/* Measured in the narrower (left) column so every block's height is a safe upper bound. */}
         <div className="atc-page-columns"><div className="atc-column" /><div className="atc-column">

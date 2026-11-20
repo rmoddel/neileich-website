@@ -72,3 +72,8 @@
   .atc-newsletter .atc-announcement, .atc-newsletter .atc-footer-item { cursor: auto; }
   .atc-newsletter .atc-announcement:hover,.atc-newsletter .atc-announcement.is-selected,.atc-newsletter .atc-footer-item:hover,.atc-newsletter .atc-footer-item.is-selected { background: none; }
 }
+
+/* Full-width Other Notices band below both newsletter columns. */
+.atc-newsletter .atc-other-notices { flex: none; width: 100%; margin-top: 6pt; direction: ltr; }
+.atc-newsletter .atc-other-notices-items { columns: 2; column-gap: .22in; column-rule: 1px solid #d6dce2; }
+.atc-newsletter .atc-other-notices-items > * { break-inside: avoid; }
