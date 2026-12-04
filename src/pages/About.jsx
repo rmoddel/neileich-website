@@ -1,48 +1,25 @@
 import { Link } from 'react-router-dom'
-import './About.css'
+import { MarketingIntro } from './MarketingPages'
 
-function About() {
+export default function About() {
   return (
-    <div className="about-page section">
-      <div className="container">
-        <h1>Our Mission</h1>
-
-        <div className="about-content">
-          <p className="about-tagline">
-            Building belonging. Thriving children. Strong Kehila.
-          </p>
-
-          <p className="about-hebrew">נלך (Neileich)</p>
-
-          <div className="mission-statement">
-            <p>
-              Neileich is dedicated to nurturing the youth and strengthening the families
-              of the Lakewood Commons community. Our mission is to maintain a supportive
-              community ecosystem through structured nightly Torah learning programs,
-              wholesome youth recreation, and essential family chessed initiatives.
-            </p>
-            <p>
-              We are committed to fostering personal growth, communal connection, and
-              critical family support to ensure a vibrant, resilient future where every
-              child can thrive.
-            </p>
-          </div>
-
-          <div className="nonprofit-info">
-            <p>
-              Neileich is a proud project of Bais Medrash of Lakewood Commons, a registered
-              501(c)(3) organization. EIN: 26-4527675.
-            </p>
+    <div className="marketing">
+      <MarketingIntro label="Our mission" title="Every child has a place in the kehila.">
+        Neileich brings children and families together through Torah learning, chessed, recreation, and mentorship rooted in the neighborhood shul.
+      </MarketingIntro>
+      <section className="marketing-section">
+        <div className="container marketing-reading">
+          <h2>How Neileich began</h2>
+          <p>Rav Aryeh Sherwinter shlit”a founded Neileich in Lakewood Commons under the guidance and with the bracha of Hagaon Harav Reuvain Feinstein shlit”a. The initiative began with Binareinu Night Seder and grew to include Shabbos and Yom Tov programs, girls’ chessed, neighborhood libraries, trips, and mentorship.</p>
+          <h2>What children find here</h2>
+          <p>A familiar place to spend an evening. Rebbeim who greet them by name. Opportunities to help others and friendships that grow through learning together. As children get older, those relationships can give them someone to turn to for guidance about yeshiva, work, and other decisions.</p>
+          <p>Neileich is a project of Bais Medrash of Lakewood Commons, a registered 501(c)(3) organization. EIN 26-4527675.</p>
+          <div className="marketing-actions">
+            <Link to="/programs" className="marketing-button">Explore our programs</Link>
+            <Link to="/communities" className="marketing-text-link">See our communities <span aria-hidden="true">→</span></Link>
           </div>
         </div>
-
-        <div className="about-footer">
-          <Link to="/" className="btn btn-secondary">Return Home</Link>
-          <Link to="/contact" className="btn btn-primary">Contact Us</Link>
-        </div>
-      </div>
+      </section>
     </div>
   )
 }
-
-export default About

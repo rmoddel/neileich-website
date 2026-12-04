@@ -4,21 +4,37 @@ import './Header.css'
 
 function Header() {
   const [openMenu, setOpenMenu] = useState(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const closeNavigation = () => {
+    setMobileOpen(false)
+    setOpenMenu(null)
+  }
   const toggleMenu = (menu) => setOpenMenu((currentMenu) => (currentMenu === menu ? null : menu))
 
   return (
     <header className="header">
       <div className="container header-content">
-        <Link to="/" className="logo" onClick={() => setOpenMenu(null)}>
+        <Link to="/" className="logo" onClick={closeNavigation}>
           <img src="/logo-english.png" alt="Neileich Lakewood Commons" className="logo-image" />
         </Link>
-        <nav className="nav" aria-label="Main navigation">
-          <Link to="/" onClick={() => setOpenMenu(null)}>Home</Link>
-          <Link to="/about" onClick={() => setOpenMenu(null)}>Our Mission</Link>
-          <Link to="/programs" onClick={() => setOpenMenu(null)}>Our Programs</Link>
-          <Link to="/around-the-commons" onClick={() => setOpenMenu(null)}>ATC Newsletter</Link>
-          <Link to="/parnas-hayom" onClick={() => setOpenMenu(null)}>Parnas Hayom</Link>
-          <Link to="/contact" onClick={() => setOpenMenu(null)}>Contact</Link>
+        <button
+          type="button"
+          className="mobile-nav-toggle"
+          aria-controls="main-navigation"
+          aria-expanded={mobileOpen}
+          onClick={() => mobileOpen ? closeNavigation() : setMobileOpen(true)}
+        >
+          {mobileOpen ? 'Close menu' : 'Menu'}
+        </button>
+        <nav id="main-navigation" className={mobileOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
+          <Link to="/about" onClick={closeNavigation}>Our Mission</Link>
+          <Link to="/programs" onClick={closeNavigation}>Programs</Link>
+          <Link to="/communities" onClick={closeNavigation}>Communities</Link>
+          <Link to="/legacy" onClick={closeNavigation}>Legacy</Link>
+          <Link to="/stories" onClick={closeNavigation}>Stories</Link>
+          <Link to="/around-the-commons" onClick={closeNavigation}>ATC Newsletter</Link>
+          <Link to="/parnas-hayom" onClick={closeNavigation}>Parnas Hayom</Link>
+          <Link to="/contact" onClick={closeNavigation}>Contact</Link>
           <div className="nav-menu donate-menu">
             <button type="button" className="header-donate-button" aria-expanded={openMenu === 'donate'} aria-controls="donate-menu" onClick={() => toggleMenu('donate')}>
               Donate Now

@@ -27,7 +27,12 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xl);
+  gap: clamp(.6rem, 1.35vw, 1.3rem);
+  font-size: .92rem;
+}
+
+.mobile-nav-toggle {
+  display: none;
 }
 
 .nav a,
@@ -311,22 +316,46 @@
   color: #22324a;
 }
 
-@media (max-width: 1000px) { .nav { gap: var(--spacing-md); } }
-
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .header-content {
-    flex-direction: column;
-    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
   }
 
   .logo-image {
-    height: 50px;
+    height: 48px;
+  }
+
+  .mobile-nav-toggle {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-primary-dark);
+    cursor: pointer;
+    display: block;
+    font: inherit;
+    font-weight: 650;
+    min-height: 44px;
+    padding: .45rem .75rem;
   }
 
   .nav {
-    flex-wrap: wrap;
-    gap: var(--spacing-md);
-    justify-content: center;
+    align-items: stretch;
+    display: none;
+    flex-direction: column;
+    gap: .3rem;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    padding-bottom: .5rem;
+    width: 100%;
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .nav > a {
+    padding: .55rem 0;
   }
 
   .programs-menu {
@@ -344,14 +373,9 @@
   .donate-menu { position: static; }
 
   .header-donate-options {
-    left: 1rem;
     margin-top: var(--spacing-sm);
-    max-height: calc(100vh - 9rem);
-    overflow-y: auto;
-    position: fixed;
-    right: 1rem;
-    top: auto;
-    width: auto;
+    position: static;
+    width: 100%;
   }
 
   .header-donate-option {

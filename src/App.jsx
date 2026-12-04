@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import RouteMeta from './components/RouteMeta'
 import Home from './pages/Home'
 import About from './pages/About'
+import { Communities, Legacy, Stories } from './pages/MarketingPages'
 import Contact from './pages/Contact'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
@@ -21,11 +22,15 @@ function App() {
   return (
     <div className="app">
       <RouteMeta />
+      <a className="skip-to-content" href="#main-content">Skip to content</a>
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/communities" element={<Communities />} />
+          <Route path="/legacy" element={<Legacy />} />
+          <Route path="/stories" element={<Stories />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />

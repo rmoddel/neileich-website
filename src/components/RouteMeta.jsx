@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 const siteUrl = 'https://neileich.org'
 const defaultMeta = {
   title: 'Neileich Lakewood Commons | Youth Programs and Community Support',
-  description: 'Neileich strengthens the Lakewood Commons community with youth Torah learning, wholesome recreation, family support, chessed programs, and community connection.',
+  description: 'Neileich helps children and families in Lakewood build lasting connections through Torah learning, chessed, recreation, and mentorship.',
 }
 
 const routeMeta = {
@@ -12,6 +12,18 @@ const routeMeta = {
   '/about': {
     title: 'Our Mission | Neileich Lakewood Commons',
     description: 'Learn how Neileich nurtures youth, strengthens families, and builds belonging in the Lakewood Commons community.',
+  },
+  '/communities': {
+    title: 'Our Communities | Neileich',
+    description: 'Find Neileich in Lakewood Commons, Hearthstone, Prospect Vine, and Brookwood 3.',
+  },
+  '/legacy': {
+    title: 'Legacy Giving | Neileich',
+    description: 'Learn about the Frumit Rennert Legacy Youth Fund and Neileich’s memorial dedications.',
+  },
+  '/stories': {
+    title: 'No Kid Left Behind | Neileich',
+    description: 'Read about the everyday ways Neileich helps every child find a place in the kehila.',
   },
   '/programs': {
     title: 'Programs | Neileich Lakewood Commons',
@@ -53,7 +65,7 @@ function setMetaAttribute(selector, attribute, value) {
 }
 
 export default function RouteMeta() {
-  const { pathname } = useLocation()
+  const { hash, pathname } = useLocation()
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '')
   const meta = routeMeta[normalizedPathname] || defaultMeta
   const canonicalUrl = `${siteUrl}${normalizedPathname === '/' ? '/' : normalizedPathname}`
@@ -68,6 +80,15 @@ export default function RouteMeta() {
     setMetaAttribute('meta[name="twitter:title"]', 'content', meta.title)
     setMetaAttribute('meta[name="twitter:description"]', 'content', meta.description)
   }, [canonicalUrl, meta.description, meta.title])
+
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) {
+      target.scrollIntoView()
+    } else if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [hash, pathname])
 
   return null
 }

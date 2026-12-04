@@ -12,7 +12,7 @@ function Footer() {
             <span className="footer-logo">נלך</span>
             <span className="footer-name">Neileich Lakewood Commons</span>
           </div>
-          <p className="footer-tagline">Building belonging. Thriving children. Strong Kehila.</p>
+          <p className="footer-tagline">Building belonging. Strengthening the kehila.</p>
           <p className="footer-legal-identity">
             Neileich is a project of Bais Medrash of Lakewood Commons, a registered 501(c)(3) organization. EIN: 26-4527675. Contact: info@neileich.org
           </p>
@@ -24,6 +24,10 @@ function Footer() {
             <Link to="/">Home</Link>
             <Link to="/about">Our Mission</Link>
             <Link to="/programs">Programs</Link>
+            <Link to="/communities">Communities</Link>
+            <Link to="/legacy">Legacy Giving</Link>
+            <Link to="/stories">No Kid Left Behind</Link>
+            <Link to="/around-the-commons">ATC Newsletter</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/parnas-hayom">Parnas Hayom</Link>
             <Link to="/donate">Donate</Link>
