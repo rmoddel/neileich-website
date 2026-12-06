@@ -316,7 +316,7 @@
   color: #22324a;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .header-content {
     flex-wrap: wrap;
     gap: .5rem 1rem;

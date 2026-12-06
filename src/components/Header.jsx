@@ -33,6 +33,7 @@ function Header() {
           <Link to="/communities" onClick={closeNavigation}>Communities</Link>
           <Link to="/legacy" onClick={closeNavigation}>Legacy</Link>
           <Link to="/stories" onClick={closeNavigation}>Stories</Link>
+          <Link to="/gallery" onClick={closeNavigation}>Gallery</Link>
           <Link to="/around-the-commons" onClick={closeNavigation}>ATC Newsletter</Link>
           <Link to="/parnas-hayom" onClick={closeNavigation}>Parnas Hayom</Link>
           <Link to="/contact" onClick={closeNavigation}>Contact</Link>

@@ -14,15 +14,18 @@ export function MarketingIntro({ label, title, children }) {
   )
 }
 
-export function CommunityList() {
+export function CommunityList({ showPhotos = false }) {
   return (
-    <ul className="marketing-community-grid">
-      {communities.map(({ name, description, address, rabbi }) => (
+    <ul className={showPhotos ? 'marketing-community-grid marketing-community-photos' : 'marketing-community-grid'}>
+      {communities.map(({ name, description, address, rabbi, image }) => (
         <li key={name}>
-          <p>{description}</p>
-          <h3>{name}</h3>
-          {rabbi && <p>{rabbi}</p>}
-          {address && <address>{address}</address>}
+          {showPhotos && <img src={image} alt="" width="640" height="400" loading="lazy" />}
+          <div>
+            <p>{description}</p>
+            <h3>{name}</h3>
+            {rabbi && <p>{rabbi}</p>}
+            {address && <address>{address}</address>}
+          </div>
         </li>
       ))}
     </ul>
@@ -38,7 +41,8 @@ export function Communities() {
       <section className="marketing-section">
         <div className="container">
           <h2>Find your community</h2>
-          <CommunityList />
+          <p className="marketing-lead">Illustrative images are shown while community photos are being collected.</p>
+          <CommunityList showPhotos />
           <Link className="marketing-text-link" to="/contact">Ask about local programs <span aria-hidden="true">→</span></Link>
         </div>
       </section>

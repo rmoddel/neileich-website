@@ -3,9 +3,9 @@ import { CommunityList } from './MarketingPages'
 import './Marketing.css'
 
 const programHighlights = [
-  { title: 'Torah learning', text: 'Night Seder, Shabbos learning, and siyumim give boys a place to grow in Torah with Rebbeim and friends.', image: '/programs/chavrusa.jpg' },
-  { title: 'Activities and friendships', text: 'Libraries, trips, sports, and Yom Tov programs bring children together outside of school.', image: '/programs/basketball.jpg' },
-  { title: 'Chessed and support', text: 'Girls help local families through Hearts & Palms. Mentors help young people navigate decisions about yeshiva and work.', image: '/programs/rav-and-bochurim.jpg' },
+  { title: 'Torah learning', text: 'Night Seder, Shabbos learning, and siyumim give boys a place to grow in Torah with Rebbeim and friends.' },
+  { title: 'Activities and friendships', text: 'Libraries, trips, sports, and Yom Tov programs bring children together outside of school.' },
+  { title: 'Chessed and support', text: 'Girls help local families through Hearts & Palms. Mentors help young people navigate decisions about yeshiva and work.' },
 ]
 
 export default function Home() {
@@ -45,13 +45,15 @@ export default function Home() {
           <div className="marketing-program-grid">
             {programHighlights.map((program) => (
               <article className="marketing-program" key={program.title}>
-                <img src={program.image} alt="" loading="lazy" />
                 <h3>{program.title}</h3>
                 <p>{program.text}</p>
               </article>
             ))}
           </div>
-          <Link to="/programs" className="marketing-text-link">View all programs <span aria-hidden="true">→</span></Link>
+          <div className="marketing-actions">
+            <Link to="/programs" className="marketing-text-link">View all programs <span aria-hidden="true">→</span></Link>
+            <Link to="/gallery" className="marketing-text-link">View the photo gallery <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
       </section>
       <section className="marketing-section">

@@ -5,6 +5,7 @@ import RouteMeta from './components/RouteMeta'
 import Home from './pages/Home'
 import About from './pages/About'
 import { Communities, Legacy, Stories } from './pages/MarketingPages'
+import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
@@ -29,6 +30,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/communities" element={<Communities />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/legacy" element={<Legacy />} />
           <Route path="/stories" element={<Stories />} />
           <Route path="/contact" element={<Contact />} />

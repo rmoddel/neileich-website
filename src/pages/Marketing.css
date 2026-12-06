@@ -117,8 +117,7 @@
   overflow: hidden;
 }
 
-.marketing-hero-photo img,
-.marketing-program img {
+.marketing-hero-photo img {
   height: 100%;
   object-fit: cover;
   width: 100%;
@@ -211,11 +210,27 @@
   padding: 1.15rem .4rem .7rem 0;
 }
 
-.marketing-program img {
-  aspect-ratio: 16 / 10;
-  border-radius: 3px;
+.marketing-community-photos {
+  gap: 1.25rem;
+}
+
+.marketing-community-photos li {
+  background: #fff;
+  border: 1px solid var(--marketing-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.marketing-community-photos img {
+  aspect-ratio: 8 / 5;
   height: auto;
-  margin-bottom: 1rem;
+  object-fit: cover;
+  width: 100%;
+}
+
+.marketing-community-photos li > div {
+  padding: .9rem 1rem 1.1rem;
 }
 
 .marketing-program h3 + p,
@@ -293,8 +308,10 @@
   .marketing-split {
     gap: 1rem;
   }
+}
 
-  .marketing-program img {
-    aspect-ratio: 16 / 8;
+@media (min-width: 1100px) {
+  .marketing-community-photos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

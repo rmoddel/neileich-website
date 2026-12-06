@@ -17,6 +17,10 @@ const routeMeta = {
     title: 'Our Communities | Neileich',
     description: 'Find your Neileich community. Explore the neighborhoods bringing Torah learning, chessed, and youth programs close to home.',
   },
+  '/gallery': {
+    title: 'Photo Gallery | Neileich',
+    description: 'See Neileich in action through photos of Torah learning, recreation, and time with the Rav.',
+  },
   '/legacy': {
     title: 'Legacy Giving | Neileich',
     description: 'Learn about the Frumit Rennert Legacy Youth Fund and Neileich’s memorial dedications.',

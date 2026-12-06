@@ -25,6 +25,7 @@ function Footer() {
             <Link to="/about">Our Mission</Link>
             <Link to="/programs">Programs</Link>
             <Link to="/communities">Communities</Link>
+            <Link to="/gallery">Photo Gallery</Link>
             <Link to="/legacy">Legacy Giving</Link>
             <Link to="/stories">No Kid Left Behind</Link>
             <Link to="/around-the-commons">ATC Newsletter</Link>
