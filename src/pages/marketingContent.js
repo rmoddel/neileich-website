@@ -1,13 +1,18 @@
 export const communities = [
+  { name: 'Hearthstone', description: 'Neileich satellite community' },
+  { name: 'Prospect Vines', description: 'Neileich satellite community' },
+  { name: 'Raintree', description: 'Neileich satellite community', rabbi: 'Rabbi Naftali Katz' },
+  { name: 'Fleer', description: 'Neileich satellite community', rabbi: 'Rabbi Schmeltzer' },
+  { name: 'Brookwood 3', description: 'Neileich satellite community' },
+  { name: 'Arlington', description: 'Neileich satellite community' },
+  { name: 'Chestnut Gardens', description: 'Neileich satellite community' },
+  { name: 'Summit Ct.', description: 'Neileich satellite community' },
+  { name: 'Yesodei', description: 'Neileich satellite community' },
   {
     name: 'Lakewood Commons',
     description: 'The original Neileich community',
     address: '44 Coles Way, Lakewood, NJ 08701',
   },
-  { name: 'Hearthstone', description: 'Neileich satellite community' },
-  { name: 'Prospect Vines', description: 'Neileich satellite community' },
-  { name: 'Brookwood 3', description: 'Neileich satellite community' },
-  { name: 'Yesodei', description: 'Neileich satellite community' },
 ]
 
 export const episodes = [

@@ -17,10 +17,11 @@ export function MarketingIntro({ label, title, children }) {
 export function CommunityList() {
   return (
     <ul className="marketing-community-grid">
-      {communities.map(({ name, description, address }) => (
+      {communities.map(({ name, description, address, rabbi }) => (
         <li key={name}>
           <p>{description}</p>
           <h3>{name}</h3>
+          {rabbi && <p>{rabbi}</p>}
           {address && <address>{address}</address>}
         </li>
       ))}
@@ -32,7 +33,7 @@ export function Communities() {
   return (
     <div className="marketing">
       <MarketingIntro label="Our communities" title="Neileich, close to home.">
-        Neileich began in Lakewood Commons. Today, satellite communities are making the model their own.
+        Neileich began in Lakewood Commons. Today, {communities.length} communities bring its programs to children and families close to home.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">

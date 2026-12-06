@@ -15,7 +15,7 @@ const routeMeta = {
   },
   '/communities': {
     title: 'Our Communities | Neileich',
-    description: 'Find Neileich in Lakewood Commons, Hearthstone, Prospect Vines, Brookwood 3, and Yesodei.',
+    description: 'Find your Neileich community. Explore the neighborhoods bringing Torah learning, chessed, and youth programs close to home.',
   },
   '/legacy': {
     title: 'Legacy Giving | Neileich',
