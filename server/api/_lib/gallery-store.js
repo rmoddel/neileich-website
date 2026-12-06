@@ -1,9 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { BlobNotFoundError, BlobPreconditionFailedError, del, get, put } from '@vercel/blob'
+import { neon } from '@neondatabase/serverless'
 
-const catalogPath = 'neileich-gallery/catalog.json'
-const privateRead = { access: 'private', useCache: false }
-const privateWrite = { access: 'private', addRandomSuffix: false }
 const maxImageBytes = 2_500_000
 
 export class GalleryError extends Error {
@@ -31,39 +28,47 @@ function photoBytes({ image, contentType }) {
   return bytes
 }
 
-export function createGalleryStore({ read = get, write = put, remove = del } = {}) {
-  async function readPrivate(path) {
+const photoId = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i
+
+async function initializeGallery(sql) {
+  await sql.transaction([
+    sql`select pg_advisory_xact_lock(825241719)`,
+    sql`create table if not exists neileich_gallery_photos (
+      id uuid primary key,
+      title text not null,
+      alt text not null,
+      width integer not null,
+      height integer not null,
+      content_type text not null check (content_type in ('image/jpeg', 'image/webp')),
+      bytes bytea not null,
+      sha256 text not null unique,
+      uploaded_by text not null,
+      created_at timestamptz not null default now(),
+      published_at timestamptz
+    )`,
+  ])
+}
+
+export function createGalleryStore({ query, initialize = initializeGallery } = {}) {
+  let client = query
+  async function withTable(run) {
+    client ??= neon(process.env.DATABASE_URL)
     try {
-      return await read(path, privateRead)
+      return await run(client)
     } catch (error) {
-      if (error instanceof BlobNotFoundError) return null
-      throw error
+      if (error.code !== '42P01') throw error
+      await initialize(client)
+      return await run(client)
     }
   }
 
-  async function catalog() {
-    const snapshot = await readPrivate(catalogPath)
-    if (!snapshot) return { photos: [], etag: null }
-    return {
-      photos: await new Response(snapshot.stream).json(),
-      etag: snapshot.blob.etag,
-    }
-  }
-
-  async function saveCatalog(photos, etag) {
-    try {
-      await write(catalogPath, JSON.stringify(photos), {
-        ...privateWrite,
-        contentType: 'application/json',
-        allowOverwrite: Boolean(etag),
-        ...(etag ? { ifMatch: etag } : {}),
-      })
-    } catch (error) {
-      if (error instanceof BlobPreconditionFailedError || (!etag && /already exists/i.test(error.message))) {
-        throw new GalleryError(409, 'The gallery changed. Refresh the list and try again.')
-      }
-      throw error
-    }
+  async function list(admin) {
+    return withTable(sql => sql`
+      select id, title, alt, width, height, published_at as "publishedAt"
+      from neileich_gallery_photos
+      where (${admin}::boolean or published_at is not null)
+      order by created_at desc, id
+    `)
   }
 
   async function addDraft({ caption, alt, width, height, contentType, image }, username) {
@@ -77,39 +82,43 @@ export function createGalleryStore({ read = get, write = put, remove = del } = {
     }
     const bytes = photoBytes({ image, contentType })
     const hash = createHash('sha256').update(bytes).digest('hex')
-    const { photos, etag } = await catalog()
-    if (photos.some(photo => photo.hash === hash)) {
-      throw new GalleryError(409, 'This image is already in Manage Photos.')
-    }
-    const id = randomUUID()
-    const path = `neileich-gallery/images/${id}.${contentType === 'image/webp' ? 'webp' : 'jpg'}`
-    const photo = { id, path, hash, contentType, title, alt: description, width, height,
-      uploadedBy: username, createdAt: new Date().toISOString(), publishedAt: null }
-    await write(path, bytes, { ...privateWrite, contentType })
     try {
-      await saveCatalog([photo, ...photos], etag)
+      const [photo] = await withTable(sql => sql`
+        insert into neileich_gallery_photos (id, title, alt, width, height, content_type, bytes, sha256, uploaded_by)
+        values (${randomUUID()}, ${title}, ${description}, ${width}, ${height}, ${contentType}, decode(${bytes.toString('base64')}, 'base64'), ${hash}, ${username})
+        returning id, title, alt, width, height, published_at as "publishedAt"
+      `)
+      return photo
     } catch (error) {
-      // A definite conflict means the row was never created. Preserve the file if a storage error makes commit status uncertain.
-      if (error instanceof GalleryError && error.status === 409) {
-        try { await remove(path) } catch (cleanupError) { console.error('Gallery draft cleanup failed', cleanupError.message) }
-      }
+      if (error.code === '23505') throw new GalleryError(409, 'This image is already in Manage Photos.')
       throw error
     }
-    return photo
   }
 
   async function setPublished(id, publish) {
     if (typeof publish !== 'boolean') throw new GalleryError(400, 'Choose whether to publish the photo.')
-    const { photos, etag } = await catalog()
-    const current = photos.find(photo => photo.id === id)
-    if (!current) throw new GalleryError(404, 'Photo not found.')
-    if (Boolean(current.publishedAt) === publish) return current
-    const updated = { ...current, publishedAt: publish ? new Date().toISOString() : null }
-    await saveCatalog(photos.map(photo => photo.id === id ? updated : photo), etag)
-    return updated
+    if (typeof id !== 'string' || !photoId.test(id)) throw new GalleryError(404, 'Photo not found.')
+    const [photo] = await withTable(sql => sql`
+      update neileich_gallery_photos
+      set published_at = case when ${publish}::boolean then coalesce(published_at, now()) else null end
+      where id = ${id}
+      returning id, title, alt, width, height, published_at as "publishedAt"
+    `)
+    if (!photo) throw new GalleryError(404, 'Photo not found.')
+    return photo
   }
 
-  return { catalog, addDraft, setPublished, readPrivate }
+  async function getImage(id, admin) {
+    if (typeof id !== 'string' || !photoId.test(id)) return null
+    const [photo] = await withTable(sql => sql`
+      select content_type as "contentType", encode(bytes, 'base64') as image
+      from neileich_gallery_photos
+      where id = ${id} and (${admin}::boolean or published_at is not null)
+    `)
+    return photo ? { contentType: photo.contentType, bytes: Buffer.from(photo.image, 'base64') } : null
+  }
+
+  return { list, addDraft, setPublished, getImage }
 }
 
 export function galleryPhoto(photo, admin = false) {

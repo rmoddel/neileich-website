@@ -3,28 +3,41 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { BlobPreconditionFailedError } from '@vercel/blob'
 import { createGalleryHandler } from '../../api/gallery.js'
 import { createGalleryStore } from '../../server/api/_lib/gallery-store.js'
 
 test('gallery drafts require administrator access and only published photos are public', async (t) => {
-  const objects = new Map()
-  let revision = 0
+  const rows = new Map()
+  let initialized = false
   const store = createGalleryStore({
-    read: async (path, options) => {
-      assert.equal(options.access, 'private')
-      const item = objects.get(path)
-      return item ? { blob: { etag: item.etag }, stream: new Response(item.body).body } : null
-    },
-    write: async (path, body, options) => {
-      assert.equal(options.access, 'private')
-      const current = objects.get(path)
-      if (current && (!options.allowOverwrite || options.ifMatch !== current.etag)) {
-        throw new BlobPreconditionFailedError()
+    initialize: async () => { initialized = true },
+    query: async (strings, ...params) => {
+      if (!initialized) throw Object.assign(new Error('Table missing'), { code: '42P01' })
+      const statement = strings.join('?').trim()
+      if (statement.startsWith('insert')) {
+        const [id, title, alt, width, height, contentType, image, hash] = params
+        if ([...rows.values()].some(row => row.hash === hash)) {
+          throw Object.assign(new Error('Duplicate'), { code: '23505' })
+        }
+        const row = { id, title, alt, width, height, contentType, image, hash, publishedAt: null }
+        rows.set(id, row)
+        return [row]
       }
-      objects.set(path, { body, etag: String(++revision) })
+      if (statement.startsWith('update')) {
+        const [publish, id] = params
+        const row = rows.get(id)
+        if (!row) return []
+        row.publishedAt = publish ? row.publishedAt || new Date().toISOString() : null
+        return [row]
+      }
+      if (statement.startsWith('select content_type')) {
+        const [id, admin] = params
+        const row = rows.get(id)
+        return row && (admin || row.publishedAt) ? [row] : []
+      }
+      const [admin] = params
+      return [...rows.values()].filter(row => admin || row.publishedAt)
     },
-    remove: async path => objects.delete(path),
   })
   const handler = createGalleryHandler({
     store,

@@ -1,5 +1,3 @@
-import { Readable } from 'node:stream'
-import { pipeline } from 'node:stream/promises'
 import { requireOrigin, requireSession } from '../server/api/_lib/newsletter-auth.js'
 import { createGalleryStore, galleryPhoto, GalleryError } from '../server/api/_lib/gallery-store.js'
 
@@ -34,17 +32,14 @@ export function createGalleryHandler({
         return res.status(200).json({ photo: galleryPhoto(photo, true) })
       }
 
-      const { photos } = await store.catalog()
-      const visible = admin ? photos : photos.filter(photo => photo.publishedAt)
       if (endpoint !== 'image') {
-        return res.status(200).json({ photos: visible.map(photo => galleryPhoto(photo, admin)) })
+        const photos = await store.list(admin)
+        return res.status(200).json({ photos: photos.map(photo => galleryPhoto(photo, admin)) })
       }
-      const photo = visible.find(entry => entry.id === id)
+      const photo = await store.getImage(id, admin)
       if (!photo) return res.status(404).end()
-      const blob = await store.readPrivate(photo.path)
-      if (!blob?.stream) return res.status(404).end()
       res.setHeader('Content-Type', photo.contentType)
-      return await pipeline(Readable.fromWeb(blob.stream), res)
+      return res.end(photo.bytes)
     } catch (error) {
       if (error instanceof GalleryError) return res.status(error.status).json({ error: error.message })
       console.error('Gallery request failed', error.message)
