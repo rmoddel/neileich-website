@@ -393,3 +393,9 @@
   }
 
 }
+
+.header-zelle-address {
+  font-size: .86rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

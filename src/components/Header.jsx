@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { zelleDonationEmail } from '../donationOptions'
 import './Header.css'
 
 function Header() {
@@ -49,6 +50,14 @@ function Header() {
                     <span className="header-donate-title">Donate by Credit Card</span>
                   </span>
                 </a>
+
+                <Link className="header-donate-option" to="/donate#zelle" onClick={closeNavigation}>
+                  <span className="header-donate-mark" aria-hidden="true">Zelle</span>
+                  <span className="header-donate-copy">
+                    <span className="header-donate-title">Donate by Zelle</span>
+                    <span className="header-zelle-address">{zelleDonationEmail}</span>
+                  </span>
+                </Link>
 
                 <section className="header-daf-section" aria-labelledby="header-daf-heading">
                   <p id="header-daf-heading" className="header-daf-heading">Give through your donor-advised fund</p>

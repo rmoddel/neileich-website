@@ -15,7 +15,7 @@ const routeMeta = {
   },
   '/communities': {
     title: 'Our Communities | Neileich',
-    description: 'Find Neileich in Lakewood Commons, Hearthstone, Prospect Vine, and Brookwood 3.',
+    description: 'Find Neileich in Lakewood Commons, Hearthstone, Prospect Vines, Brookwood 3, and Yesodei.',
   },
   '/legacy': {
     title: 'Legacy Giving | Neileich',

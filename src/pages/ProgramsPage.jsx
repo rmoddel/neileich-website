@@ -32,14 +32,13 @@ const groups = [
   {
     eyebrow: 'Girls · Chessed · Connection',
     title: 'Building confidence and community',
-    image: '/programs/basketball.jpg',
     programs: [
-      { name: 'Hearts & Palms', audience: 'Girls · 6th–10th grade', time: 'Weekly chessed', text: 'Girls offer practical help to new mothers and families with young children.', image: '/programs/basketball.jpg' },
-      { name: 'Girls’ Homework Clubs', audience: 'Girls · 1st–5th grade', time: 'Monday–Wednesday evenings', text: 'High school girls help younger girls with homework in a friendly group setting.', image: '/programs/learning-circle.jpg' },
-      { name: 'Camp after Camp', audience: 'Neighborhood girls', time: 'End-of-summer days', text: 'A professionally run day camp turns the days before school into an exciting, wholesome experience of crafts, activities, trips, and friendship.', image: '/programs/basketball.jpg' },
-      { name: 'Girls’ Production', audience: 'Girls of all ages', time: 'Chol Hamoed Succos', text: 'Girls can take part in a professionally written and directed production through acting, dance, props, costumes, or choir.', image: '/programs/rav-and-bochurim.jpg' },
-      { name: 'Bnos', audience: 'Girls · Succos–Shavuos', time: 'Every Shabbos · 2:30–3:30 PM', text: 'Girls spend Shabbos afternoons together in neighborhood homes with stories, games, contests, and nosh.', image: '/programs/basketball.jpg' },
-      { name: 'Girls’ Basketball', audience: 'Girls · 7th–8th grade and high school', time: 'Weekly', text: 'A welcoming weekly basketball program that builds friendships, encourages fitness, and creates a positive social outlet.', image: '/programs/basketball.jpg' },
+      { name: 'Hearts & Palms', audience: 'Girls · 6th–10th grade', time: 'Weekly chessed', text: 'Girls offer practical help to new mothers and families with young children.', logo: '/programs/logos/hearts-and-palms.webp' },
+      { name: 'Girls’ Homework Clubs', audience: 'Girls · 1st–5th grade', time: 'Monday–Wednesday evenings', text: 'High school girls help younger girls with homework in a friendly group setting.', logo: '/programs/logos/homework-clubs.webp' },
+      { name: 'Camp after Camp', audience: 'Neighborhood girls', time: 'End-of-summer days', text: 'A professionally run day camp turns the days before school into an exciting, wholesome experience of crafts, activities, trips, and friendship.', logo: '/programs/logos/camp-colos.webp' },
+      { name: 'Girls’ Production', audience: 'Girls of all ages', time: 'Chol Hamoed Succos', text: 'Girls can take part in a professionally written and directed production through acting, dance, props, costumes, or choir.', logo: '/programs/logos/girls-production.webp' },
+      { name: 'Bnos', audience: 'Girls · Succos–Shavuos', time: 'Every Shabbos · 2:30–3:30 PM', text: 'Girls spend Shabbos afternoons together in neighborhood homes with stories, games, contests, and nosh.', logo: '/programs/logos/bnos.webp' },
+      { name: 'Girls’ Basketball', audience: 'Girls · 7th–8th grade and high school', time: 'Weekly', text: 'A welcoming weekly basketball program that builds friendships, encourages fitness, and creates a positive social outlet.', logo: '/programs/logos/hoops.webp' },
     ],
   },
 ]
@@ -47,7 +46,13 @@ const groups = [
 function ProgramCard({ program }) {
   return (
     <article className="program-card">
-      <img src={program.image} alt="" loading="lazy" style={{ objectPosition: program.imagePosition }} />
+      <img
+        className={program.logo ? 'program-card-logo' : undefined}
+        src={program.logo ?? program.image}
+        alt=""
+        loading="lazy"
+        style={{ objectPosition: program.imagePosition }}
+      />
       <div className="program-card-body">
         <p className="program-card-audience">{program.audience}</p>
         <h3>{program.name}</h3>
@@ -72,7 +77,7 @@ export default function ProgramsPage() {
                 <p>{group.eyebrow}</p>
                 <h2>{group.title}</h2>
               </div>
-              <img src={group.image} alt="Neileich programs in action" />
+              {group.image && <img src={group.image} alt="Neileich programs in action" />}
             </header>
             <div className="program-card-grid">
               {group.programs.map((program) => <ProgramCard program={program} key={program.name} />)}

@@ -31,3 +31,13 @@
 .donate-success dl div { border-bottom: 1px solid #d7e2df; padding: .8rem 1rem; }
 .donate-success dl div:last-child { border-bottom: 0; }.donate-success dt { color: #637078; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }.donate-success dd { color: #173e48; margin: .2rem 0 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .donate-grid { grid-template-columns: 1fr; } .donate-payment { padding: 1rem; } }
+
+.donate-zelle {
+  margin: 0 auto 1.25rem;
+  scroll-margin-top: 7rem;
+}
+
+.donate-zelle .donate-zelle-address {
+  margin-top: .35rem;
+  overflow-wrap: anywhere;
+}

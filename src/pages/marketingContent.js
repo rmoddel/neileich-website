@@ -5,8 +5,9 @@ export const communities = [
     address: '44 Coles Way, Lakewood, NJ 08701',
   },
   { name: 'Hearthstone', description: 'Neileich satellite community' },
-  { name: 'Prospect Vine', description: 'Neileich satellite community' },
+  { name: 'Prospect Vines', description: 'Neileich satellite community' },
   { name: 'Brookwood 3', description: 'Neileich satellite community' },
+  { name: 'Yesodei', description: 'Neileich satellite community' },
 ]
 
 export const episodes = [

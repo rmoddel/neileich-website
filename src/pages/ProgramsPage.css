@@ -7,6 +7,13 @@
 .program-card-grid { display: grid; gap: 1.35rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .program-card { background: #fff; border: 1px solid #dbe5e3; border-radius: 14px; box-shadow: 0 6px 20px rgb(16 47 69 / 7%); min-width: 0; overflow: hidden; }
 .program-card > img { aspect-ratio: 16/8.25; display: block; object-fit: cover; width: 100%; }
+.program-card > .program-card-logo {
+  background: #fff;
+  border-bottom: 1px solid #e7eeeb;
+  height: clamp(8.25rem, 18vw, 12rem);
+  object-fit: contain;
+  padding: 1.25rem clamp(1.1rem, 4vw, 2.5rem);
+}
 .program-card-body { padding: 1.35rem; }
 .program-card h3 { color: var(--color-primary); font-size: 1.38rem; line-height: 1.12; margin: .25rem 0 .65rem; }
 .program-card p { color: var(--color-text-light); font-size: .94rem; line-height: 1.55; margin: 0; }
