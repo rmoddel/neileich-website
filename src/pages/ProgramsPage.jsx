@@ -6,27 +6,25 @@ const groups = [
   {
     eyebrow: 'Boys · Torah · Shabbos',
     title: 'Growing through Torah',
-    image: '/programs/learning-circle.jpg',
     programs: [
-      { name: 'Binareinu Night Seder', audience: 'Boys · 4th–8th grade', time: 'Sunday–Thursday · 7:30–8:00 PM', text: 'Rebbeim lead grade-level groups with time for chavrusa learning and review. Boys build friendships as they learn together.', image: '/programs/learning-circle.jpg' },
-      { name: 'Siyumim & Siyum Hashanah', audience: 'Night Seder participants', time: 'Throughout the year', text: 'Boys celebrate their accomplishments with regular Shas Mishnayos siyumim and an end-of-year siyum and seudah together with their fathers and Rebbeim.', image: '/programs/chavrusa.jpg' },
-      { name: 'The Rav’s Boys’ Programs', audience: 'Boys · 6th–8th grade', time: 'Shabbos afternoon & Motzaei Shabbos', text: 'A Shabbos-afternoon address and shiur, Motzaei Shabbos farhers, and Mishnayos Ba’al Peh give boys a meaningful and uplifting Shabbos rhythm.', image: '/programs/rav-and-bochurim.jpg' },
-      { name: '4th Grade & Leil Shavuos', audience: 'Boys · 4th–8th grade', time: 'Weekly and Yom Tov programming', text: 'Learning, chavrusos, and sports help fourth graders connect. On Leil Shavuos, every age has a thoughtfully structured night of learning.', image: '/programs/learning-circle.jpg' },
-      { name: 'Binareinu Mesivta', audience: 'Bochurim · 8th grade and up', time: 'Year-round', text: 'Masechtos Ba’al Peh and Erev Shabbos learning give older bochurim the chance to own their learning and use precious pre-Shabbos time with purpose.', image: '/programs/chavrusa.jpg' },
-      { name: 'Chaburas Shabbos', audience: 'Boys · 3rd grade and up', time: 'Shabbos morning and afternoon', text: 'Bochurim chaburos, Parsha chaburos, and Marbeh Chaim create a natural, happy path into Shabbos through learning, refreshments, and connection.', image: '/programs/rav-and-bochurim.jpg' },
+      { name: 'Binareinu Night Seder', audience: 'Boys · 4th–8th grade', time: 'Sunday–Thursday · 7:30–8:00 PM', text: 'Rebbeim lead grade-level groups with time for chavrusa learning and review. Boys build friendships as they learn together.', logo: '/programs/logos/binareinu.webp' },
+      { name: 'Siyumim & Siyum Hashanah', audience: 'Night Seder participants', time: 'Throughout the year', text: 'Boys celebrate their accomplishments with regular Shas Mishnayos siyumim and an end-of-year siyum and seudah together with their fathers and Rebbeim.' },
+      { name: 'The Rav’s Boys’ Programs', audience: 'Boys · 6th–8th grade', time: 'Shabbos afternoon & Motzaei Shabbos', text: 'A Shabbos-afternoon address and shiur, Motzaei Shabbos farhers, and Mishnayos Ba’al Peh give boys a meaningful and uplifting Shabbos rhythm.' },
+      { name: '4th Grade & Leil Shavuos', audience: 'Boys · 4th–8th grade', time: 'Weekly and Yom Tov programming', text: 'Learning, chavrusos, and sports help fourth graders connect. On Leil Shavuos, every age has a thoughtfully structured night of learning.' },
+      { name: 'Binareinu Mesivta', audience: 'Bochurim · 8th grade and up', time: 'Year-round', text: 'Masechtos Ba’al Peh and Erev Shabbos learning give older bochurim the chance to own their learning and use precious pre-Shabbos time with purpose.', logo: '/programs/logos/binareinu-mesivta.webp' },
+      { name: 'Chaburas Shabbos', audience: 'Boys · 3rd grade and up', time: 'Shabbos morning and afternoon', text: 'Bochurim chaburos, Parsha chaburos, and Marbeh Chaim create a natural, happy path into Shabbos through learning, refreshments, and connection.', logo: '/programs/logos/chaburas-shabbos.webp' },
     ],
   },
   {
     eyebrow: 'Yom Tov · Family · Community',
     title: 'Making every day count',
-    image: '/programs/rav-and-bochurim.jpg',
     programs: [
-      { name: 'Rabbi Fendel’s Programs', audience: 'Children and families', time: 'Yom Tov, winter, and summer', text: 'These school-break programs include Greater Adventure South, Chanukah and Purim events, and midwinter activities.', image: '/programs/rav-and-bochurim.jpg' },
-      { name: 'Avos U’bonim & Dor L’Dor', audience: 'Fathers and children', time: 'Seasonal', text: 'Dedicated father-and-child learning opportunities throughout the year, with shiurim, refreshments, raffles, and memorable finales.', image: '/programs/chavrusa.jpg' },
-      { name: 'Neileich Libraries', audience: 'Children and families', time: 'Weekly at neighborhood locations', text: 'Families can borrow books, comics, and USB resources from neighborhood libraries.', image: '/programs/library-brochure.jpg', imagePosition: 'center bottom' },
-      { name: 'Chol Hamoed Trips', audience: '4th grade through high school', time: 'Chol Hamoed', text: 'Rotating outings with separate boys’ and girls’ shifts, busing, and opportunities for parents to participate as chaperones.', image: '/programs/basketball.jpg' },
-      { name: 'Chanoch L’naar', audience: 'Parents', time: 'Annual Tamuz lecture series', text: 'A high-level chinuch lecture series that alternates yearly between men’s and women’s programming, featuring carefully chosen speakers.', image: '/programs/chavrusa.jpg' },
-      { name: 'Commons Comments', audience: 'The neighborhood', time: 'Weekly newsletter', text: 'A community update that keeps neighbors connected to Simchos, services, and other important local information.', image: '/programs/rav-and-bochurim.jpg' },
+      { name: 'Rabbi Fendel’s Programs', audience: 'Children and families', time: 'Yom Tov, winter, and summer', text: 'These school-break programs include Greater Adventure South, Chanukah and Purim events, and midwinter activities.' },
+      { name: 'Avos U’bonim & Dor L’Dor', audience: 'Fathers and children', time: 'Seasonal', text: 'Dedicated father-and-child learning opportunities throughout the year, with shiurim, refreshments, raffles, and memorable finales.' },
+      { name: 'Neileich Libraries', audience: 'Children and families', time: 'Weekly at neighborhood locations', text: 'Families can borrow books, comics, and USB resources from neighborhood libraries.', logo: '/programs/logos/neileich-libraries.webp' },
+      { name: 'Chol Hamoed Trips', audience: '4th grade through high school', time: 'Chol Hamoed', text: 'Rotating outings with separate boys’ and girls’ shifts, busing, and opportunities for parents to participate as chaperones.', logo: '/programs/logos/chol-hamoed.webp' },
+      { name: 'Chanoch L’naar', audience: 'Parents', time: 'Annual Tamuz lecture series', text: 'A high-level chinuch lecture series that alternates yearly between men’s and women’s programming, featuring carefully chosen speakers.', logo: '/programs/logos/chanoch-lnaar.webp' },
+      { name: 'Commons Comments', audience: 'The neighborhood', time: 'Weekly newsletter', text: 'A community update that keeps neighbors connected to Simchos, services, and other important local information.' },
     ],
   },
   {
@@ -46,13 +44,7 @@ const groups = [
 function ProgramCard({ program }) {
   return (
     <article className="program-card">
-      <img
-        className={program.logo ? 'program-card-logo' : undefined}
-        src={program.logo ?? program.image}
-        alt=""
-        loading="lazy"
-        style={{ objectPosition: program.imagePosition }}
-      />
+      {program.logo && <img className="program-card-logo" src={program.logo} alt="" loading="lazy" />}
       <div className="program-card-body">
         <p className="program-card-audience">{program.audience}</p>
         <h3>{program.name}</h3>
@@ -77,7 +69,6 @@ export default function ProgramsPage() {
                 <p>{group.eyebrow}</p>
                 <h2>{group.title}</h2>
               </div>
-              {group.image && <img src={group.image} alt="Neileich programs in action" />}
             </header>
             <div className="program-card-grid">
               {group.programs.map((program) => <ProgramCard program={program} key={program.name} />)}

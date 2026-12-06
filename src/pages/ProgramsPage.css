@@ -1,18 +1,18 @@
 .program-section { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
 .program-section-tint { background: var(--marketing-warm); }
 .program-section-heading > div > p { color: #785117; font-size: .74rem; font-weight: 750; letter-spacing: .12em; margin-bottom: .75rem; text-transform: uppercase; }
-.program-section-heading { align-items: center; display: grid; gap: 2rem; grid-template-columns: 1.3fr minmax(210px, .7fr); margin-bottom: 2.25rem; }
+.program-section-heading { margin-bottom: 2.25rem; }
 .program-section-heading h2, .programs-page-cta h2 { color: var(--color-primary); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.02; margin: 0; }
-.program-section-heading img { aspect-ratio: 16/8; border-radius: 16px; box-shadow: 0 14px 32px rgb(16 47 69 / 16%); object-fit: cover; width: 100%; }
 .program-card-grid { display: grid; gap: 1.35rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .program-card { background: #fff; border: 1px solid #dbe5e3; border-radius: 14px; box-shadow: 0 6px 20px rgb(16 47 69 / 7%); min-width: 0; overflow: hidden; }
-.program-card > img { aspect-ratio: 16/8.25; display: block; object-fit: cover; width: 100%; }
 .program-card > .program-card-logo {
   background: #fff;
   border-bottom: 1px solid #e7eeeb;
+  display: block;
   height: clamp(8.25rem, 18vw, 12rem);
   object-fit: contain;
   padding: 1.25rem clamp(1.1rem, 4vw, 2.5rem);
+  width: 100%;
 }
 .program-card-body { padding: 1.35rem; }
 .program-card h3 { color: var(--color-primary); font-size: 1.38rem; line-height: 1.12; margin: .25rem 0 .65rem; }
@@ -24,4 +24,4 @@
 .programs-page-cta p { color: #d7e4e9; font-size: 1.05rem; line-height: 1.6; margin: 1rem auto 1.6rem; max-width: 590px; }
 .programs-page-cta .btn { background: var(--color-accent-gold); color: var(--color-primary-dark); }
 @media (max-width: 900px) { .program-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .program-section-heading, .program-card-grid { grid-template-columns: 1fr; } .program-section-heading img { max-height: 180px; } .program-card-body { padding: 1.2rem; } }
+@media (max-width: 620px) { .program-card-grid { grid-template-columns: 1fr; } .program-card-body { padding: 1.2rem; } }
