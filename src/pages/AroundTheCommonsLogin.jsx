@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { MarketingIntro } from './MarketingPages'
 import './AroundTheCommonsLogin.css'
 
 export default function AroundTheCommonsLogin() {
@@ -30,20 +31,23 @@ export default function AroundTheCommonsLogin() {
     } catch (cause) { setError(cause.message) }
     finally { setLoading(false) }
   }
-  return <div className="atc-login-page">
-    <div className="atc-login-card">
-      <div className="atc-login-brand"><img src="/logo-english.png" alt="Neileich" /><span>NEWSLETTER EDITOR</span></div>
-      <h1>Around the Commons</h1>
-      <p className="atc-login-intro">Sign in to prepare and approve this week’s newsletter.</p>
+  return <div className="marketing atc-login-page">
+    <MarketingIntro label="Newsletter editor" title="Around the Commons">
+      Sign in to prepare and approve the Lakewood Commons newsletter.
+    </MarketingIntro>
+    <div className="container atc-login-shell">
+    <section className="atc-login-card" aria-labelledby="atc-sign-in">
+      <h2 id="atc-sign-in">Sign in</h2>
       {checking ? <p className="atc-login-check">Checking your session…</p> : <form onSubmit={submit}>
         <label htmlFor="atc-username">Username</label>
-        <input id="atc-username" name="username" autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} required autoFocus />
+        <input id="atc-username" name="username" autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} required />
         <label htmlFor="atc-password">Password</label>
         <div className="atc-password-field"><input id="atc-password" name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /><button type="button" onClick={() => setVisible(value => !value)} aria-label={visible ? 'Hide password' : 'Show password'}>{visible ? 'Hide' : 'Show'}</button></div>
         {error && <p className="atc-login-error" role="alert">{error}</p>}
         <button className="atc-login-submit" type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
       </form>}
       <p className="atc-login-help">Authorized Neileich administrators only.</p>
+    </section>
     </div>
   </div>
 }

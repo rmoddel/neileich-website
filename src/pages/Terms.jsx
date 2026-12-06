@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
+import { MarketingIntro } from './MarketingPages'
 import './LegalPage.css'
 
 function Terms() {
   return (
-    <div className="legal-page section">
-      <div className="container">
-        <h1>Terms and Conditions</h1>
-        <p className="last-updated">Last Updated: March 2025</p>
+    <div className="marketing legal-page">
+      <MarketingIntro title="Terms and Conditions">Last updated March 2025</MarketingIntro>
+      <div className="container marketing-section">
 
         <div className="legal-content">
           <section>

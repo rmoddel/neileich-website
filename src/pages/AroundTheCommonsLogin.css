@@ -1,1 +1,84 @@
-.atc-login-page{min-height:calc(100vh - 180px);display:grid;place-items:center;background:linear-gradient(135deg,#edf3f6,#f8f5ec);padding:48px 20px}.atc-login-card{width:min(100%,440px);background:#fff;border:1px solid #dce5eb;border-radius:14px;box-shadow:0 20px 60px #1836531c;padding:36px}.atc-login-brand{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce5eb;padding-bottom:17px;margin-bottom:24px}.atc-login-brand img{width:120px;max-height:55px;object-fit:contain}.atc-login-brand span{font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#a08246}.atc-login-card h1{font:700 30px Georgia,serif;color:#16324d;margin-bottom:8px}.atc-login-intro{font-size:14px;color:#52677a;margin-bottom:25px}.atc-login-card form label{display:block;font-size:13px;font-weight:700;color:#27435d;margin:17px 0 7px}.atc-login-card input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #aabac7;border-radius:6px;font:15px Arial,sans-serif;color:#16324d}.atc-login-card input:focus{outline:2px solid #4c7497;outline-offset:1px}.atc-password-field{position:relative}.atc-password-field input{padding-right:70px}.atc-password-field button{position:absolute;right:6px;top:5px;border:0;background:transparent;color:#254b6c;padding:8px;cursor:pointer;font-weight:700}.atc-login-submit{width:100%;min-height:46px;background:#1e3a5f;color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer;margin-top:24px}.atc-login-submit:hover{background:#15304e}.atc-login-submit:disabled{opacity:.65;cursor:wait}.atc-login-error{background:#fff1ed;border-left:3px solid #b64c32;color:#8a301d;font-size:13px;padding:9px 11px;margin-top:16px}.atc-login-help{font-size:12px;color:#788b9c;text-align:center;margin-top:22px}.atc-login-check{font-size:14px;color:#52677a}
+.atc-login-shell {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.atc-login-card {
+  border: 1px solid var(--marketing-rule);
+  border-radius: 10px;
+  margin: 0 auto;
+  max-width: 480px;
+  padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.atc-login-card h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); }
+
+.atc-login-card form label {
+  display: block;
+  font-size: .9rem;
+  font-weight: 700;
+  margin: 1rem 0 .35rem;
+}
+
+.atc-login-card input {
+  border: 1px solid #aebcbe;
+  border-radius: 5px;
+  color: var(--marketing-ink);
+  font: inherit;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  width: 100%;
+}
+
+.atc-login-card input:focus-visible {
+  outline: 2px solid #9c721e;
+  outline-offset: 2px;
+}
+
+.atc-password-field { position: relative; }
+.atc-password-field input { padding-right: 4rem; }
+
+.atc-password-field button {
+  background: transparent;
+  border: 0;
+  color: var(--marketing-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  height: 100%;
+  padding-inline: .75rem;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.atc-login-submit {
+  background: var(--marketing-ink);
+  border: 0;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  margin-top: 1.35rem;
+  min-height: 44px;
+  width: 100%;
+}
+
+.atc-login-submit:hover { background: #254e5b; }
+.atc-login-submit:disabled { cursor: wait; opacity: .65; }
+
+.atc-login-card .atc-login-error {
+  background: #fff1ed;
+  border-left: 3px solid #b64c32;
+  color: #8a301d;
+  font-size: .88rem;
+  margin-top: .85rem;
+  padding: .6rem .75rem;
+}
+
+.atc-login-help,
+.atc-login-check {
+  font-size: .875rem;
+  margin-top: 1rem;
+}

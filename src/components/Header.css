@@ -1,6 +1,6 @@
 .header {
-  background-color: var(--color-background);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--marketing-paper);
+  border-bottom: 1px solid var(--marketing-rule);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -83,10 +83,10 @@
 .program-group li { color: var(--color-text-light); font-size: var(--font-size-sm); line-height: 1.35; }
 
 .header-donate-button {
-  background: var(--color-accent-gold);
+  background: var(--marketing-ink);
   border: 0;
   border-radius: var(--border-radius);
-  color: var(--color-primary-dark);
+  color: var(--marketing-paper);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -94,7 +94,7 @@
 }
 
 .header-donate-button:hover,
-.header-donate-button:focus-visible { background: #e6b85c; }
+.header-donate-button:focus-visible { background: #254e5b; }
 
 .header-donate-options {
   display: grid;
@@ -399,3 +399,16 @@
   font-weight: 500;
   overflow-wrap: anywhere;
 }
+
+.nav > a {
+  text-underline-offset: .45em;
+}
+
+.nav > a:hover,
+.nav > a[aria-current="page"] {
+  color: var(--marketing-ink);
+  text-decoration: underline;
+  text-decoration-color: #9c721e;
+}
+
+.header-donate-button { min-height: 44px; }

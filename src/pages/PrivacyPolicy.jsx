@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
+import { MarketingIntro } from './MarketingPages'
 import './LegalPage.css'
 
 function PrivacyPolicy() {
   return (
-    <div className="legal-page section">
-      <div className="container">
-        <h1>Privacy Policy</h1>
-        <p className="last-updated">Last Updated: April 2026</p>
+    <div className="marketing legal-page">
+      <MarketingIntro title="Privacy Policy">Last updated April 2026</MarketingIntro>
+      <div className="container marketing-section">
 
         <div className="legal-content">
           <section>

@@ -1,4 +1,4 @@
-.marketing {
+:root {
   --marketing-ink: #163845;
   --marketing-muted: #46606a;
   --marketing-paper: #fffefb;
@@ -6,6 +6,9 @@
   --marketing-gold: #e8bc64;
   --marketing-rule: #d9d7ca;
   --marketing-serif: Georgia, 'Times New Roman', serif;
+}
+
+.marketing {
   background: var(--marketing-paper);
   color: var(--marketing-ink);
 }

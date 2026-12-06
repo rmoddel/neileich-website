@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { zelleDonationEmail } from '../donationOptions'
+import { MarketingIntro } from './MarketingPages'
 import './Donate.css'
 
 const money = (cents) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100)
@@ -88,9 +89,13 @@ export default function Donate() {
     })
   }
 
-  if (receipt) return <div className="donate-page"><section className="donate-success"><img src="/logo-english.png" alt="Neileich" /><p>DONATION CONFIRMED</p><h1>Thank you for your donation.</h1><strong>{money(receipt.amountCents)}</strong><dl><div><dt>Donor</dt><dd>{receipt.donorName}</dd></div><div><dt>Email</dt><dd>{receipt.donorEmail}</dd></div>{receipt.donorPhone && <div><dt>Phone</dt><dd>{receipt.donorPhone}</dd></div>}{receipt.paymentReference && <div><dt>Payment reference</dt><dd>{receipt.paymentReference}</dd></div>}</dl><span>{receipt.emailStatus === 'failed' ? 'Your donation is confirmed, but the receipt and plaque email could not be sent automatically. Please contact Neileich so we can resend it.' : 'Your receipt and donation plaque have been sent to your email.'}</span></section></div>
+  if (receipt) return <div className="marketing donate-page"><section className="donate-success"><img src="/logo-english.png" alt="Neileich" /><p>DONATION CONFIRMED</p><h1>Thank you for your donation.</h1><strong>{money(receipt.amountCents)}</strong><dl><div><dt>Donor</dt><dd>{receipt.donorName}</dd></div><div><dt>Email</dt><dd>{receipt.donorEmail}</dd></div>{receipt.donorPhone && <div><dt>Phone</dt><dd>{receipt.donorPhone}</dd></div>}{receipt.paymentReference && <div><dt>Payment reference</dt><dd>{receipt.paymentReference}</dd></div>}</dl><span>{receipt.emailStatus === 'failed' ? 'Your donation is confirmed, but the receipt and plaque email could not be sent automatically. Please contact Neileich so we can resend it.' : 'Your receipt and donation plaque have been sent to your email.'}</span></section></div>
 
-  return <div className="donate-page"><section className="donate-hero"><div className="container"><p>SUPPORT NEILEICH</p><h1>Give any amount.</h1><span>Every gift helps children and families thrive.</span></div></section><div className="container donate-shell">
+  return <div className="marketing donate-page">
+    <MarketingIntro title="Support Neileich">
+      Your gift helps sustain Torah learning, chessed, and youth programs across our communities.
+    </MarketingIntro>
+    <div className="container donate-shell">
     <section id="zelle" className="donor-advised-fund donate-zelle" aria-labelledby="zelle-heading">
       <h2 id="zelle-heading">Donate by Zelle</h2>
       <p>In your bank’s app, select Zelle and use this recipient email.</p>

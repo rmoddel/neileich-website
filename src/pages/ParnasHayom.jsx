@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HDate } from "@hebcal/core";
+import { MarketingIntro } from "./MarketingPages";
 import "./ParnasHayom.css";
 import "./ParnasHayomPreview.css";
 import "./ParnasHayomPayment.css";
@@ -665,17 +666,10 @@ export default function ParnasHayom() {
     </div>
   );
   return (
-    <div className="ph-page">
-      <section className="ph-hero">
-        <div className="container">
-          <p className="ph-kicker">PARnas Hayom</p>
-          <h1>Sponsor a day of belonging.</h1>
-          <p>
-            Choose a meaningful date, share a dedication, and make Neileich’s
-            programs possible.
-          </p>
-        </div>
-      </section>
+    <div className="marketing ph-page">
+      <MarketingIntro label="Parnas Hayom" title="Sponsor a day of belonging.">
+        Choose a meaningful date, share a dedication, and make Neileich’s programs possible.
+      </MarketingIntro>
       <div className="container ph-shell">
         {paymentState === "processing" && (
           <div className="ph-notice success">

@@ -247,7 +247,7 @@ html.ph-exporting .ph-preview {
 
 @media print {
   body { background: #fff !important; }
-  .header, .footer, .ph-hero, .ph-steps, .ph-card:not(.ph-form), .ph-form > :not(.ph-preview), .ph-print { display: none !important; }
+  .header, .footer, .ph-page > .marketing-intro, .ph-steps, .ph-card:not(.ph-form), .ph-form > :not(.ph-preview), .ph-print { display: none !important; }
   .app, main, .ph-page, .ph-shell, .ph-form { display: block !important; margin: 0 !important; padding: 0 !important; background: #fff !important; box-shadow: none !important; border: 0 !important; }
   .ph-preview { width: 8.5in !important; height: 11in !important; min-height: 0 !important; aspect-ratio: auto !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

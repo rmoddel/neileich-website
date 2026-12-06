@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { zelleDonationEmail } from '../donationOptions'
 import './Header.css'
 
@@ -28,15 +28,15 @@ function Header() {
           {mobileOpen ? 'Close menu' : 'Menu'}
         </button>
         <nav id="main-navigation" className={mobileOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
-          <Link to="/about" onClick={closeNavigation}>Our Mission</Link>
-          <Link to="/programs" onClick={closeNavigation}>Programs</Link>
-          <Link to="/communities" onClick={closeNavigation}>Communities</Link>
-          <Link to="/legacy" onClick={closeNavigation}>Legacy</Link>
-          <Link to="/stories" onClick={closeNavigation}>Stories</Link>
-          <Link to="/gallery" onClick={closeNavigation}>Gallery</Link>
-          <Link to="/around-the-commons" onClick={closeNavigation}>ATC Newsletter</Link>
-          <Link to="/parnas-hayom" onClick={closeNavigation}>Parnas Hayom</Link>
-          <Link to="/contact" onClick={closeNavigation}>Contact</Link>
+          <NavLink to="/about" onClick={closeNavigation}>Our Mission</NavLink>
+          <NavLink to="/programs" onClick={closeNavigation}>Programs</NavLink>
+          <NavLink to="/communities" onClick={closeNavigation}>Communities</NavLink>
+          <NavLink to="/legacy" onClick={closeNavigation}>Legacy</NavLink>
+          <NavLink to="/stories" onClick={closeNavigation}>Stories</NavLink>
+          <NavLink to="/gallery" onClick={closeNavigation}>Gallery</NavLink>
+          <NavLink to="/around-the-commons" onClick={closeNavigation}>ATC Newsletter</NavLink>
+          <NavLink to="/parnas-hayom" onClick={closeNavigation}>Parnas Hayom</NavLink>
+          <NavLink to="/contact" onClick={closeNavigation}>Contact</NavLink>
           <div className="nav-menu donate-menu">
             <button type="button" className="header-donate-button" aria-expanded={openMenu === 'donate'} aria-controls="donate-menu" onClick={() => toggleMenu('donate')}>
               Donate Now

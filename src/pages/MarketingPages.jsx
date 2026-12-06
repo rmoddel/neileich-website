@@ -6,7 +6,7 @@ export function MarketingIntro({ label, title, children }) {
   return (
     <header className="marketing-intro">
       <div className="container">
-        <p className="marketing-kicker">{label}</p>
+        {label && <p className="marketing-kicker">{label}</p>}
         <h1>{title}</h1>
         <p>{children}</p>
       </div>
