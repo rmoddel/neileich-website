@@ -41,6 +41,10 @@ const routeMeta = {
     title: 'Around the Commons | Neileich Lakewood Commons',
     description: 'The Around the Commons newsletter editor for authorized administrators.',
   },
+  '/around-the-commons/photos': {
+    title: 'Manage Photos | Neileich',
+    description: 'Gallery management for Neileich administrators.',
+  },
   '/around-the-commons/login': {
     title: 'Sign in to Around the Commons | Neileich',
     description: 'Administrator sign-in for the Around the Commons newsletter editor.',

@@ -1,0 +1,88 @@
+.gallery-admin-body {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.gallery-admin-body h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  margin-bottom: .65rem;
+}
+
+.gallery-admin-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.2rem;
+}
+
+.gallery-admin-form {
+  background: var(--marketing-warm);
+  border: 1px solid var(--marketing-rule);
+  border-radius: 8px;
+  display: grid;
+  gap: .8rem;
+  max-width: 640px;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.gallery-admin-form label {
+  display: grid;
+  font-weight: 650;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.gallery-admin-form input {
+  background: white;
+  border: 1px solid var(--marketing-rule);
+  border-radius: 4px;
+  color: var(--marketing-ink);
+  font: inherit;
+  min-height: 44px;
+  min-width: 0;
+  padding: .45rem;
+  width: 100%;
+}
+
+.gallery-admin .marketing-button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.gallery-admin .marketing-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.gallery-admin .gallery-admin-error {
+  background: #fff1ed;
+  color: #822a1d;
+  padding: .65rem .85rem;
+}
+
+.gallery-admin-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.gallery-admin-grid li {
+  border: 1px solid var(--marketing-rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gallery-admin-grid img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: contain;
+  width: 100%;
+}
+
+.gallery-admin-photo-details {
+  display: grid;
+  gap: .45rem;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+}

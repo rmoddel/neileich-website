@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import { Communities, Legacy, Stories } from './pages/MarketingPages'
 import Gallery from './pages/Gallery'
+import ManagePhotos from './pages/ManagePhotos'
 import Contact from './pages/Contact'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
@@ -41,6 +42,7 @@ function App() {
           <Route path="/donate" element={<Donate />} />
           <Route path="/around-the-commons/login" element={<AroundTheCommonsLogin />} />
           <Route path="/around-the-commons" element={<AroundTheCommons />} />
+          <Route path="/around-the-commons/photos" element={<ManagePhotos />} />
           <Route path="/around-the-commons/import" element={<AtcSpreadsheet />} />
           <Route path="/around-the-commons/zmanim" element={<AtcZmanim />} />
           {import.meta.env.DEV && <Route path="/__atc-print-preview" element={<AtcPreviewFixture />} />}

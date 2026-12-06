@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { MarketingIntro } from './MarketingPages'
 import './AroundTheCommonsLogin.css'
 
 export default function AroundTheCommonsLogin() {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const managePhotos = params.get('next') === 'photos'
+  const nextPage = managePhotos ? '/around-the-commons/photos' : '/around-the-commons'
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [visible, setVisible] = useState(false)
@@ -14,11 +17,11 @@ export default function AroundTheCommonsLogin() {
   useEffect(() => {
     let active = true
     fetch('/api/newsletter/session', { credentials: 'same-origin', cache: 'no-store' })
-      .then(response => { if (response.ok && active) navigate('/around-the-commons', { replace: true }) })
+      .then(response => { if (response.ok && active) navigate(nextPage, { replace: true }) })
       .catch(() => {})
       .finally(() => { if (active) setChecking(false) })
     return () => { active = false }
-  }, [navigate])
+  }, [navigate, nextPage])
   async function submit(event) {
     event.preventDefault()
     setLoading(true); setError('')
@@ -27,13 +30,15 @@ export default function AroundTheCommonsLogin() {
       const data = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(data.error || 'Sign-in is unavailable. Please try again.')
       setPassword('')
-      navigate(data.redirect || '/around-the-commons', { replace: true })
+      navigate(managePhotos ? nextPage : data.redirect || nextPage, { replace: true })
     } catch (cause) { setError(cause.message) }
     finally { setLoading(false) }
   }
   return <div className="marketing atc-login-page">
     <MarketingIntro label="Newsletter editor" title="Around the Commons">
-      Sign in to prepare and approve the Lakewood Commons newsletter.
+      {managePhotos
+        ? 'Sign in to manage the Neileich photo gallery.'
+        : 'Sign in to prepare and approve the Lakewood Commons newsletter.'}
     </MarketingIntro>
     <div className="container atc-login-shell">
     <section className="atc-login-card" aria-labelledby="atc-sign-in">

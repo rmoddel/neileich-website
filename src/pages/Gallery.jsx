@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MarketingIntro } from './MarketingPages'
 import './Gallery.css'
@@ -27,6 +28,15 @@ const photos = [
 ]
 
 export default function Gallery() {
+  const [publishedPhotos, setPublishedPhotos] = useState([])
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/photos/gallery', { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => { if (!controller.signal.aborted && Array.isArray(result?.photos)) setPublishedPhotos(result.photos) })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
   return (
     <div className="marketing">
       <MarketingIntro label="Neileich in action" title="Photo Gallery">
@@ -34,7 +44,7 @@ export default function Gallery() {
       </MarketingIntro>
       <div className="container gallery-content">
         <ul className="gallery-grid">
-          {photos.map(({ src, title, alt, width, height }) => (
+          {[...photos, ...publishedPhotos].map(({ src, title, alt, width, height }) => (
             <li key={src}>
               <figure>
                 <img src={src} alt={alt} width={width} height={height} loading="lazy" />

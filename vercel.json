@@ -7,6 +7,9 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/photos/gallery", "destination": "/api/gallery?endpoint=public" },
+    { "source": "/api/photos/admin", "destination": "/api/gallery?endpoint=admin" },
+    { "source": "/api/photos/image", "destination": "/api/gallery?endpoint=image" },
     { "source": "/api/around-the-commons/auth/login", "destination": "/api/atc?endpoint=login" },
     { "source": "/api/around-the-commons/auth/logout", "destination": "/api/atc?endpoint=logout" },
     { "source": "/api/around-the-commons/ingest", "destination": "/api/atc?endpoint=ingest" },
