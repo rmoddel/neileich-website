@@ -318,3 +318,30 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+.marketing-story-grid {
+  display: grid;
+  gap: 2rem clamp(1.25rem, 4vw, 3rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+}
+
+.marketing-story-grid article {
+  border-top: 1px solid var(--marketing-rule);
+  padding-top: 1.2rem;
+}
+
+.marketing-story-grid h2 {
+  font-size: clamp(1.65rem, 3.5vw, 2.55rem);
+  margin-bottom: .65rem;
+}
+
+.marketing-story-grid .marketing-kicker a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 650px) {
+  .marketing-story-grid { grid-template-columns: 1fr; }
+}

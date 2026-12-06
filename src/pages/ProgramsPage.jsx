@@ -24,7 +24,7 @@ const groups = [
       { name: 'Neileich Libraries', audience: 'Children and families', time: 'Weekly at neighborhood locations', text: 'Families can borrow books, comics, and USB resources from neighborhood libraries.', logo: '/programs/logos/neileich-libraries.webp' },
       { name: 'Chol Hamoed Trips', audience: '4th grade through high school', time: 'Chol Hamoed', text: 'Rotating outings with separate boys’ and girls’ shifts, busing, and opportunities for parents to participate as chaperones.', logo: '/programs/logos/chol-hamoed.webp' },
       { name: 'Chanoch L’naar', audience: 'Parents', time: 'Annual Tamuz lecture series', text: 'A high-level chinuch lecture series that alternates yearly between men’s and women’s programming, featuring carefully chosen speakers.', logo: '/programs/logos/chanoch-lnaar.webp' },
-      { name: 'Commons Comments', audience: 'The neighborhood', time: 'Weekly newsletter', text: 'A community update that keeps neighbors connected to Simchos, services, and other important local information.' },
+      { name: 'Around the Commons', audience: 'The neighborhood', time: 'Weekly newsletter', text: 'The Lakewood Commons newsletter shares simchos, program updates, and local community information.', logo: '/around-the-commons-logo.png' },
     ],
   },
   {

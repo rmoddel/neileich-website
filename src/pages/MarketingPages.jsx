@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { communities, episodes } from './marketingContent'
+import { communities, communityStories } from './marketingContent'
 import './Marketing.css'
 
 export function MarketingIntro({ label, title, children }) {
@@ -89,18 +89,19 @@ export function Legacy() {
 export function Stories() {
   return (
     <div className="marketing">
-      <MarketingIntro label="A Neileich series" title="No Kid Left Behind">
-        A written series on the everyday ways a kehila can help every child feel known, supported, and included.
+      <MarketingIntro title="Stories from our communities">
+        Program announcements and firsthand updates from the kehilas that make up Neileich.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">
-          <h2>Read the episodes</h2>
-          <div className="marketing-program-grid">
-            {episodes.map((episode, index) => (
-              <article className="marketing-program" key={episode.title}>
-                <p className="marketing-kicker">Episode {index + 1}</p>
-                <h3>{episode.title}</h3>
-                <p>{episode.text}</p>
+          <div className="marketing-story-grid">
+            {communityStories.map(({ title, source, sourceUrl, text }) => (
+              <article key={title}>
+                <p className="marketing-kicker">
+                  {sourceUrl ? <a href={sourceUrl}>{source}</a> : source}
+                </p>
+                <h2>{title}</h2>
+                <p>{text}</p>
               </article>
             ))}
           </div>

@@ -16,17 +16,26 @@ export const communities = [
   },
 ]
 
-export const episodes = [
+export const communityStories = [
   {
-    title: 'A Place at Night Seder',
-    text: 'At Binareinu Night Seder, boys learn with chavrusos and Rebbeim in groups suited to their grade. The routine gives them a place to return to each evening, a chance to make progress, and people with whom to celebrate a siyum.',
+    title: 'Yesodei announces a Homework Kollel',
+    source: 'Yesodei program flyer · November 2026',
+    text: 'A flyer sent in November announced a Homework Kollel at Bais Shmuel for boys in fourth through eighth grade. Younger boys were invited to learn with a father or another adult, and older boys with a chavrusa. Neileich and the Frumit Rennert Legacy Youth Fund helped sponsor the program.',
   },
   {
-    title: 'Learning to Give',
-    text: 'Through Hearts & Palms, girls bring practical help to new mothers and families with young children. Showing up each week gives girls a real responsibility and lets families feel the support of their neighbors.',
+    title: 'Hearthstone adds Rebbeim to Night Seder',
+    source: 'Hearthstone community update · August 2026',
+    text: 'Hearthstone reported that Neileich provided funding and guidance to hire additional Rebbeim and support staff. The community organized Night Seder by age group, with a dedicated Rebbe for each group. Its update described the relationships those Rebbeim were building with the boys in and beyond the beis medrash.',
   },
   {
-    title: 'Someone to Turn To',
-    text: 'The adults a child knows through Neileich can help when a transition feels difficult. For an older boy, that might mean talking through yeshiva placement or looking for guidance on a first job. The relationship starts with showing up and getting to know each child.',
+    title: 'What Prospect Vines reported after starting Neileich',
+    source: 'Prospect Vines community update · August 2026',
+    text: 'In feedback shared with Neileich, Prospect Vines described friendships forming after the community adopted the program. The update also credited the Rebbeim with strengthening the boys’ learning.',
+  },
+  {
+    title: 'Lakewood Commons celebrates Mishnayos together',
+    source: 'Lakewood Commons program directory',
+    sourceUrl: 'https://www.mypathbishvili.com/uploads/1/5/2/2/15220708/phonebook_cover_and_front_matter-singles.pdf#page=8',
+    text: 'The Lakewood Commons directory describes regular siyumim on Shas Mishnayos and an end-of-year seudah that brings together Night Seder participants, fathers, Rebbeim, and the Rav. At the time of publication, the Mishnayos group was approaching its 35th siyum.',
   },
 ]

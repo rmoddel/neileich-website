@@ -78,12 +78,11 @@ export default function Home() {
       <section className="marketing-section">
         <div className="container marketing-split">
           <div>
-            <p className="marketing-kicker">A Neileich series</p>
-            <h2>No Kid Left Behind</h2>
+            <h2>Stories from our communities</h2>
           </div>
           <div>
-            <p>Read how Night Seder, chessed, and mentorship help children and young people build lasting connections.</p>
-            <Link to="/stories" className="marketing-text-link">Read the episodes <span aria-hidden="true">→</span></Link>
+            <p>Read updates from the kehilas bringing Neileich programs to their neighborhoods.</p>
+            <Link to="/stories" className="marketing-text-link">Read the stories <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>

@@ -26,8 +26,8 @@ const routeMeta = {
     description: 'Learn about the Frumit Rennert Legacy Youth Fund and Neileich’s memorial dedications.',
   },
   '/stories': {
-    title: 'No Kid Left Behind | Neileich',
-    description: 'Read about the everyday ways Neileich helps every child find a place in the kehila.',
+    title: 'Community Stories | Neileich',
+    description: 'Read program announcements and firsthand updates from Neileich communities.',
   },
   '/programs': {
     title: 'Programs | Neileich Lakewood Commons',
