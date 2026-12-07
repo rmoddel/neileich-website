@@ -6,6 +6,10 @@
       "schedule": "15 9 * * *"
     }
   ],
+  "headers": [
+    { "source": "/around-the-commons/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/atc", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
   "rewrites": [
     { "source": "/api/photos/gallery", "destination": "/api/gallery?endpoint=public" },
     { "source": "/api/photos/admin", "destination": "/api/gallery?endpoint=admin" },
@@ -30,9 +34,22 @@
     { "source": "/api/parnas-hayom/status", "destination": "/api/parnas-hayom/router?endpoint=status" },
     { "source": "/api/parnas-hayom/types", "destination": "/api/parnas-hayom/router?endpoint=types" },
     { "source": "/api/parnas-hayom/verify-override", "destination": "/api/parnas-hayom/router?endpoint=verify-override" },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/about", "destination": "/_pages/about.html" },
+    { "source": "/programs", "destination": "/_pages/programs.html" },
+    { "source": "/communities", "destination": "/_pages/communities.html" },
+    { "source": "/gallery", "destination": "/_pages/gallery.html" },
+    { "source": "/legacy", "destination": "/_pages/legacy.html" },
+    { "source": "/stories", "destination": "/_pages/stories.html" },
+    { "source": "/parnas-hayom", "destination": "/_pages/parnas-hayom.html" },
+    { "source": "/donate", "destination": "/_pages/donate.html" },
+    { "source": "/contact", "destination": "/_pages/contact.html" },
+    { "source": "/privacy-policy", "destination": "/_pages/privacy-policy.html" },
+    { "source": "/terms", "destination": "/_pages/terms.html" },
+    { "source": "/around-the-commons", "destination": "/_pages/around-the-commons.html" },
+    { "source": "/around-the-commons/login", "destination": "/_pages/around-the-commons/login.html" },
+    { "source": "/around-the-commons/photos", "destination": "/_pages/around-the-commons/photos.html" },
+    { "source": "/around-the-commons/import", "destination": "/_pages/around-the-commons/import.html" },
+    { "source": "/around-the-commons/zmanim", "destination": "/_pages/around-the-commons/zmanim.html" },
+    { "source": "/atc", "destination": "/_pages/atc.html" }
   ]
 }
