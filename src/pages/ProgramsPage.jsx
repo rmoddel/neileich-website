@@ -19,7 +19,7 @@ const groups = [
     eyebrow: 'Yom Tov · Family · Community',
     title: 'Making every day count',
     programs: [
-      { name: 'Rabbi Fendel’s Programs', audience: 'Children and families', time: 'Yom Tov, winter, and summer', text: 'These school-break programs include Greater Adventure South, Chanukah and Purim events, and midwinter activities.' },
+      { name: 'Rabbi Fendel’s Programs', audience: 'Children and families', time: 'Yom Tov, winter, and summer', text: 'These school-break programs include Greater Adventure South, Chanukah and Purim events, and midwinter activities.', logo: '/programs/logos/zichron-zecharia.webp' },
       { name: 'Avos U’bonim & Dor L’Dor', audience: 'Fathers and children', time: 'Seasonal', text: 'Dedicated father-and-child learning opportunities throughout the year, with shiurim, refreshments, raffles, and memorable finales.' },
       { name: 'Neileich Libraries', audience: 'Children and families', time: 'Weekly at neighborhood locations', text: 'Families can borrow books, comics, and USB resources from neighborhood libraries.', logo: '/programs/logos/neileich-libraries.webp' },
       { name: 'Chol Hamoed Trips', audience: '4th grade through high school', time: 'Chol Hamoed', text: 'Rotating outings with separate boys’ and girls’ shifts, busing, and opportunities for parents to participate as chaperones.', logo: '/programs/logos/chol-hamoed.webp' },
