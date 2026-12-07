@@ -40,7 +40,7 @@ export default function Gallery() {
   return (
     <div className="marketing">
       <MarketingIntro label="Neileich in action" title="Photo Gallery">
-        A look at Torah learning, recreation, and the relationships that bring children back to the shul.
+        Learning with a chavrusa, time with the Rav, and a game on the court.
       </MarketingIntro>
       <div className="container gallery-content">
         <ul className="gallery-grid">

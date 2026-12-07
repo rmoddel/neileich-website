@@ -93,7 +93,7 @@ export default function Donate() {
 
   return <div className="marketing donate-page">
     <MarketingIntro title="Support Neileich">
-      Your gift helps sustain Torah learning, chessed, and youth programs across our communities.
+      Your gift helps give children a place to learn, lend a hand, and belong.
     </MarketingIntro>
     <div className="container donate-shell">
     <section id="zelle" className="donor-advised-fund donate-zelle" aria-labelledby="zelle-heading">

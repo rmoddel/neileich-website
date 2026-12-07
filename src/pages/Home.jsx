@@ -4,9 +4,9 @@ import { affiliateDescription } from './marketingContent'
 import './Marketing.css'
 
 const programHighlights = [
-  { title: 'Torah learning', text: 'Night Seder, Shabbos learning, and siyumim give boys a place to grow in Torah with Rebbeim and friends.' },
-  { title: 'Activities and friendships', text: 'Libraries, trips, sports, and Yom Tov programs bring children together outside of school.' },
-  { title: 'Chessed and support', text: 'Girls help local families through Hearts & Palms. Mentors help young people navigate decisions about yeshiva and work.' },
+  { title: 'Torah learning', text: 'Boys learn with chavrusos and Rebbeim at Night Seder and on Shabbos, then celebrate what they’ve learned at siyumim.' },
+  { title: 'Time with friends', text: 'There’s a book to borrow, a game to join, or a trip to look forward to.' },
+  { title: 'Chessed and support', text: 'Through Hearts & Palms, girls lend a hand to local families. Mentors are there when older children face decisions about yeshiva or work.' },
 ]
 
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
           <div className="marketing-hero-copy">
             <p className="marketing-kicker">Neileich · Lakewood, New Jersey</p>
             <h1>Building<br />belonging.</h1>
-            <p>From Night Seder to chessed and mentorship, Neileich helps children find their place in the kehila.</p>
+            <p>At Neileich in Lakewood Commons, children find friends to learn with and adults who know them by name.</p>
             <div className="marketing-actions">
               <Link to="/donate" className="marketing-button">Support Neileich <span aria-hidden="true">→</span></Link>
               <Link to="/programs" className="marketing-text-link">Explore our programs <span aria-hidden="true">→</span></Link>
@@ -35,7 +35,7 @@ export default function Home() {
             <h2>A place for every child.</h2>
           </div>
           <div>
-            <p>Neileich began in Lakewood Commons with a simple idea. When children have a place to go, friends to learn and grow with, and adults who know them by name, the whole kehila grows stronger.</p>
+            <p>It began with Night Seder. Boys came to learn with their friends, and Rebbeim got to know them. That connection is still at the heart of what Neileich does.</p>
             <Link to="/about" className="marketing-text-link">Read our mission <span aria-hidden="true">→</span></Link>
           </div>
         </div>
@@ -72,7 +72,7 @@ export default function Home() {
             <h2>The Frumit Rennert Legacy Youth Fund</h2>
           </div>
           <div>
-            <p>The fund helps more neighborhoods bring Neileich to their communities. Explore the fund and the memorial dedications honoring Mrs. Faiga Japha a”h and Mrs. Miriam Weiss a”h.</p>
+            <p>The fund helps other kehillos start programs of their own. You can also ask about a dedication in memory of Mrs. Faiga Japha a”h or Mrs. Miriam Weiss a”h.</p>
             <Link to="/legacy" className="marketing-text-link">Explore legacy giving <span aria-hidden="true">→</span></Link>
           </div>
         </div>
@@ -83,16 +83,16 @@ export default function Home() {
             <h2>Stories from our communities</h2>
           </div>
           <div>
-            <p>Read updates from the kehilas bringing Neileich programs to their neighborhoods.</p>
+            <p>Read what kehillos have shared with us, from extra Rebbeim at Hearthstone’s Night Seder to a Homework Kollel in Yesodei.</p>
             <Link to="/stories" className="marketing-text-link">Read the stories <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
       <section className="marketing-section marketing-warm">
         <div className="container marketing-split">
-          <h2>Partner with Neileich.</h2>
+          <h2>Help keep it going.</h2>
           <div>
-            <p>Help sustain the programs families count on and bring Neileich to more communities.</p>
+            <p>Help keep programs going in Lakewood Commons and give other kehillos a hand getting started.</p>
             <div className="marketing-actions">
               <Link to="/donate" className="marketing-button">Make a donation <span aria-hidden="true">→</span></Link>
               <Link to="/contact" className="marketing-text-link">Discuss a gift <span aria-hidden="true">→</span></Link>

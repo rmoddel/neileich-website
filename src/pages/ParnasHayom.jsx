@@ -667,8 +667,8 @@ export default function ParnasHayom() {
   );
   return (
     <div className="marketing ph-page">
-      <MarketingIntro label="Parnas Hayom" title="Sponsor a day of belonging.">
-        Choose a meaningful date, share a dedication, and make Neileich’s programs possible.
+      <MarketingIntro label="Parnas Hayom" title="Dedicate a day of learning.">
+        Choose a date and share a dedication in honor or in memory of someone.
       </MarketingIntro>
       <div className="container ph-shell">
         {paymentState === "processing" && (

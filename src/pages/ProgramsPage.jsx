@@ -7,7 +7,7 @@ const groups = [
     eyebrow: 'Boys · Torah · Shabbos',
     title: 'Growing through Torah',
     programs: [
-      { name: 'Binareinu Night Seder', audience: 'Boys · 4th–8th grade', time: 'Sunday–Thursday · 7:30–8:00 PM', text: 'Rebbeim lead grade-level groups with time for chavrusa learning and review. Boys build friendships as they learn together.', logo: '/programs/logos/binareinu.webp' },
+      { name: 'Binareinu Night Seder', audience: 'Boys · 4th–8th grade', time: 'Sunday–Thursday · 7:30–8:00 PM', text: 'Boys learn with chavrusos and review what they’ve learned, with a Rebbe guiding each group.', logo: '/programs/logos/binareinu.webp' },
       { name: 'Siyumim & Siyum Hashanah', audience: 'Night Seder participants', time: 'Throughout the year', text: 'Boys celebrate their accomplishments with regular Shas Mishnayos siyumim and an end-of-year siyum and seudah together with their fathers and Rebbeim.', logo: '/programs/logos/siyumim.webp' },
       { name: 'The Rav’s Boys’ Programs', audience: 'Boys · 6th–8th grade', time: 'Shabbos afternoon & Motzaei Shabbos', text: 'A Shabbos-afternoon address and shiur, Motzaei Shabbos farhers, and Mishnayos Ba’al Peh give boys a meaningful and uplifting Shabbos rhythm.', logo: '/programs/logos/ravs-boys-programs.webp' },
       { name: '4th Grade & Leil Shavuos', audience: 'Boys · 4th–8th grade', time: 'Weekly and Yom Tov programming', text: 'Learning, chavrusos, and sports help fourth graders connect. On Leil Shavuos, every age has a thoughtfully structured night of learning.', logo: '/programs/logos/fourth-grade-leil-shavuos.webp' },
@@ -19,22 +19,22 @@ const groups = [
     eyebrow: 'Yom Tov · Family · Community',
     title: 'Making every day count',
     programs: [
-      { name: 'Rabbi Fendel’s Programs', audience: 'Children and families', time: 'Yom Tov, winter, and summer', text: 'These school-break programs include Greater Adventure South, Chanukah and Purim events, and midwinter activities.', logo: '/programs/logos/zichron-zecharia.webp' },
+      { name: 'Rabbi Fendel’s Programs', audience: 'Children and families', time: 'Yom Tov, winter, and summer', text: 'When school is out, Rabbi Fendel’s programs include Greater Adventure South, Chanukah and Purim events, and midwinter activities.', logo: '/programs/logos/zichron-zecharia.webp' },
       { name: 'Avos U’bonim & Dor L’Dor', audience: 'Fathers and children', time: 'Seasonal', text: 'Dedicated father-and-child learning opportunities throughout the year, with shiurim, refreshments, raffles, and memorable finales.', logo: '/programs/logos/avos-ubonim-dor-ldor.webp' },
       { name: 'Neileich Libraries', audience: 'Children and families', time: 'Weekly at neighborhood locations', text: 'Families can borrow books, comics, and USB resources from neighborhood libraries.', logo: '/programs/logos/neileich-libraries.webp' },
       { name: 'Chol Hamoed Trips', audience: '4th grade through high school', time: 'Chol Hamoed', text: 'Rotating outings with separate boys’ and girls’ shifts, busing, and opportunities for parents to participate as chaperones.', logo: '/programs/logos/chol-hamoed.webp' },
       { name: 'Chanoch L’naar', audience: 'Parents', time: 'Annual Tamuz lecture series', text: 'A high-level chinuch lecture series that alternates yearly between men’s and women’s programming, featuring carefully chosen speakers.', logo: '/programs/logos/chanoch-lnaar.webp' },
-      { name: 'Around the Commons', audience: 'The neighborhood', time: 'Weekly newsletter', text: 'The Lakewood Commons newsletter shares simchos, program updates, and local community information.', logo: '/around-the-commons-logo.png' },
+      { name: 'Around the Commons', audience: 'The neighborhood', time: 'Weekly newsletter', text: 'The weekly Lakewood Commons newsletter brings simchos, program news, and neighborhood notices together.', logo: '/around-the-commons-logo.png' },
     ],
   },
   {
     eyebrow: 'Girls · Chessed · Connection',
     title: 'Building confidence and community',
     programs: [
-      { name: 'Hearts & Palms', audience: 'Girls · 6th–10th grade', time: 'Weekly chessed', text: 'Girls offer practical help to new mothers and families with young children.', logo: '/programs/logos/hearts-and-palms.webp' },
-      { name: 'Girls’ Homework Clubs', audience: 'Girls · 1st–5th grade', time: 'Monday–Wednesday evenings', text: 'High school girls help younger girls with homework in a friendly group setting.', logo: '/programs/logos/homework-clubs.webp' },
+      { name: 'Hearts & Palms', audience: 'Girls · 6th–10th grade', time: 'Weekly chessed', text: 'Girls lend a hand to new mothers and families with young children.', logo: '/programs/logos/hearts-and-palms.webp' },
+      { name: 'Girls’ Homework Clubs', audience: 'Girls · 1st–5th grade', time: 'Monday–Wednesday evenings', text: 'High school girls sit with younger girls and help them get through their homework.', logo: '/programs/logos/homework-clubs.webp' },
       { name: 'Camp after Camp', audience: 'Neighborhood girls', time: 'End-of-summer days', text: 'A professionally run day camp turns the days before school into an exciting, wholesome experience of crafts, activities, trips, and friendship.', logo: '/programs/logos/camp-colos.webp' },
-      { name: 'Girls’ Production', audience: 'Girls of all ages', time: 'Chol Hamoed Succos', text: 'Girls can take part in a professionally written and directed production through acting, dance, props, costumes, or choir.', logo: '/programs/logos/girls-production.webp' },
+      { name: 'Girls’ Production', audience: 'Girls of all ages', time: 'Chol Hamoed Succos', text: 'Girls can perform onstage in acting, dance, or choir, or help behind the scenes with props and costumes.', logo: '/programs/logos/girls-production.webp' },
       { name: 'Bnos', audience: 'Girls · Succos–Shavuos', time: 'Every Shabbos · 2:30–3:30 PM', text: 'Girls spend Shabbos afternoons together in neighborhood homes with stories, games, contests, and nosh.', logo: '/programs/logos/bnos.webp' },
       { name: 'Girls’ Basketball', audience: 'Girls · 7th–8th grade and high school', time: 'Weekly', text: 'A welcoming weekly basketball program that builds friendships, encourages fitness, and creates a positive social outlet.', logo: '/programs/logos/hoops.webp' },
     ],
@@ -59,7 +59,7 @@ export default function ProgramsPage() {
   return (
     <div className="marketing">
       <MarketingIntro label="Our programs" title="Programs for children and families">
-        Torah learning, chessed, and activities throughout the year.
+        See what’s happening in Lakewood Commons throughout the year.
       </MarketingIntro>
       {groups.map((group, index) => (
         <section className={`program-section ${index % 2 ? 'program-section-tint' : ''}`} key={group.title}>

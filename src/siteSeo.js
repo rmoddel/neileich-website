@@ -9,7 +9,7 @@ export const publicPages = {
   '/': {
     name: 'Home',
     title: 'Neileich | Torah Learning and Youth Programs in Lakewood, NJ',
-    description: 'Neileich serves Lakewood Commons through Torah learning, chessed, recreation, and mentorship. Local affiliates use the Neileich model in their own kehillos.',
+    description: 'Neileich began with Night Seder in Lakewood Commons and now offers Torah learning, chessed, and activities. Other kehillos have made the approach their own.',
   },
   '/about': {
     name: 'Our Mission',
@@ -33,7 +33,7 @@ export const publicPages = {
       name,
       parent: '/affiliates',
       title: `${name} | Neileich Affiliates`,
-      description: `${name} runs its own local programs based on the Neileich model.`,
+      description: `${name} runs local youth programs inspired by Neileich in Lakewood Commons.`,
       image: { path: `/communities/${slug}.webp`, width: 512, height: 320, alt: `Illustrative image for ${name}` },
     },
   ])),
@@ -46,7 +46,7 @@ export const publicPages = {
   '/legacy': {
     name: 'Legacy Giving',
     title: 'Legacy Giving & Frumit Rennert Legacy Youth Fund | Neileich',
-    description: 'See how the Frumit Rennert Legacy Youth Fund helps bring Neileich to more neighborhoods, and explore ways to give in memory of a loved one.',
+    description: 'Learn how the Frumit Rennert Legacy Youth Fund helps kehillos start youth programs and how to give in memory of a loved one.',
   },
   '/stories': {
     name: 'Community Stories',
@@ -61,7 +61,7 @@ export const publicPages = {
   '/donate': {
     name: 'Donate',
     title: 'Donate to Neileich | Support Lakewood Youth Programs',
-    description: 'Support Torah learning, chessed, and youth programs in greater Lakewood. Give to Neileich by card, Zelle, or donor-advised fund.',
+    description: 'Give to support Torah learning, chessed, and youth programs in Lakewood Commons. Donate by card, Zelle, or donor-advised fund.',
   },
   '/contact': {
     name: 'Contact Us',

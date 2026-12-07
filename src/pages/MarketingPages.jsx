@@ -36,11 +36,11 @@ export function Affiliates() {
   return (
     <div className="marketing">
       <MarketingIntro title="Neileich Affiliates">
-        Neileich began in Lakewood Commons. Today, other kehillos run their own programs based on the Neileich model.
+        It started with Night Seder in Lakewood Commons. Other kehillos have since made the idea their own.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">
-          <p className="marketing-lead">Illustrative images are shown while community photos are being collected.</p>
+          <p className="marketing-lead">Images are illustrative.</p>
           <AffiliateList showPhotos />
           <Link className="marketing-text-link" to="/contact">Ask about local programs</Link>
         </div>
@@ -77,7 +77,7 @@ export function Affiliate() {
             <figcaption>Illustrative image</figcaption>
           </figure>
           <div>
-            <p>{affiliate.name} runs its own local programs based on the Neileich model.</p>
+            <p>{affiliate.name} brings the Neileich approach to its own programs.</p>
             {stories.map(({ title, source, text }) => (
               <article className="marketing-affiliate-update" key={title}>
                 <h2>{title}</h2>
@@ -99,21 +99,21 @@ export function Affiliate() {
 export function Legacy() {
   return (
     <div className="marketing">
-      <MarketingIntro label="Legacy giving" title="A legacy for the next generation.">
-        Honor a loved one through Torah learning, chessed, and opportunities for children to belong.
+      <MarketingIntro label="Legacy giving" title="Give in someone’s memory.">
+        Help make Torah learning and chessed part of a child’s week in memory of someone you love.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container marketing-reading">
           <h2>The Frumit Rennert Legacy Youth Fund</h2>
-          <p>Mrs. Frumit Rennert a”h was a cherished member of Lakewood Commons whose warmth and dedication helped shape the kehila. Her words captured a conviction that still guides Neileich.</p>
+          <p>Mrs. Frumit Rennert a”h was a beloved member of Lakewood Commons. She put it simply.</p>
           <blockquote>“Kids are not in the way. They are the way.”</blockquote>
-          <p>The fund carries her legacy forward by helping more neighborhoods bring Neileich to their communities. It supports the work of creating places where children can learn Torah, develop friendships, and build relationships with caring adults close to home.</p>
+          <p>The fund in her memory helps other kehillos start their own youth programs, so more children can learn, make friends, and get to know caring adults close to home.</p>
         </div>
       </section>
       <section className="marketing-section marketing-warm" id="memorial-dedications">
         <div className="container">
           <h2>Memorial dedications</h2>
-          <p className="marketing-lead">A dedication can help make a learning program, a chessed opportunity, or another part of a child’s week possible.</p>
+          <p className="marketing-lead">Ask us how to dedicate a learning or chessed program in memory of a loved one.</p>
           <div className="marketing-memorial-grid">
             <article>
               <p className="marketing-kicker">In loving memory</p>
@@ -136,7 +136,7 @@ export function Stories() {
   return (
     <div className="marketing">
       <MarketingIntro title="Stories from our communities">
-        Program announcements and firsthand updates from Lakewood Commons and Neileich affiliates.
+        Read what’s happening in Lakewood Commons and the kehillos that have made the Neileich approach their own.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">

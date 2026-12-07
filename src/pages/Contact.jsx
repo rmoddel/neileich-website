@@ -61,7 +61,7 @@ function Contact() {
   return (
     <div className="marketing contact-page">
       <MarketingIntro title="Contact us">
-        Get in touch about Neileich programs, community partnerships, or giving.
+        Ask us about a program, a gift, or bringing the Neileich approach to your kehilla.
       </MarketingIntro>
       <div className="container marketing-section contact-layout">
         <div className="contact-form-column">
