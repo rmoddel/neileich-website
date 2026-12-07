@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { communities, communityStories } from './marketingContent'
+import { Link, useParams } from 'react-router-dom'
+import { affiliatePath, affiliates, communityStories } from './marketingContent'
 import './Marketing.css'
 
 export function MarketingIntro({ label, title, children }) {
@@ -8,42 +8,88 @@ export function MarketingIntro({ label, title, children }) {
       <div className="container">
         {label && <p className="marketing-kicker">{label}</p>}
         <h1>{title}</h1>
-        <p>{children}</p>
+        {children && <p>{children}</p>}
       </div>
     </header>
   )
 }
 
-export function CommunityList({ showPhotos = false }) {
+export function AffiliateList({ showPhotos = false }) {
   return (
     <ul className={showPhotos ? 'marketing-community-grid marketing-community-photos' : 'marketing-community-grid'}>
-      {communities.map(({ name, description, address, rabbi, image }) => (
-        <li key={name}>
-          {showPhotos && <img src={image} alt="" width="640" height="400" loading="lazy" />}
-          <div>
-            <p>{description}</p>
-            <h3>{name}</h3>
-            {rabbi && <p>{rabbi}</p>}
-            {address && <address>{address}</address>}
-          </div>
+      {affiliates.map(({ name, slug, rabbi }) => (
+        <li key={slug}>
+          <Link className="marketing-affiliate-card" to={affiliatePath(slug)}>
+            {showPhotos && <img src={`/communities/${slug}.webp`} alt="" width="512" height="320" loading="lazy" />}
+            <div>
+              <h3>{name}</h3>
+              {rabbi && <p>{rabbi}</p>}
+            </div>
+          </Link>
         </li>
       ))}
     </ul>
   )
 }
 
-export function Communities() {
+export function Affiliates() {
   return (
     <div className="marketing">
-      <MarketingIntro label="Our communities" title="Neileich, close to home.">
-        Neileich began in Lakewood Commons. Today, {communities.length} communities bring its programs to children and families close to home.
+      <MarketingIntro title="Neileich Affiliates">
+        Neileich began in Lakewood Commons. Today, other kehillos run their own programs based on the Neileich model.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">
-          <h2>Find your community</h2>
           <p className="marketing-lead">Illustrative images are shown while community photos are being collected.</p>
-          <CommunityList showPhotos />
-          <Link className="marketing-text-link" to="/contact">Ask about local programs <span aria-hidden="true">→</span></Link>
+          <AffiliateList showPhotos />
+          <Link className="marketing-text-link" to="/contact">Ask about local programs</Link>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+export function Affiliate() {
+  const { slug } = useParams()
+  const affiliate = affiliates.find(entry => entry.slug === slug)
+  const stories = communityStories.filter(story => story.affiliateSlug === slug)
+
+  if (!affiliate) {
+    return (
+      <div className="marketing">
+        <MarketingIntro title="Affiliate not found" />
+        <section className="marketing-section">
+          <div className="container"><Link to="/affiliates" className="marketing-text-link">View all affiliates</Link></div>
+        </section>
+      </div>
+    )
+  }
+
+  return (
+    <div className="marketing">
+      <MarketingIntro label="Neileich affiliate" title={affiliate.name}>
+        {affiliate.rabbi}
+      </MarketingIntro>
+      <section className="marketing-section">
+        <div className="container marketing-split">
+          <figure className="marketing-affiliate-photo">
+            <img src={`/communities/${affiliate.slug}.webp`} alt="" width="512" height="320" />
+            <figcaption>Illustrative image</figcaption>
+          </figure>
+          <div>
+            <p>{affiliate.name} runs its own local programs based on the Neileich model.</p>
+            {stories.map(({ title, source, text }) => (
+              <article className="marketing-affiliate-update" key={title}>
+                <h2>{title}</h2>
+                <p className="marketing-kicker">{source}</p>
+                <p>{text}</p>
+              </article>
+            ))}
+            <div className="marketing-actions">
+              <Link className="marketing-text-link" to="/affiliates">View all affiliates</Link>
+              <Link className="marketing-text-link" to="/contact">Ask about local programs</Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -90,7 +136,7 @@ export function Stories() {
   return (
     <div className="marketing">
       <MarketingIntro title="Stories from our communities">
-        Program announcements and firsthand updates from the kehilas that make up Neileich.
+        Program announcements and firsthand updates from Lakewood Commons and Neileich affiliates.
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">

@@ -16,7 +16,7 @@ export default function About() {
           <p>Neileich is a project of Bais Medrash of Lakewood Commons, a registered 501(c)(3) organization. EIN 26-4527675.</p>
           <div className="marketing-actions">
             <Link to="/programs" className="marketing-button">Explore our programs</Link>
-            <Link to="/communities" className="marketing-text-link">See our communities <span aria-hidden="true">→</span></Link>
+            <Link to="/affiliates" className="marketing-text-link">See the affiliates <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>

@@ -4,7 +4,7 @@ import Footer from './components/Footer'
 import RouteMeta from './components/RouteMeta'
 import Home from './pages/Home'
 import About from './pages/About'
-import { Communities, Legacy, Stories } from './pages/MarketingPages'
+import { Affiliate, Affiliates, Legacy, Stories } from './pages/MarketingPages'
 import Gallery from './pages/Gallery'
 import ManagePhotos from './pages/ManagePhotos'
 import Contact from './pages/Contact'
@@ -30,7 +30,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/communities" element={<Communities />} />
+          <Route path="/affiliates" element={<Affiliates />} />
+          <Route path="/affiliates/:slug" element={<Affiliate />} />
+          <Route path="/communities" element={<Navigate to="/affiliates" replace />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/legacy" element={<Legacy />} />
           <Route path="/stories" element={<Stories />} />

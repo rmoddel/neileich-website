@@ -30,7 +30,7 @@ function Header() {
         <nav id="main-navigation" className={mobileOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
           <NavLink to="/about" onClick={closeNavigation}>Our Mission</NavLink>
           <NavLink to="/programs" onClick={closeNavigation}>Programs</NavLink>
-          <NavLink to="/communities" onClick={closeNavigation}>Communities</NavLink>
+          <NavLink to="/affiliates" onClick={closeNavigation}>Affiliates</NavLink>
           <NavLink to="/legacy" onClick={closeNavigation}>Legacy</NavLink>
           <NavLink to="/stories" onClick={closeNavigation}>Stories</NavLink>
           <NavLink to="/gallery" onClick={closeNavigation}>Gallery</NavLink>

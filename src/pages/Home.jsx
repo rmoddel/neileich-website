@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { CommunityList } from './MarketingPages'
+import { AffiliateList } from './MarketingPages'
+import { affiliateDescription } from './marketingContent'
 import './Marketing.css'
 
 const programHighlights = [
@@ -58,9 +59,10 @@ export default function Home() {
       </section>
       <section className="marketing-section">
         <div className="container">
-          <h2>Where we work</h2>
-          <CommunityList />
-          <Link to="/communities" className="marketing-text-link">Explore our communities <span aria-hidden="true">→</span></Link>
+          <h2>Neileich affiliates</h2>
+          <p>{affiliateDescription}</p>
+          <AffiliateList />
+          <Link to="/affiliates" className="marketing-text-link">Explore the affiliates <span aria-hidden="true">→</span></Link>
         </div>
       </section>
       <section className="marketing-section marketing-dark">

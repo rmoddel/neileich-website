@@ -10,6 +10,9 @@
     { "source": "/around-the-commons/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/atc", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
+  "redirects": [
+    { "source": "/communities", "destination": "/affiliates", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/photos/gallery", "destination": "/api/gallery?endpoint=public" },
     { "source": "/api/photos/admin", "destination": "/api/gallery?endpoint=admin" },
@@ -36,7 +39,8 @@
     { "source": "/api/parnas-hayom/verify-override", "destination": "/api/parnas-hayom/router?endpoint=verify-override" },
     { "source": "/about", "destination": "/_pages/about.html" },
     { "source": "/programs", "destination": "/_pages/programs.html" },
-    { "source": "/communities", "destination": "/_pages/communities.html" },
+    { "source": "/affiliates", "destination": "/_pages/affiliates.html" },
+    { "source": "/affiliates/:slug", "destination": "/_pages/affiliates/:slug.html" },
     { "source": "/gallery", "destination": "/_pages/gallery.html" },
     { "source": "/legacy", "destination": "/_pages/legacy.html" },
     { "source": "/stories", "destination": "/_pages/stories.html" },

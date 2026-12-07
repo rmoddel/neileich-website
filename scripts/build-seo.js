@@ -25,7 +25,9 @@ function renderHead(path) {
 
 for (const path of [...Object.keys(publicPages), ...privatePaths]) {
   const destination = pageOutputPath(path)
-  if (path !== '/' && !vercel.rewrites.some(rule => rule.source === path && rule.destination === destination)) {
+  const parent = publicPages[path]?.parent
+  const source = parent ? `${parent}/:slug` : path
+  if (path !== '/' && !vercel.rewrites.some(rule => rule.source === source && rule.destination === pageOutputPath(source))) {
     throw new Error(`Missing production rewrite: ${path} to ${destination}`)
   }
   const file = new URL(destination.slice(1), output)

@@ -232,7 +232,44 @@
   width: 100%;
 }
 
-.marketing-community-photos li > div {
+.marketing-affiliate-card {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+}
+
+.marketing-affiliate-card:hover h3,
+.marketing-affiliate-card:focus-visible h3 {
+  text-decoration: underline;
+}
+
+.marketing-affiliate-card:focus-visible {
+  outline-offset: -3px;
+}
+
+.marketing-affiliate-photo img {
+  border-radius: 8px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.marketing-affiliate-photo figcaption {
+  color: var(--marketing-muted);
+  font-size: .89rem;
+  margin-top: .5rem;
+}
+
+.marketing-affiliate-update {
+  margin-block: 1.25rem;
+}
+
+.marketing-affiliate-update h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin-bottom: .5rem;
+}
+
+.marketing-community-photos .marketing-affiliate-card > div {
   padding: .9rem 1rem 1.1rem;
 }
 

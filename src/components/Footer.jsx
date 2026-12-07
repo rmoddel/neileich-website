@@ -16,7 +16,7 @@ export default function Footer() {
             <h2>Explore</h2>
             <Link to="/about">Our Mission</Link>
             <Link to="/programs">Programs</Link>
-            <Link to="/communities">Communities</Link>
+            <Link to="/affiliates">Affiliates</Link>
             <Link to="/gallery">Photo Gallery</Link>
             <Link to="/stories">Stories</Link>
           </nav>
