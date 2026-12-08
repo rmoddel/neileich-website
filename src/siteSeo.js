@@ -33,7 +33,7 @@ export const publicPages = {
       name,
       parent: '/affiliates',
       title: `${name} | Neileich Affiliates`,
-      description: `${name} runs local youth programs inspired by Neileich in Lakewood Commons.`,
+      description: `The ${name} kehilla has made the Neileich approach its own.`,
       image: { path: `/communities/${slug}.webp`, width: 512, height: 320, alt: `Illustrative image for ${name}` },
     },
   ])),

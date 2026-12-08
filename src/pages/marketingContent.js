@@ -2,7 +2,7 @@ export const affiliates = [
   { name: 'Hearthstone', slug: 'hearthstone' },
   { name: 'Prospect Vines', slug: 'prospect-vines' },
   { name: 'Raintree', slug: 'raintree', rabbi: 'Rabbi Naftali Katz' },
-  { name: 'Fleer', slug: 'fleer', rabbi: 'Rabbi Schmeltzer' },
+  { name: 'Flair', slug: 'flair', rabbi: 'Rabbi Schmeltzer' },
   { name: 'Brookwood 3', slug: 'brookwood-3' },
   { name: 'Arlington', slug: 'arlington' },
   { name: 'Chestnut Gardens', slug: 'chestnut-gardens' },
@@ -11,7 +11,7 @@ export const affiliates = [
 ]
 
 export const affiliatePath = slug => `/affiliates/${slug}`
-export const affiliateDescription = 'Each kehilla runs its own programs, drawing on what began in Lakewood Commons.'
+export const affiliateDescription = 'Each kehilla brings the Neileich approach to life in its own way.'
 
 export const communityStories = [
   {

@@ -11,7 +11,8 @@
     { "source": "/atc", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
   "redirects": [
-    { "source": "/communities", "destination": "/affiliates", "permanent": true }
+    { "source": "/communities", "destination": "/affiliates", "permanent": true },
+    { "source": "/affiliates/fleer", "destination": "/affiliates/flair", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/photos/gallery", "destination": "/api/gallery?endpoint=public" },

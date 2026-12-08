@@ -77,7 +77,7 @@ export function Affiliate() {
             <figcaption>Illustrative image</figcaption>
           </figure>
           <div>
-            <p>{affiliate.name} brings the Neileich approach to its own programs.</p>
+            <p>The {affiliate.name} kehilla has made the Neileich approach its own.</p>
             {stories.map(({ title, source, text }) => (
               <article className="marketing-affiliate-update" key={title}>
                 <h2>{title}</h2>

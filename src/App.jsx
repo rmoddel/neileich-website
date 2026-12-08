@@ -31,6 +31,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/affiliates" element={<Affiliates />} />
+          <Route path="/affiliates/fleer" element={<Navigate to="/affiliates/flair" replace />} />
           <Route path="/affiliates/:slug" element={<Affiliate />} />
           <Route path="/communities" element={<Navigate to="/affiliates" replace />} />
           <Route path="/gallery" element={<Gallery />} />
