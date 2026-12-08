@@ -13,6 +13,7 @@ import Terms from './pages/Terms'
 import ParnasHayom from './pages/ParnasHayom'
 import ProgramsPage from './pages/ProgramsPage'
 import Donate from './pages/Donate'
+import LakewoodCommonsAppeal from './pages/LakewoodCommonsAppeal'
 import AroundTheCommons from './pages/AroundTheCommons'
 import AroundTheCommonsLogin from './pages/AroundTheCommonsLogin'
 import AtcZmanim from './pages/AtcZmanim'
@@ -43,6 +44,7 @@ function App() {
           <Route path="/parnas-hayom" element={<ParnasHayom />} />
           <Route path="/programs" element={<ProgramsPage />} />
           <Route path="/donate" element={<Donate />} />
+          <Route path="/give" element={<LakewoodCommonsAppeal />} />
           <Route path="/around-the-commons/login" element={<AroundTheCommonsLogin />} />
           <Route path="/around-the-commons" element={<AroundTheCommons />} />
           <Route path="/around-the-commons/photos" element={<ManagePhotos />} />

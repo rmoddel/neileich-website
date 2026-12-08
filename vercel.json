@@ -47,6 +47,7 @@
     { "source": "/stories", "destination": "/_pages/stories.html" },
     { "source": "/parnas-hayom", "destination": "/_pages/parnas-hayom.html" },
     { "source": "/donate", "destination": "/_pages/donate.html" },
+    { "source": "/give", "destination": "/_pages/give.html" },
     { "source": "/contact", "destination": "/_pages/contact.html" },
     { "source": "/privacy-policy", "destination": "/_pages/privacy-policy.html" },
     { "source": "/terms", "destination": "/_pages/terms.html" },

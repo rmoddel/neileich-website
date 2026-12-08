@@ -58,6 +58,11 @@ export const publicPages = {
     title: 'Parnas Hayom | Sponsor a Day of Torah Learning | Neileich',
     description: 'Choose a meaningful date to sponsor a day of Neileich programming and share a dedication in honor or in memory of someone.',
   },
+  '/give': {
+    name: 'Give to Lakewood Commons',
+    title: 'Help Keep Neileich Going in Lakewood Commons',
+    description: 'Help cover the cost of Night Seder, Shabbos programs, and chessed for children in Lakewood Commons. Give by card or Zelle.',
+  },
   '/donate': {
     name: 'Donate',
     title: 'Donate to Neileich | Support Lakewood Youth Programs',

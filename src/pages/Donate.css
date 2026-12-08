@@ -40,3 +40,5 @@
 
 .donate-page .donate-shell { padding-block: clamp(2rem, 5vw, 4rem); }
 .donate-page .donate-success { margin-block: 2rem; }
+
+#give-by-card { scroll-margin-top: 7rem; }
