@@ -17,7 +17,7 @@ export default function Home() {
           <div className="marketing-hero-copy">
             <p className="marketing-kicker">Neileich · Lakewood, New Jersey</p>
             <h1>Building<br />belonging.</h1>
-            <p>At Neileich in Lakewood Commons, children find friends to learn with and adults who know them by name.</p>
+            <p>At Neileich in Lakewood Commons, children find friends to learn with and adults who take the time to get to know them.</p>
             <div className="marketing-actions">
               <Link to="/donate" className="marketing-button">Support Neileich <span aria-hidden="true">→</span></Link>
               <Link to="/programs" className="marketing-text-link">Explore our programs <span aria-hidden="true">→</span></Link>

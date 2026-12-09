@@ -40,7 +40,7 @@ export function Affiliates() {
       </MarketingIntro>
       <section className="marketing-section">
         <div className="container">
-          <p className="marketing-lead">Images are illustrative.</p>
+          <p className="marketing-photo-disclaimer">The images below are placeholders. We’ll add photos of each kehilla as they come in.</p>
           <AffiliateList showPhotos />
           <Link className="marketing-text-link" to="/contact">Ask about local programs</Link>
         </div>

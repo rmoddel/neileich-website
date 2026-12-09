@@ -213,6 +213,17 @@
   padding: 1.15rem .4rem .7rem 0;
 }
 
+.marketing-photo-disclaimer {
+  color: var(--marketing-muted);
+  font-size: .875rem;
+  font-style: italic;
+  margin: 0 0 .75rem;
+}
+
+.marketing-photo-disclaimer + .marketing-community-photos {
+  margin-top: .85rem;
+}
+
 .marketing-community-photos {
   gap: 1.25rem;
 }
