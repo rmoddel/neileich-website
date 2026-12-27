@@ -113,19 +113,8 @@ export function Legacy() {
       <section className="marketing-section marketing-warm" id="memorial-dedications">
         <div className="container">
           <h2>Memorial dedications</h2>
-          <p className="marketing-lead">Ask us how to dedicate a learning or chessed program in memory of a loved one.</p>
-          <div className="marketing-memorial-grid">
-            <article>
-              <p className="marketing-kicker">In loving memory</p>
-              <h3>Mrs. Faiga Japha a”h</h3>
-              <Link className="marketing-text-link" to="/contact" aria-label="Ask about a dedication in memory of Mrs. Faiga Japha">Ask about a dedication <span aria-hidden="true">→</span></Link>
-            </article>
-            <article>
-              <p className="marketing-kicker">In loving memory</p>
-              <h3>Mrs. Miriam Weiss a”h</h3>
-              <Link className="marketing-text-link" to="/contact" aria-label="Ask about a dedication in memory of Mrs. Miriam Weiss">Ask about a dedication <span aria-hidden="true">→</span></Link>
-            </article>
-          </div>
+          <p className="marketing-lead">Dedicate a learning or chessed program in memory of a loved one.</p>
+          <Link className="cta-btn marketing-cta" to="/donate">Donate <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </div>
