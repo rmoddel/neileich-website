@@ -56,18 +56,22 @@ function Prices({ text }) {
 }
 
 function Corner({ c, children, libraryPhotos }) {
-  return <div className="nw-corner">
+  return <div className="nw-stack nw-side">
+    <div className="nw-frame nw-corner">
     <h3>{c.corner}</h3>
     {children}
     <b>{c.appeal}</b><p>{c.sponsorship}</p>
     <h5>{c.shabbosPrograms}</h5><Prices text={c.chaburos}/>
     <h5>{c.weeklyPrograms}</h5><Prices text={c.programs}/>
     {(c.sponsor || c.sponsorPhone) && <div className="nw-sponsor">{c.sponsor}<b>{c.sponsorPhone}</b></div>}
+    </div>
+    <div className="nw-frame nw-libraries">
     {libraryPhotos}<h2>{c.libraries}</h2>
     {c.libraryDetails.split(/\n\s*\n/).map((block,i) => {
       const [name,...details] = block.split('\n')
       return <p key={i}><b>{name}</b>{details.length > 0 && '\n' + details.join('\n')}</p>
     })}
+    </div>
   </div>
 }
 
@@ -129,24 +133,29 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
       <div className="nw-head"><div><small>{c.kicker}</small><h1>{c.masthead}</h1></div>
         <div>{c.dates}</div><div className="nw-key"><small>{c.lecht}</small><Times value={z.candle_lighting}/></div>
       </div>
-      {pictures('top')}<Schedule c={c} z={z}/>
+      {pictures('top')}<div className="nw-frame nw-schedule"><Schedule c={c} z={z}/></div>
       <div className="nw-columns">
-        <div>
+        <div className="nw-stack">
+          <div className="nw-frame">
           <h2>{c.contest}</h2><p>{c.invitation}</p>
           {c.entry && <p className="nw-entry"><Emphasis text={expand(c.entry,c)}/></p>}
           {c.disclaimer && <p><small><i>{c.disclaimer}</i></small></p>}{pictures('contest')}
-          <h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}
-          <h2>{c.free}</h2>{render('free')}
+          </div>
+          <div className="nw-frame"><h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}</div>
+          <div className="nw-frame"><h2>{c.free}</h2>{render('free')}</div>
         </div>
         <Corner c={c} libraryPhotos={pictures('libraries')}>{render('corner')}</Corner>
       </div>
     </div>
     <div className="nw-sheet nw-back">
       <div className="nw-head">{c.paper}<small>{c.dates} · 02</small></div>
+      <div className="nw-frame nw-classifieds">
       <div className="nw-bar">{c.classified}<span>{expand(c.rate,c)}</span></div>
       <p className="nw-instructions"><Emphasis text={expand(c.instructions,c)}/></p>
       {pictures('back')}<div className="nw-ads">{render('ads')}</div>
-      {pictures('bottom')}<div className="nw-foot">{render('info')}
+      {pictures('bottom')}
+      </div>
+      <div className="nw-frame nw-foot">{render('info')}
         {[[c.textAds,c.subscribeText,c.textContact],[c.paperAds,c.subscribeEmail,c.paperContact]].map((row,i) =>
           <div key={i}>{row.map((text,j) => <span key={j}><Emphasis text={expand(text,c)}/></span>)}</div>)}
       </div>
