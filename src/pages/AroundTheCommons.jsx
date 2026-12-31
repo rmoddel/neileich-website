@@ -1,5 +1,5 @@
 import DraftRecovery from './DraftRecovery.jsx'
-import { verifyDraft, restoreEntries } from './draftRecovery.js'
+import { verifyDraft, restoreEntries, linkedCopy } from './draftRecovery.js'
 import WeeklyPhotos from './WeeklyPhotos.jsx'
 import { weeklySection, sectionNames } from './weeklyData.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -172,6 +172,7 @@ export default function AroundTheCommons() {
   const legacy = locked && !display.some(isLayout)
   const needsTemplate = !!issue && !locked && !entries.some(isLayout)
   const copy = readCopy(entries, week)
+  const recovered = linkedCopy(location.hash, week, copy)
   function openPanel(id) {
     const panel = document.getElementById(id)
     if (!panel) return
@@ -200,6 +201,17 @@ export default function AroundTheCommons() {
       {entries.some(entry => entry.id && entry.is_test) && !publishedView && !locked && <button onClick={deleteAllTestEntries} disabled={busy || dirty}>Delete All Test Announcements ({entries.filter(entry => entry.id && entry.is_test).length})</button>}
       {issue?.published?.length > 0 && <button onClick={() => setPublishedView(value => !value)}>{publishedView ? 'View working sheet' : 'View approved edition'}</button>}
       <button onClick={async () => { try { const response = await fetch('/api/around-the-commons/auth/logout', { method: 'POST', credentials: 'same-origin' }); if (!response.ok) throw new Error('Sign-out is temporarily unavailable.'); navigate('/around-the-commons/login', { replace: true }) } catch (error) { setMessage(error.message) } }}>Sign out</button></div></div>
+    {issue && recovered && !locked && <div className="atc-recovery">
+      <strong>Recover wording for {week}</strong>
+      <p>{recovered.masthead} · {recovered.invitation}</p>
+      <button disabled={busy || dirty || shabbosDirty} onClick={() => {
+        setEntries(old => withCopy(old, recovered))
+        setDirty(true)
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+        openPanel('weekly-contest')
+        setMessage('Recovered for review. Check the wording and click Save Draft to save online.')
+      }}>Load recovered wording</button>
+    </div>}
     {recent && <div className="atc-recovery">
       <strong>Recent online drafts by last content update</strong>
       {recent.length === 0 && <p>No open issues with saved content found.</p>}

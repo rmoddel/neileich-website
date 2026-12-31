@@ -139,3 +139,32 @@ test('Apps Script ingestion passes the source identity and cleaned payload to Ne
   assert.equal(captured.values[1], 'message-1')
   assert.match(captured.values[6], /Gemini wording/)
 })
+
+test('layout-only draft works without Publication Info and remains recognizable after approval', async () => {
+  const week = '2027-01-01'
+  const layout = { category:'Publication Info', title:'ATC weekly layout / v1', body:'Weekly edition settings', notes:'{"masthead":"Example"}', sort_order:99999, review_status:'READY' }
+  let rows = []
+  let active = ['Community Updates']
+  const sql = (strings,...values) => {
+    const q = strings.join('?')
+    if (q.startsWith('select category,')) return active.map(category => ({category}))
+    if (q.startsWith('select save_newsletter_draft')) {
+      rows = JSON.parse(values[1])
+      if (rows.some(r => !active.includes(r.category))) throw new Error('Choose a configured category')
+      return []
+    }
+    if (q.startsWith('select id::text')) return rows
+    if (q.startsWith('select snapshot')) return [{snapshot:{entries:rows}}]
+    return []
+  }
+  const result = await saveDraft(week,[layout],sql)
+  assert.equal(rows[0].category,'Community Updates')
+  assert.deepEqual(result.entries,[layout])
+  assert.deepEqual(result.published,[layout])
+  await assert.rejects(saveDraft(week,[layout,{category:'Invalid',body:'Notice'}],sql), /configured category/)
+  active.push('Publication Info')
+  await saveDraft(week,[layout],sql)
+  assert.equal(rows[0].category,'Publication Info')
+  active = []
+  await assert.rejects(saveDraft(week,[layout],sql), /No newsletter categories/)
+})

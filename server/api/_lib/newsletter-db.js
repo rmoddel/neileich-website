@@ -6,6 +6,16 @@ export function newsletterDb() {
   return neon(process.env.DATABASE_URL)
 }
 
+// The layout is internal metadata. Older installations may not have the
+// Publication Info category. Keep the API representation stable for old tabs.
+function layoutRow(row) {
+  return row?.title === 'ATC weekly layout / v1' && row.body === 'Weekly edition settings'
+}
+
+function editorRow(row) {
+  return layoutRow(row) ? { ...row, category: 'Publication Info' } : row
+}
+
 export async function getIssue(week, sql = newsletterDb()) {
   if (!validIssueWeek(week)) throw new Error('Invalid Friday issue date')
   const [issueRows, entries, publishedRows, shabbosRows, categories] = await Promise.all([
@@ -19,8 +29,8 @@ export async function getIssue(week, sql = newsletterDb()) {
   return {
     week,
     issue: issueRows[0] || { issue_week: week, status: 'DRAFT' },
-    entries,
-    published: snapshot?.entries || [],
+    entries: entries.map(editorRow),
+    published: (snapshot?.entries || []).map(editorRow),
     publishedMeta: snapshot ? { shabbos: snapshot.shabbos, categories: snapshot.categories } : null,
     shabbos: shabbosRows[0] || null,
     categories,
@@ -34,6 +44,16 @@ export async function listWeeks(sql = newsletterDb()) {
 
 export async function saveDraft(week, changes, sql = newsletterDb()) {
   if (!validIssueWeek(week) || !Array.isArray(changes) || changes.length > 300) throw new Error('Invalid draft')
+  if (changes.some(layoutRow)) {
+    const categories = await sql`select category,print_order,usage from newsletter_categories where active=true order by print_order,category`
+    const active = categories.map(c => c.category)
+    const storage = ['Publication Info', 'Publication Information', 'Other Notices', 'Community Updates']
+      .find(name => active.includes(name)) || active[0]
+    if (!storage) throw new Error('No newsletter categories are active. Enable a category before saving.')
+    // Only the reserved record gets mapped. Real listings still undergo the
+    // database's category, approval and revision checks without modification.
+    changes = changes.map(row => layoutRow(row) ? { ...row, category: storage } : row)
+  }
   await sql`select save_newsletter_draft(${week}::date,${JSON.stringify(changes)}::jsonb)`
   return getIssue(week, sql)
 }

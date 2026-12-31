@@ -56,3 +56,19 @@ export function restoreEntries(saved, live) {
   }
   return result
 }
+
+// A recovery link carries wording in a URL fragment, never in an API query.
+// Return only editable text fields. The user must review and explicitly save.
+export function linkedCopy(hash, week, copy) {
+  if (!hash.startsWith('#restore=') || hash.length > 24000) return null
+  const params = new URLSearchParams(hash.slice(1))
+  if (!week || params.get('restore') !== week) return null
+  const next = { ...copy }
+  let changed = false
+  for (const key of Object.keys(copy)) {
+    if (typeof copy[key] !== 'string' || !params.has(key)) continue
+    next[key] = params.get(key)
+    changed ||= next[key] !== copy[key]
+  }
+  return changed ? next : null
+}
