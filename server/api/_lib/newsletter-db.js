@@ -10,7 +10,7 @@ export async function getIssue(week, sql = newsletterDb()) {
   if (!validIssueWeek(week)) throw new Error('Invalid Friday issue date')
   const [issueRows, entries, publishedRows, shabbosRows, categories] = await Promise.all([
     sql`select issue_week::text as issue_week,status,date_line,intro,approved_at,approved_by,sent_at,pdf_url,error from newsletter_issues where issue_week=${week}::date`,
-    sql`select id::text as id,issue_week::text as issue_week,category,title,body,contact,event_date,price,flags,original_text,review_status,sort_order,processed_at,notes,is_important,is_test,version as revision from newsletter_announcements where issue_week=${week}::date and deleted_at is null order by sort_order,id`,
+    sql`select id::text as id,issue_week::text as issue_week,category,title,body,contact,event_date,price,flags,original_text,review_status,sort_order,processed_at,updated_at,notes,is_important,is_test,version as revision from newsletter_announcements where issue_week=${week}::date and deleted_at is null order by sort_order,case when title = 'ATC weekly layout / v1' then updated_at end desc nulls last,id`,
     sql`select snapshot,approved_at,approved_by from newsletter_published where issue_week=${week}::date`,
     sql`select issue_week::text as issue_week,parsha_he,parsha_en,friday_date,shabbos_date,candle_lighting,friday_sunset,sof_zman_shema_gra,shabbos_ends,source,verification_status,notes,shacharis,sof_zman_shema_mga,shabbos_mincha,motzai_maariv,friday_mincha,friday_maariv,erev_shabbos_mincha,original_values from newsletter_zmanim where issue_week=${week}::date`,
     sql`select category,print_order,usage from newsletter_categories where active=true order by print_order,category`,
@@ -101,4 +101,12 @@ export async function saveShabbos(week, data, sql = newsletterDb()) {
   if (data.verification_status === 'VERIFIED' && ['candle_lighting', 'friday_sunset', 'shacharis', 'sof_zman_shema_mga', 'sof_zman_shema_gra', 'motzai_maariv'].some(field => !data[field]?.trim())) throw new Error('Required official zmanim must be filled before verification')
   await sql`select save_newsletter_shabbos(${week}::date,${JSON.stringify(data)}::jsonb)`
   return getIssue(week, sql)
+}
+
+export async function recentDrafts(sql = newsletterDb()) {
+  return sql`select a.issue_week::text as week, max(a.updated_at) as modified,
+    count(*) filter (where a.title <> 'ATC weekly layout / v1')::int as announcements
+    from newsletter_announcements a join newsletter_issues i using (issue_week)
+    where a.deleted_at is null and i.status <> 'APPROVED'
+    group by a.issue_week order by max(a.updated_at) desc limit 25`
 }

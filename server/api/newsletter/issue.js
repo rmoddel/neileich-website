@@ -1,6 +1,6 @@
 import { requireSession } from '../_lib/newsletter-auth.js'
 import { getCurrentIssueWeek, validIssueWeek } from '../_lib/newsletter-config.js'
-import { getIssue, listWeeks } from '../_lib/newsletter-db.js'
+import { getIssue, listWeeks, recentDrafts } from '../_lib/newsletter-db.js'
 import { fetchScheduleWeek } from '../_lib/newsletter-schedule.js'
 
 export default async function handler(req, res) {
@@ -10,6 +10,7 @@ export default async function handler(req, res) {
   const week = req.query.week || getCurrentIssueWeek()
   if (!validIssueWeek(week)) return res.status(400).json({ error: 'Choose a Friday issue date.' })
   try {
+    if (req.query.recent === '1') return res.status(200).json({ drafts: await recentDrafts() })
     const [issue, weeks] = await Promise.all([getIssue(week), listWeeks()])
     if (!issue.shabbos && issue.issue.status !== 'APPROVED') {
       try {

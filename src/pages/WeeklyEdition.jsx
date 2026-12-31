@@ -134,7 +134,7 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
         <div>
           <h2>{c.contest}</h2><p>{c.invitation}</p>
           {c.entry && <p className="nw-entry"><Emphasis text={expand(c.entry,c)}/></p>}
-          <p>{c.disclaimer}</p>{pictures('contest')}
+          {c.disclaimer && <p><small><i>{c.disclaimer}</i></small></p>}{pictures('contest')}
           <h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}
           <h2>{c.free}</h2>{render('free')}
         </div>

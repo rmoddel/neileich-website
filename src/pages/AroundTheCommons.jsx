@@ -1,3 +1,5 @@
+import DraftRecovery from './DraftRecovery.jsx'
+import { verifyDraft, restoreEntries } from './draftRecovery.js'
 import WeeklyPhotos from './WeeklyPhotos.jsx'
 import { weeklySection, sectionNames } from './weeklyData.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -35,6 +37,7 @@ export default function AroundTheCommons() {
   const [week, setWeek] = useState('')
   const [entries, setEntries] = useState([])
   const [selected, setSelected] = useState(null)
+  const [recent, setRecent] = useState(null)
   const [message, setMessage] = useState('')
   const [working, setBusy] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -69,10 +72,43 @@ export default function AroundTheCommons() {
     setSelected(next); setDirty(true)
   }
   async function save() {
+    if (busy || !issue || locked) return
     setBusy(true); setMessage('')
-    try { const data = await api('draft', { method: 'POST', body: JSON.stringify({ week, changes: withCopy(entries, readCopy(entries, week)) }) }); setIssue(old => ({ ...old, ...data, shabbos: data.shabbos || old.shabbos })); setEntries(data.entries); setSelected(null); setDirty(false); setMessage('Draft saved to Neon.') }
-    catch (error) { setMessage(error.message) }
-    finally { setBusy(false) }
+    let saved = false
+    try {
+      if (dirty || needsTemplate) {
+        const changes = withCopy(entries, readCopy(entries, week))
+        const data = await api('draft', { method: 'POST', body: JSON.stringify({ week, changes }) })
+        if (!verifyDraft(changes, data, week)) throw new Error('Server response did not match all submitted entries. Check this issue in a separate tab before retrying.')
+        setIssue(old => ({ ...old, ...data, shabbos: data.shabbos || old.shabbos }))
+        setEntries(data.entries)
+        setSelected(null)
+        setDirty(false)
+        setRecent(null)
+        saved = true
+      }
+      if (shabbosDirty) {
+        await saveShabbosDetails(saved ? 'Weekly content saved. ' : '')
+      } else setMessage('Draft saved online and checked for ' + week + '.')
+    } catch (error) {
+      setMessage('Save not confirmed. Download a backup before leaving. ' + error.message)
+    } finally { setBusy(false) }
+  }
+  function restore(draft) {
+    if (dirty || shabbosDirty || busy || locked || draft.week !== week) return
+    const merged = draft.dirty ? restoreEntries(draft.entries, entries) : entries
+    if (!merged) {
+      setMessage('This backup overlaps newer or deleted entries. Download it for comparison. Nothing was replaced.')
+      return
+    }
+    setEntries(merged)
+    setSelected(null)
+    setDirty(draft.dirty)
+    if (draft.shabbosDirty) {
+      setShabbosDraft(draft.shabbosDraft)
+      setShabbosDirty(true)
+    }
+    setMessage('Browser backup restored for review. Save Draft to keep it online.')
   }
   async function approve() {
     if (overflow || !entries.some(isLayout)) { setMessage('Check the layout and save the weekly wording before approval.'); return }
@@ -85,12 +121,12 @@ export default function AroundTheCommons() {
     catch (error) { setMessage(error.message) }
     finally { setBusy(false) }
   }
-  async function saveShabbosDetails() {
+  async function saveShabbosDetails(prefix = '') {
     const replaceVerified = issue?.shabbos?.verification_status === 'VERIFIED'
-    if (replaceVerified && !window.confirm(`Replace verified zmanim for ${week}? This changes the working issue but not an approved snapshot.`)) return
+    if (replaceVerified && !window.confirm(`Replace verified zmanim for ${week}? This changes the working issue but not an approved snapshot.`)) { setMessage(prefix + "Shabbos details remain unsaved."); return }
     setBusy(true); setMessage('')
-    try { const data = await api('shabbos', { method: 'POST', body: JSON.stringify({ week, shabbos: { ...shabbosDraft, replace_verified: replaceVerified } }) }); setIssue(old => ({ ...old, shabbos: data.shabbos })); setShabbosDraft(data.shabbos); setShabbosDirty(false); setMessage('Shabbos details saved.') }
-    catch (error) { setMessage(error.message) }
+    try { const data = await api('shabbos', { method: 'POST', body: JSON.stringify({ week, shabbos: { ...shabbosDraft, replace_verified: replaceVerified } }) }); setIssue(old => ({ ...old, shabbos: data.shabbos })); setShabbosDraft(data.shabbos); setShabbosDirty(false); setMessage(prefix + 'Shabbos details saved.') }
+    catch (error) { setMessage(prefix + 'Shabbos details were not saved. ' + error.message) }
     finally { setBusy(false) }
   }
   async function loadOfficialSchedule() {
@@ -156,11 +192,31 @@ export default function AroundTheCommons() {
       </>}
       <Link className="atc-button" to="/around-the-commons/photos">Manage Photos</Link><Link className="atc-button" to={'/around-the-commons/import?week=' + encodeURIComponent(week)} onClick={event => {
         if (busy || dirty || shabbosDirty) { event.preventDefault(); setMessage('Save changes before importing a spreadsheet.') }
-      }}>Import Spreadsheet</Link><Link className="atc-button" to="/around-the-commons/zmanim">Zmanim</Link><button onClick={add} disabled={busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || (!dirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
+      }}>Import Spreadsheet</Link><Link className="atc-button" to="/around-the-commons/zmanim">Zmanim</Link><button disabled={busy} onClick={async () => {
+        if (recent) { setRecent(null); return }
+        try { setRecent((await api('issue?recent=1')).drafts) }
+        catch (error) { setMessage(error.message) }
+      }}>{recent ? 'Hide recent drafts' : 'Find saved drafts'}</button><button onClick={add} disabled={!issue || busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || (!dirty && !shabbosDirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={!issue || busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
       {entries.some(entry => entry.id && entry.is_test) && !publishedView && !locked && <button onClick={deleteAllTestEntries} disabled={busy || dirty}>Delete All Test Announcements ({entries.filter(entry => entry.id && entry.is_test).length})</button>}
       {issue?.published?.length > 0 && <button onClick={() => setPublishedView(value => !value)}>{publishedView ? 'View working sheet' : 'View approved edition'}</button>}
       <button onClick={async () => { try { const response = await fetch('/api/around-the-commons/auth/logout', { method: 'POST', credentials: 'same-origin' }); if (!response.ok) throw new Error('Sign-out is temporarily unavailable.'); navigate('/around-the-commons/login', { replace: true }) } catch (error) { setMessage(error.message) } }}>Sign out</button></div></div>
+    {recent && <div className="atc-recovery">
+      <strong>Recent online drafts by last content update</strong>
+      {recent.length === 0 && <p>No open issues with saved content found.</p>}
+      {recent.map(item => <div key={item.week}>
+        <button disabled={busy || dirty || shabbosDirty} onClick={() => load(item.week)}>Open {item.week}</button>
+        {item.announcements} announcements · {new Date(item.modified).toLocaleString()}
+      </div>)}
+    </div>}
     {message && <p className="atc-message" role="status">{message}</p>}
+    {issue && !locked && <DraftRecovery key={week} username={user.username} week={week} entries={entries}
+      dirty={dirty} shabbosDirty={shabbosDirty} shabbosDraft={shabbosDraft} busy={busy}
+      restore={restore} openWeek={load} serverRows={issue.entries}
+      chooseLayout={row => {
+        setEntries(old => withCopy(old, readCopy([row], week)))
+        setDirty(true)
+        setMessage('Review this layout before saving.')
+      }}/>}
     <div className="atc-workspace"><div className="atc-preview">{displayIssue && (legacy
         ? <AtcNewsletter issue={displayIssue} entries={display} />
         : <>
@@ -168,7 +224,7 @@ export default function AroundTheCommons() {
           <WeeklyEdition issue={shabbosDirty && !locked ? { ...issue, shabbos: shabbosDraft } : displayIssue}
             entries={display} selected={selected} onSelect={locked || busy ? null : setSelected} onOverflow={setOverflow}/>
         </>)}</div>
-      {!publishedView && !locked && <aside className="atc-editor">{needsTemplate && <p>Save Draft to include the weekly template in this issue.</p>}<WeeklyFields copy={copy} change={changeCopy} disabled={busy}/>{user.approver ? <WeeklyPhotos key={week} photos={copy.photos} change={changeCopy} disabled={busy} uploading={uploading} setUploading={setUploading}/> : <p>Photo placement and private photo previews require an administrator.</p>}<details className="atc-shabbos-editor"><summary>Shabbos details {shabbosDirty ? '· Unsaved' : ''}</summary><p>Separate times with / and add * after each downstairs time, e.g. 5:43 / 5:55*. Check locations after loading the schedule.</p><button className="atc-save-shabbos" onClick={loadOfficialSchedule} disabled={busy}>Load official shul schedule</button>{shabbosFields.map(([field, label]) => <label key={field}>{label}<input value={shabbosDraft[field] || ''} dir="auto" onChange={event => { setShabbosDraft(old => ({ ...old, [field]: event.target.value })); setShabbosDirty(true) }} disabled={locked} /></label>)}<label>Verification<select value={shabbosDraft.verification_status || 'NEEDS_REVIEW'} onChange={event => { setShabbosDraft(old => ({ ...old, verification_status: event.target.value })); setShabbosDirty(true) }}><option>NEEDS_REVIEW</option><option>VERIFIED</option></select></label><button className="atc-save-shabbos" onClick={saveShabbosDetails} disabled={!shabbosDirty || busy || locked}>Save Shabbos details</button></details><h2>Announcement editor</h2><p>Use Classifieds &amp; Services, Selling / For Rent or Looking For for paid ads. Use Community Updates or Lost &amp; Found for free listings.</p><div className="atc-entry-list" aria-label="All announcements">{entries.filter(entry => !isLayout(entry)).map((entry, index) => <div className="atc-entry-row" key={entry.id || `new-${index}`}><button className={entry === selected ? 'active' : ''} onClick={() => setSelected(entry)}>{entry.review_status === 'EXCLUDE' ? 'Excluded · ' : ''}{entry.title || entry.body?.slice(0, 48) || 'New announcement'}</button><button className="atc-trash" aria-label={`Delete ${entry.title || 'announcement'}`} title="Delete announcement" onClick={() => deleteEntry(entry)} disabled={busy}><Trash2 size={15} aria-hidden="true" /></button></div>)}</div>{current ? <>
+      {issue && !publishedView && !locked && <aside className="atc-editor"><fieldset disabled={working} className="atc-controls">{needsTemplate && <p>Save Draft to include the weekly template in this issue.</p>}<WeeklyFields copy={copy} change={changeCopy} disabled={busy}/>{user.approver ? <WeeklyPhotos key={week} photos={copy.photos} change={changeCopy} disabled={busy} uploading={uploading} setUploading={setUploading}/> : <p>Photo placement and private photo previews require an administrator.</p>}<details className="atc-shabbos-editor"><summary>Shabbos details {shabbosDirty ? '· Unsaved' : ''}</summary><p>Separate times with / and add * after each downstairs time, e.g. 5:43 / 5:55*. Check locations after loading the schedule.</p><button className="atc-save-shabbos" onClick={loadOfficialSchedule} disabled={busy}>Load official shul schedule</button>{shabbosFields.map(([field, label]) => <label key={field}>{label}<input value={shabbosDraft[field] || ''} dir="auto" onChange={event => { setShabbosDraft(old => ({ ...old, [field]: event.target.value })); setShabbosDirty(true) }} disabled={locked} /></label>)}<label>Verification<select value={shabbosDraft.verification_status || 'NEEDS_REVIEW'} onChange={event => { setShabbosDraft(old => ({ ...old, verification_status: event.target.value })); setShabbosDirty(true) }}><option>NEEDS_REVIEW</option><option>VERIFIED</option></select></label><button className="atc-save-shabbos" onClick={() => saveShabbosDetails()} disabled={!shabbosDirty || busy || locked}>Save Shabbos details</button></details><h2>Announcement editor</h2><p>Use Classifieds &amp; Services, Selling / For Rent or Looking For for paid ads. Use Community Updates or Lost &amp; Found for free listings.</p><div className="atc-entry-list" aria-label="All announcements">{entries.filter(entry => !isLayout(entry)).map((entry, index) => <div className="atc-entry-row" key={entry.id || `new-${index}`}><button className={entry === selected ? 'active' : ''} onClick={() => setSelected(entry)}>{entry.review_status === 'EXCLUDE' ? 'Excluded · ' : ''}{entry.title || entry.body?.slice(0, 48) || 'New announcement'}</button><button className="atc-trash" aria-label={`Delete ${entry.title || 'announcement'}`} title="Delete announcement" onClick={() => deleteEntry(entry)} disabled={busy}><Trash2 size={15} aria-hidden="true" /></button></div>)}</div>{current ? <>
         <p>Weekly section · <strong>{sectionNames[weeklySection(current)]}</strong></p><label>Category<select value={current.category} onChange={event => update('category', event.target.value)}>{categories.map(category => <option key={category}>{category}</option>)}</select></label>
         <label>Title<input value={current.title || ''} onChange={event => update('title', event.target.value)} dir="auto" /></label>
         <label>Wording<textarea value={current.body || ''} onChange={event => update('body', event.target.value)} dir="auto" rows="8" /></label>
@@ -182,6 +238,6 @@ export default function AroundTheCommons() {
         <div className="atc-order"><button onClick={() => move(-1)}>Move up</button><button onClick={() => move(1)}>Move down</button></div>
         {warning(current, week).map(value => <p className="atc-warning" key={value}>{value}</p>)}
         {current.original_text && <details><summary>Original submission</summary><p dir="auto">{current.original_text}</p></details>}
-      </> : <p>Select an announcement in the page to edit it.</p>}</aside>}</div>
+      </> : <p>Select an announcement in the page to edit it.</p>}</fieldset></aside>}</div>
   </div>
 }
