@@ -4,9 +4,11 @@ import { Trash2 } from 'lucide-react'
 import AtcNewsletter from './AtcNewsletter.jsx'
 import { displayCategory } from './atcLayout.js'
 import './AroundTheCommons.css'
+import WeeklyEdition, { WeeklyFields } from './WeeklyEdition.jsx'
+import { isLayout, readCopy, withCopy } from './weeklyCopy.js'
 
 const defaults = ['Neileich Updates', 'Mazel Tov', 'Community Updates', 'Events & Shiurim', 'Classifieds', 'Looking For', 'Selling / For Rent', 'Lost & Found', 'Other community notices', 'Publication Info']
-const shabbosFields = [['parsha_he', 'Parsha (Hebrew)'], ['parsha_en', 'Parsha (English)'], ['candle_lighting', 'Candle lighting'], ['friday_mincha', 'Friday Mincha'], ['friday_maariv', 'Friday Maariv'], ['shacharis', 'Shacharis'], ['sof_zman_shema_gra', 'Sof zman Shema (GRA)'], ['sof_zman_shema_mga', 'Sof zman Shema (MGA)'], ['shabbos_mincha', 'Shabbos Mincha'], ['motzai_maariv', 'Motzai Shabbos Maariv'], ['friday_sunset', 'Friday sunset'], ['shabbos_ends', 'Shabbos ends'], ['source', 'Official source'], ['notes', 'Notes']]
+const shabbosFields = [['parsha_he', 'Parsha (Hebrew)'], ['parsha_en', 'Parsha (English)'], ['candle_lighting', 'Lecht Benchin'], ['erev_shabbos_mincha', 'Erev Shabbos Mincha'], ['friday_mincha', 'Friday Mincha'], ['friday_maariv', 'Friday Maariv'], ['shacharis', 'Shacharis'], ['sof_zman_shema_gra', 'Sof zman Shema (GRA)'], ['sof_zman_shema_mga', 'Sof zman Shema (MGA)'], ['shabbos_mincha', 'Shabbos Mincha'], ['motzai_maariv', 'Motzai Shabbos Maariv'], ['friday_sunset', 'Friday sunset'], ['shabbos_ends', 'Shabbos ends'], ['source', 'Official source'], ['notes', 'Notes']]
 const emptyEntry = (category, order) => ({ id: '', category, title: '', body: '', contact: '', event_date: '', price: '', flags: '', notes: '', review_status: 'NEEDS_REVIEW', sort_order: String(order), is_important: false, is_test: false })
 async function api(path, options) {
   const response = await fetch(`/api/newsletter/${path}`, { credentials: 'same-origin', cache: 'no-store', ...options, headers: { 'Content-Type': 'application/json', ...options?.headers } })
@@ -33,6 +35,7 @@ export default function AroundTheCommons() {
   const [selected, setSelected] = useState(null)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [overflow, setOverflow] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [publishedView, setPublishedView] = useState(false)
   const [shabbosDraft, setShabbosDraft] = useState({ verification_status: 'NEEDS_REVIEW' })
@@ -41,7 +44,7 @@ export default function AroundTheCommons() {
   useEffect(() => { api('session').then(data => setUser(data.user)).catch(() => {}).finally(() => setAuthLoading(false)) }, [])
   const load = useCallback(async chosen => {
     setBusy(true); setMessage('')
-    try { const data = await api(`issue${chosen ? `?week=${encodeURIComponent(chosen)}` : ''}`); setIssue(data); setWeek(data.week); setEntries(data.entries); setSelected(null); setDirty(false); setShabbosDraft(data.shabbos || { verification_status: 'NEEDS_REVIEW' }); setShabbosDirty(false); setPublishedView(data.issue.status === 'APPROVED'); if (data.scheduleWarning) setMessage(data.scheduleWarning); return true }
+    try { const data = await api(`issue${chosen ? `?week=${encodeURIComponent(chosen)}` : ''}`); setIssue(data); setWeek(data.week); setEntries(data.entries); setSelected(null); setDirty(false); setShabbosDraft(data.shabbos || { verification_status: 'NEEDS_REVIEW' }); setShabbosDirty(false); setPublishedView(data.issue.status === 'APPROVED' || !!data.publishedMeta); if (data.scheduleWarning) setMessage(data.scheduleWarning); return true }
     catch (error) { setMessage(error.message); return false }
     finally { setBusy(false) }
   }, [])
@@ -63,11 +66,13 @@ export default function AroundTheCommons() {
   }
   async function save() {
     setBusy(true); setMessage('')
-    try { const data = await api('draft', { method: 'POST', body: JSON.stringify({ week, changes: entries }) }); setIssue(old => ({ ...old, ...data })); setEntries(data.entries); setSelected(null); setDirty(false); setMessage('Draft saved to Neon.') }
+    try { const data = await api('draft', { method: 'POST', body: JSON.stringify({ week, changes: withCopy(entries, readCopy(entries, week)) }) }); setIssue(old => ({ ...old, ...data, shabbos: data.shabbos || old.shabbos })); setEntries(data.entries); setSelected(null); setDirty(false); setMessage('Draft saved to Neon.') }
     catch (error) { setMessage(error.message) }
     finally { setBusy(false) }
   }
   async function approve() {
+    if (overflow || !entries.some(isLayout)) { setMessage('Check the layout and save the weekly wording before approval.'); return }
+    if (!entries.some(e => !isLayout(e) && e.review_status === 'READY')) { setMessage('Mark at least one announcement READY.'); return }
     if (dirty) { setMessage('Save the draft before approval.'); return }
     if (shabbosDirty) { setMessage('Save Shabbos details before approval.'); return }
     if (!window.confirm(`Approve the ${week} newsletter? This freezes the published edition.`)) return
@@ -123,17 +128,30 @@ export default function AroundTheCommons() {
   if (!user) return <Navigate to="/around-the-commons/login" replace />
   const display = publishedView && issue?.published?.length ? issue.published : entries
   const displayIssue = publishedView && issue?.publishedMeta ? { ...issue, shabbos: issue.publishedMeta.shabbos, categories: issue.publishedMeta.categories } : issue
-  const locked = issue?.issue?.status === 'APPROVED'
+  const locked = issue?.issue?.status === 'APPROVED' || !!issue?.publishedMeta || !!issue?.published?.length
+  const legacy = locked && !display.some(isLayout)
+  const needsTemplate = !!issue && !locked && !entries.some(isLayout)
+  const copy = readCopy(entries, week)
+  const changeCopy = (key, value) => {
+    setEntries(old => withCopy(old, { ...readCopy(old, week), [key]: value }))
+    setDirty(true)
+  }
   return <div className="atc-shell">
-    <div className="atc-toolbar"><div><p>AROUND THE COMMONS · EDITOR</p><h1>{week || 'Newsletter'}</h1><span>{issue?.issue?.status || 'DRAFT'} · {user.username}</span></div>
+    <div className="atc-toolbar"><div><p>NEILEICH WEEKLY · EDITOR</p><h1>{week || 'Newsletter'}</h1><span>{issue?.issue?.status || 'DRAFT'} · {user.username}</span></div>
       <div className="atc-actions"><label>Issue <select value={week} disabled={busy} onChange={event => { if ((dirty || shabbosDirty) && !window.confirm('Discard unsaved changes?')) return; load(event.target.value) }}>{[...new Set([week, ...(issue?.weeks || [])])].filter(Boolean).map(value => <option key={value}>{value}</option>)}</select></label>
-      <Link className="atc-button" to="/around-the-commons/photos">Manage Photos</Link><Link className="atc-button" to="/around-the-commons/import">Import Spreadsheet</Link><Link className="atc-button" to="/around-the-commons/zmanim">Zmanim</Link><button onClick={add} disabled={busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || !dirty || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={busy || dirty || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue}>Print / Save PDF</button>
+      <Link className="atc-button" to="/around-the-commons/photos">Manage Photos</Link><Link className="atc-button" to="/around-the-commons/import">Import Spreadsheet</Link><Link className="atc-button" to="/around-the-commons/zmanim">Zmanim</Link><button onClick={add} disabled={busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || (!dirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
       {entries.some(entry => entry.id && entry.is_test) && !publishedView && !locked && <button onClick={deleteAllTestEntries} disabled={busy || dirty}>Delete All Test Announcements ({entries.filter(entry => entry.id && entry.is_test).length})</button>}
       {issue?.published?.length > 0 && <button onClick={() => setPublishedView(value => !value)}>{publishedView ? 'View working sheet' : 'View approved edition'}</button>}
       <button onClick={async () => { try { const response = await fetch('/api/around-the-commons/auth/logout', { method: 'POST', credentials: 'same-origin' }); if (!response.ok) throw new Error('Sign-out is temporarily unavailable.'); navigate('/around-the-commons/login', { replace: true }) } catch (error) { setMessage(error.message) } }}>Sign out</button></div></div>
     {message && <p className="atc-message" role="status">{message}</p>}
-    <div className="atc-workspace"><div className="atc-preview">{displayIssue && <AtcNewsletter issue={displayIssue} entries={display} selected={selected} onSelect={publishedView ? null : setSelected} />}</div>
-      {!publishedView && !locked && <aside className="atc-editor"><details className="atc-shabbos-editor"><summary>Shabbos details {shabbosDirty ? '· Unsaved' : ''}</summary><button className="atc-save-shabbos" onClick={loadOfficialSchedule} disabled={busy}>Load official shul schedule</button>{shabbosFields.map(([field, label]) => <label key={field}>{label}<input value={shabbosDraft[field] || ''} dir="auto" onChange={event => { setShabbosDraft(old => ({ ...old, [field]: event.target.value })); setShabbosDirty(true) }} disabled={locked} /></label>)}<label>Verification<select value={shabbosDraft.verification_status || 'NEEDS_REVIEW'} onChange={event => { setShabbosDraft(old => ({ ...old, verification_status: event.target.value })); setShabbosDirty(true) }}><option>NEEDS_REVIEW</option><option>VERIFIED</option></select></label><button className="atc-save-shabbos" onClick={saveShabbosDetails} disabled={!shabbosDirty || busy || locked}>Save Shabbos details</button></details><h2>Announcement editor</h2><div className="atc-entry-list" aria-label="All announcements">{entries.map((entry, index) => <div className="atc-entry-row" key={entry.id || `new-${index}`}><button className={entry === selected ? 'active' : ''} onClick={() => setSelected(entry)}>{entry.review_status === 'EXCLUDE' ? 'Excluded · ' : ''}{entry.title || entry.body?.slice(0, 48) || 'New announcement'}</button><button className="atc-trash" aria-label={`Delete ${entry.title || 'announcement'}`} title="Delete announcement" onClick={() => deleteEntry(entry)} disabled={busy}><Trash2 size={15} aria-hidden="true" /></button></div>)}</div>{current ? <>
+    <div className="atc-workspace"><div className="atc-preview">{displayIssue && (legacy
+        ? <AtcNewsletter issue={displayIssue} entries={display} />
+        : <>
+          {overflow && <p className="atc-overflow-warning" role="alert">Content exceeds two pages. Shorten the issue before approval or printing.</p>}
+          <WeeklyEdition issue={shabbosDirty && !locked ? { ...issue, shabbos: shabbosDraft } : displayIssue}
+            entries={display} selected={selected} onSelect={locked || busy ? null : setSelected} onOverflow={setOverflow}/>
+        </>)}</div>
+      {!publishedView && !locked && <aside className="atc-editor">{needsTemplate && <p>Save Draft to include the weekly template in this issue.</p>}<WeeklyFields copy={copy} change={changeCopy} disabled={busy}/><details className="atc-shabbos-editor"><summary>Shabbos details {shabbosDirty ? '· Unsaved' : ''}</summary><p>Separate times with / and add * after each downstairs time, e.g. 5:43 / 5:55*. Check locations after loading the schedule.</p><button className="atc-save-shabbos" onClick={loadOfficialSchedule} disabled={busy}>Load official shul schedule</button>{shabbosFields.map(([field, label]) => <label key={field}>{label}<input value={shabbosDraft[field] || ''} dir="auto" onChange={event => { setShabbosDraft(old => ({ ...old, [field]: event.target.value })); setShabbosDirty(true) }} disabled={locked} /></label>)}<label>Verification<select value={shabbosDraft.verification_status || 'NEEDS_REVIEW'} onChange={event => { setShabbosDraft(old => ({ ...old, verification_status: event.target.value })); setShabbosDirty(true) }}><option>NEEDS_REVIEW</option><option>VERIFIED</option></select></label><button className="atc-save-shabbos" onClick={saveShabbosDetails} disabled={!shabbosDirty || busy || locked}>Save Shabbos details</button></details><h2>Announcement editor</h2><p>Use Classifieds &amp; Services, Selling / For Rent or Looking For for paid ads. Use Community Updates or Lost &amp; Found for free listings.</p><div className="atc-entry-list" aria-label="All announcements">{entries.filter(entry => !isLayout(entry)).map((entry, index) => <div className="atc-entry-row" key={entry.id || `new-${index}`}><button className={entry === selected ? 'active' : ''} onClick={() => setSelected(entry)}>{entry.review_status === 'EXCLUDE' ? 'Excluded · ' : ''}{entry.title || entry.body?.slice(0, 48) || 'New announcement'}</button><button className="atc-trash" aria-label={`Delete ${entry.title || 'announcement'}`} title="Delete announcement" onClick={() => deleteEntry(entry)} disabled={busy}><Trash2 size={15} aria-hidden="true" /></button></div>)}</div>{current ? <>
         <label>Category<select value={current.category} onChange={event => update('category', event.target.value)}>{categories.map(category => <option key={category}>{category}</option>)}</select></label>
         <label>Title<input value={current.title || ''} onChange={event => update('title', event.target.value)} dir="auto" /></label>
         <label>Wording<textarea value={current.body || ''} onChange={event => update('body', event.target.value)} dir="auto" rows="8" /></label>
