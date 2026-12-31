@@ -68,12 +68,14 @@ export default function AtcSpreadsheet() {
   function reviewRows() {
     if (mapErrors.length) { setMessage(mapErrors.join(' ')); return }
     const next = mappedRows(sourceRows, mapping, categories, week)
+    if (next.length > 300) { setMessage('Split the spreadsheet into batches of 300 announcements or fewer.'); return }
     if (!next.length) { setMessage('No announcement rows were found.'); return }
     setRows(next); setBatchId(crypto.randomUUID()); setMessage('Review and correct every row before submitting. Nothing has been saved to Neon.')
   }
   function updateRow(key, field, value) { setRows(old => old.map(row => row.key === key ? { ...row, [field]: value } : row)) }
   async function submit() {
     if (submitting.current || busy || !rows?.length) return
+    if (rows.length > 300) { setMessage('Submit at most 300 announcements at a time.'); return }
     if (errors.length) { setMessage(`Fix ${errors.length} validation error${errors.length === 1 ? '' : 's'} before submitting.`); return }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || new Date(`${week}T00:00:00Z`).getUTCDay() !== 5) { setMessage('Choose a Friday issue week.'); return }
     if (!window.confirm(`Submit ${rows.length} announcements to the ${week} newsletter? Existing announcements will remain.`)) return
@@ -87,9 +89,29 @@ export default function AtcSpreadsheet() {
   if (auth === 'loading') return <div className="atc-shell"><p>Loading spreadsheet importer…</p></div>
   if (auth === 'anonymous') return <Navigate to="/around-the-commons/login" replace />
   return <div className="atc-shell atc-import-page">
-    <div className="atc-toolbar"><div><p>AROUND THE COMMONS · ADMIN</p><h1>Import Spreadsheet</h1><span>Review announcements before saving them to Neon</span></div><div className="atc-actions"><Link className="atc-button" to="/around-the-commons">Newsletter editor</Link></div></div>
+    <div className="atc-toolbar"><div><p>NEILEICH WEEKLY · ADMIN</p><h1>Import Spreadsheet</h1><span>Review announcements before adding them to the weekly</span></div><div className="atc-actions"><Link className="atc-button" to={week ? `/around-the-commons?week=${week}` : '/around-the-commons'}>Newsletter editor</Link></div></div>
     {message && <p className="atc-message" role="status">{message}</p>}
     {auth === 'error' ? null : <>
+      <section className="atc-guide" aria-label="Spreadsheet format">
+        <div className="atc-guide-top">
+          <div><h2>Spreadsheet format</h2>
+            <p>Excel (.xlsx) or CSV (.csv) · One announcement per row · Up to 300 rows per upload</p>
+          </div>
+          <a download="neileich-weekly-template.csv" href="/neileich-weekly-template.csv">Download CSV template</a>
+        </div>
+        <div className="atc-guide-fields">
+          <div><strong>Required</strong><span>Category</span><span>Announcement wording</span></div>
+          <div><strong>Optional</strong>{['Title','Contact','Phone','Price','Event date','Notes'].map(name => <span key={name}>{name}</span>)}</div>
+        </div>
+        <p>Put headers in row 1 of the first sheet. Start entries in row 2. Use YYYY-MM-DD for event dates. Existing headers can be matched after upload.</p>
+        <details>
+          <summary>View accepted categories and example</summary>
+          {categories.length ? <>
+            <ul>{categories.map(name => <li key={name}>{name} → {sectionNames[weeklySection({category:name})]}</li>)}</ul>
+            <p><strong>Example row</strong> · {categories.includes('Lost & Found') ? 'Lost & Found | Found a blue umbrella near the playground.' : categories[0] + ' | Your announcement goes here.'}</p>
+          </> : <p>No active categories are available for this issue.</p>}
+        </details>
+      </section>
       <div className="atc-import-controls"><label>Issue week <input type="date" value={week} onChange={event => setWeek(event.target.value)} disabled={busy} /></label><label className="atc-upload">Choose .xlsx or .csv <input ref={input} type="file" accept=".xlsx,.csv" onChange={event => selectFile(event.target.files?.[0])} disabled={busy} /></label></div>
       {headers.length > 0 && rows === null && <section className="atc-review"><h2>Map columns · {fileName}</h2><p>{sourceRows.filter(row => row.some(cell => String(cell ?? '').trim())).length} spreadsheet rows found. Map required fields, then continue.</p>
         <div className="atc-mapping">{importFields.map(([field, label]) => <label key={field}>{label}{field === 'body' || field === 'category' ? ' *' : ''}<select value={mapping[field] ?? ''} onChange={event => updateMapping(field, event.target.value)}><option value="">Unmapped</option>{headers.map((header, index) => <option key={index} value={index}>{header || `Column ${index + 1}`}</option>)}</select></label>)}</div>

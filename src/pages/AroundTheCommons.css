@@ -15,3 +15,17 @@
 .atc-recovery strong{color:#784200}
 .atc-recovery summary{cursor:pointer;font-weight:bold}
 @media print{.atc-recovery{display:none!important}}
+
+.atc-guide{margin:18px 0;padding:18px;background:#fff;border:1px solid #d5dfe7;border-radius:8px;color:#142e48;font:14px/1.45 Arial,sans-serif}
+.atc-guide h2{margin:0;font-size:18px}
+.atc-guide p{margin:5px 0}
+.atc-guide-top,.atc-guide-fields,.atc-guide-fields>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.atc-guide-top{justify-content:space-between}
+.atc-guide-top a{padding:10px 15px;border-radius:5px;background:#153651;color:#fff;text-decoration:none;font-weight:700}
+.atc-guide-top a:hover{text-decoration:underline}
+.atc-guide-fields{gap:12px 24px;margin:12px 0}
+.atc-guide-fields span{background:#eef3f7;border-radius:4px;padding:4px 8px}
+.atc-guide-fields>div:first-child span{background:#dbeee9;color:#124e46;font-weight:700}
+.atc-guide summary{cursor:pointer;font-weight:700;margin-top:10px}
+.atc-guide ul{columns:260px;padding-left:18px;margin:10px 0}
+.atc-guide li{break-inside:avoid;margin-bottom:4px}

@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { groupEntries } from '../src/pages/weeklyData.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { composeEntry, detectMapping, mappedRows, mappingErrors, parseEventDate, rowErrors } from '../src/pages/atcSpreadsheet.js'
+import { composeEntry, detectMapping, findHeaderRow, mappedRows, mappingErrors, parseEventDate, rowErrors } from '../src/pages/atcSpreadsheet.js'
 
 const categories = ['Neileich Updates', 'Mazel Tov', 'Community Updates', 'Events & Shiurim', 'Lost & Found', 'Looking For', 'Libraries & Kids', 'Selling / For Rent', 'Classifieds & Services', 'Dedications', 'Other Notices', 'Publication Info']
 const headers = ['Category', 'Type', 'Title / Item', 'Description / Details', 'Contact / Person', 'Phone / Text', 'Location / House', 'Date / Time', 'Price / Terms', 'Lost / Found Status', 'Source']
@@ -79,4 +80,17 @@ test('spreadsheet rows populate the same weekly sections as typed entries', () =
     assert.equal(imported[key].length, 1)
     assert.equal(imported[key][0].body, manual[key][0].body)
   }
+})
+
+test('downloadable template maps all headers and imports with only the required cells', () => {
+  const csv = readFileSync(new URL('../public/neileich-weekly-template.csv', import.meta.url), 'utf8')
+  const headers = csv.trim().split(',')
+  const mapping = detectMapping(headers)
+  assert.deepEqual(mapping, { category:0, body:1, title:2, contact:3, phone:4, price:5, event_date:6, notes:7 })
+  const row = ['Lost & Found','Found a blue umbrella','','','','','','']
+  assert.equal(findHeaderRow([headers,row]),0)
+  assert.deepEqual(mappingErrors(mapping),[])
+  const [item] = mappedRows([row], mapping, categories)
+  assert.deepEqual(rowErrors(item,categories),[])
+  assert.equal(item.body,row[1])
 })
