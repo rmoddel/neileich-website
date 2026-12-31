@@ -56,3 +56,13 @@
   .nw-sheet { margin:0; box-shadow:none; }
   .nw-sheet + .nw-sheet { break-before:page; }
 }
+
+.nw figure { margin-block:7px; break-inside:avoid; text-align:center; }
+.nw figure img { display:block; width:100%; height:auto; max-height:3.25in; object-fit:contain; filter:grayscale(1); }
+.nw figcaption { font:italic 9pt/1.25 Georgia,serif; margin-top:4px; }
+#weekly-photos fieldset { min-width:0; padding:0; border:none; }
+#weekly-photos button { margin:4px 0; padding:7px; cursor:pointer; }
+#weekly-photos img { display:block; max-width:100%; height:74px; object-fit:contain; }
+#weekly-photos section { border-top:1px solid #adb9c4; margin-top:12px; padding-top:12px; }
+.nw-library { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; max-height:270px; overflow:auto; overflow-wrap:anywhere; }
+#weekly-contest,#weekly-photos { scroll-margin-top:12px; }

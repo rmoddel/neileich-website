@@ -1,3 +1,4 @@
+import { groupEntries } from '../src/pages/weeklyData.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { composeEntry, detectMapping, mappedRows, mappingErrors, parseEventDate, rowErrors } from '../src/pages/atcSpreadsheet.js'
@@ -67,4 +68,15 @@ test('classic sheets keep the title out of the printed wording', () => {
   assert.equal(row.title, 'Ad 1')
   assert.equal(row.contact, '555-0100')
   assert.equal(row.original_text, 'Shiur tonight')
+})
+
+test('spreadsheet rows populate the same weekly sections as typed entries', () => {
+  const data = [['Free listings','Found keys'],['Paid classifieds','Repair service'],['Mazel Tov','Good news']]
+  const rows = mappedRows(data, { category: 0, body: 1 }, categories)
+  const imported = groupEntries(rows)
+  const manual = groupEntries(['Community Updates','Classifieds & Services','Mazel Tov'].map((category,i) => ({category,body:data[i][1]})))
+  for (const key of ['free','ads','mazel']) {
+    assert.equal(imported[key].length, 1)
+    assert.equal(imported[key][0].body, manual[key][0].body)
+  }
 })

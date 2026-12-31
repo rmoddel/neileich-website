@@ -1,21 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { prepareGalleryImage } from '../utils/galleryImage'
+import { galleryRequest, uploadDraft } from './weeklyGallery.js'
 import { MarketingIntro } from './MarketingPages'
 import './ManagePhotos.css'
 
 const loginPath = '/around-the-commons/login?next=photos'
-
-async function galleryRequest(options) {
-  const response = await fetch('/api/photos/admin', {
-    credentials: 'same-origin',
-    ...options,
-    headers: { 'Content-Type': 'application/json' },
-  })
-  const body = await response.json().catch(() => ({}))
-  if (!response.ok) throw Object.assign(new Error(body.error || 'The photo request failed.'), { status: response.status })
-  return body
-}
 
 export default function ManagePhotos() {
   const [photos, setPhotos] = useState(null)
@@ -56,11 +45,7 @@ export default function ManagePhotos() {
     const form = event.currentTarget
     const fields = new FormData(form)
     run(async () => {
-      const image = await prepareGalleryImage(fields.get('photo'))
-      const { photo } = await galleryRequest({
-        method: 'POST',
-        body: JSON.stringify({ ...image, caption: fields.get('caption'), alt: fields.get('description') }),
-      })
+      const photo = await uploadDraft(fields.get('photo'), fields.get('caption'), fields.get('description'))
       setPhotos(current => [photo, ...current])
       form.reset()
       setNotice('Photo saved as a private draft.')

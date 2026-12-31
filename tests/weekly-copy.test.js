@@ -19,3 +19,11 @@ test('weekly text round-trips through the versioned draft and frozen entries', (
   assert.equal(next[1].revision, 4)
   assert.equal(readCopy(snapshot).deadline, 'Friday')
 })
+
+test('private photo placements round-trip without persisting image bytes or remote URLs', () => {
+  const photo = { id: '12345678-1234-1234-1234-123456789abc', place: 'free', after: 3,
+    caption: 'Friends', alt: '', width: 60, align: 'center' }
+  const rows = withCopy([], { photos: [photo, { ...photo, id: 'https://example.com' }, { ...photo, place: 'invalid' }] })
+  assert.deepEqual(readCopy(rows).photos, [photo])
+  assert.deepEqual(readCopy(withCopy([], { photos: [] })).photos, [])
+})

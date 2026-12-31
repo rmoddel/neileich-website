@@ -1,3 +1,5 @@
+import WeeklyPhotos from './WeeklyPhotos.jsx'
+import { weeklySection, sectionNames } from './weeklyData.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
@@ -34,7 +36,9 @@ export default function AroundTheCommons() {
   const [entries, setEntries] = useState([])
   const [selected, setSelected] = useState(null)
   const [message, setMessage] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [working, setBusy] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const busy = working || uploading
   const [overflow, setOverflow] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [publishedView, setPublishedView] = useState(false)
@@ -132,6 +136,13 @@ export default function AroundTheCommons() {
   const legacy = locked && !display.some(isLayout)
   const needsTemplate = !!issue && !locked && !entries.some(isLayout)
   const copy = readCopy(entries, week)
+  function openPanel(id) {
+    const panel = document.getElementById(id)
+    if (!panel) return
+    panel.open = true
+    panel.scrollIntoView({ block: 'start' })
+    panel.querySelector('textarea,select')?.focus({ preventScroll: true })
+  }
   const changeCopy = (key, value) => {
     setEntries(old => withCopy(old, { ...readCopy(old, week), [key]: value }))
     setDirty(true)
@@ -139,7 +150,13 @@ export default function AroundTheCommons() {
   return <div className="atc-shell">
     <div className="atc-toolbar"><div><p>NEILEICH WEEKLY · EDITOR</p><h1>{week || 'Newsletter'}</h1><span>{issue?.issue?.status || 'DRAFT'} · {user.username}</span></div>
       <div className="atc-actions"><label>Issue <select value={week} disabled={busy} onChange={event => { if ((dirty || shabbosDirty) && !window.confirm('Discard unsaved changes?')) return; load(event.target.value) }}>{[...new Set([week, ...(issue?.weeks || [])])].filter(Boolean).map(value => <option key={value}>{value}</option>)}</select></label>
-      <Link className="atc-button" to="/around-the-commons/photos">Manage Photos</Link><Link className="atc-button" to="/around-the-commons/import">Import Spreadsheet</Link><Link className="atc-button" to="/around-the-commons/zmanim">Zmanim</Link><button onClick={add} disabled={busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || (!dirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
+      {issue && !locked && !publishedView && <>
+        <button disabled={busy} onClick={() => openPanel('weekly-contest')}>Edit Weekly Contest</button>
+        {user.approver && <button disabled={busy} onClick={() => openPanel('weekly-photos')}>Insert Photo</button>}
+      </>}
+      <Link className="atc-button" to="/around-the-commons/photos">Manage Photos</Link><Link className="atc-button" to={'/around-the-commons/import?week=' + encodeURIComponent(week)} onClick={event => {
+        if (busy || dirty || shabbosDirty) { event.preventDefault(); setMessage('Save changes before importing a spreadsheet.') }
+      }}>Import Spreadsheet</Link><Link className="atc-button" to="/around-the-commons/zmanim">Zmanim</Link><button onClick={add} disabled={busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || (!dirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
       {entries.some(entry => entry.id && entry.is_test) && !publishedView && !locked && <button onClick={deleteAllTestEntries} disabled={busy || dirty}>Delete All Test Announcements ({entries.filter(entry => entry.id && entry.is_test).length})</button>}
       {issue?.published?.length > 0 && <button onClick={() => setPublishedView(value => !value)}>{publishedView ? 'View working sheet' : 'View approved edition'}</button>}
       <button onClick={async () => { try { const response = await fetch('/api/around-the-commons/auth/logout', { method: 'POST', credentials: 'same-origin' }); if (!response.ok) throw new Error('Sign-out is temporarily unavailable.'); navigate('/around-the-commons/login', { replace: true }) } catch (error) { setMessage(error.message) } }}>Sign out</button></div></div>
@@ -147,12 +164,12 @@ export default function AroundTheCommons() {
     <div className="atc-workspace"><div className="atc-preview">{displayIssue && (legacy
         ? <AtcNewsletter issue={displayIssue} entries={display} />
         : <>
-          {overflow && <p className="atc-overflow-warning" role="alert">Content exceeds two pages. Shorten the issue before approval or printing.</p>}
+          {overflow && <p className="atc-overflow-warning" role="alert">Check for photos still loading or unavailable, or content exceeding two pages.</p>}
           <WeeklyEdition issue={shabbosDirty && !locked ? { ...issue, shabbos: shabbosDraft } : displayIssue}
             entries={display} selected={selected} onSelect={locked || busy ? null : setSelected} onOverflow={setOverflow}/>
         </>)}</div>
-      {!publishedView && !locked && <aside className="atc-editor">{needsTemplate && <p>Save Draft to include the weekly template in this issue.</p>}<WeeklyFields copy={copy} change={changeCopy} disabled={busy}/><details className="atc-shabbos-editor"><summary>Shabbos details {shabbosDirty ? '· Unsaved' : ''}</summary><p>Separate times with / and add * after each downstairs time, e.g. 5:43 / 5:55*. Check locations after loading the schedule.</p><button className="atc-save-shabbos" onClick={loadOfficialSchedule} disabled={busy}>Load official shul schedule</button>{shabbosFields.map(([field, label]) => <label key={field}>{label}<input value={shabbosDraft[field] || ''} dir="auto" onChange={event => { setShabbosDraft(old => ({ ...old, [field]: event.target.value })); setShabbosDirty(true) }} disabled={locked} /></label>)}<label>Verification<select value={shabbosDraft.verification_status || 'NEEDS_REVIEW'} onChange={event => { setShabbosDraft(old => ({ ...old, verification_status: event.target.value })); setShabbosDirty(true) }}><option>NEEDS_REVIEW</option><option>VERIFIED</option></select></label><button className="atc-save-shabbos" onClick={saveShabbosDetails} disabled={!shabbosDirty || busy || locked}>Save Shabbos details</button></details><h2>Announcement editor</h2><p>Use Classifieds &amp; Services, Selling / For Rent or Looking For for paid ads. Use Community Updates or Lost &amp; Found for free listings.</p><div className="atc-entry-list" aria-label="All announcements">{entries.filter(entry => !isLayout(entry)).map((entry, index) => <div className="atc-entry-row" key={entry.id || `new-${index}`}><button className={entry === selected ? 'active' : ''} onClick={() => setSelected(entry)}>{entry.review_status === 'EXCLUDE' ? 'Excluded · ' : ''}{entry.title || entry.body?.slice(0, 48) || 'New announcement'}</button><button className="atc-trash" aria-label={`Delete ${entry.title || 'announcement'}`} title="Delete announcement" onClick={() => deleteEntry(entry)} disabled={busy}><Trash2 size={15} aria-hidden="true" /></button></div>)}</div>{current ? <>
-        <label>Category<select value={current.category} onChange={event => update('category', event.target.value)}>{categories.map(category => <option key={category}>{category}</option>)}</select></label>
+      {!publishedView && !locked && <aside className="atc-editor">{needsTemplate && <p>Save Draft to include the weekly template in this issue.</p>}<WeeklyFields copy={copy} change={changeCopy} disabled={busy}/>{user.approver ? <WeeklyPhotos key={week} photos={copy.photos} change={changeCopy} disabled={busy} uploading={uploading} setUploading={setUploading}/> : <p>Photo placement and private photo previews require an administrator.</p>}<details className="atc-shabbos-editor"><summary>Shabbos details {shabbosDirty ? '· Unsaved' : ''}</summary><p>Separate times with / and add * after each downstairs time, e.g. 5:43 / 5:55*. Check locations after loading the schedule.</p><button className="atc-save-shabbos" onClick={loadOfficialSchedule} disabled={busy}>Load official shul schedule</button>{shabbosFields.map(([field, label]) => <label key={field}>{label}<input value={shabbosDraft[field] || ''} dir="auto" onChange={event => { setShabbosDraft(old => ({ ...old, [field]: event.target.value })); setShabbosDirty(true) }} disabled={locked} /></label>)}<label>Verification<select value={shabbosDraft.verification_status || 'NEEDS_REVIEW'} onChange={event => { setShabbosDraft(old => ({ ...old, verification_status: event.target.value })); setShabbosDirty(true) }}><option>NEEDS_REVIEW</option><option>VERIFIED</option></select></label><button className="atc-save-shabbos" onClick={saveShabbosDetails} disabled={!shabbosDirty || busy || locked}>Save Shabbos details</button></details><h2>Announcement editor</h2><p>Use Classifieds &amp; Services, Selling / For Rent or Looking For for paid ads. Use Community Updates or Lost &amp; Found for free listings.</p><div className="atc-entry-list" aria-label="All announcements">{entries.filter(entry => !isLayout(entry)).map((entry, index) => <div className="atc-entry-row" key={entry.id || `new-${index}`}><button className={entry === selected ? 'active' : ''} onClick={() => setSelected(entry)}>{entry.review_status === 'EXCLUDE' ? 'Excluded · ' : ''}{entry.title || entry.body?.slice(0, 48) || 'New announcement'}</button><button className="atc-trash" aria-label={`Delete ${entry.title || 'announcement'}`} title="Delete announcement" onClick={() => deleteEntry(entry)} disabled={busy}><Trash2 size={15} aria-hidden="true" /></button></div>)}</div>{current ? <>
+        <p>Weekly section · <strong>{sectionNames[weeklySection(current)]}</strong></p><label>Category<select value={current.category} onChange={event => update('category', event.target.value)}>{categories.map(category => <option key={category}>{category}</option>)}</select></label>
         <label>Title<input value={current.title || ''} onChange={event => update('title', event.target.value)} dir="auto" /></label>
         <label>Wording<textarea value={current.body || ''} onChange={event => update('body', event.target.value)} dir="auto" rows="8" /></label>
         <label>Contact<input value={current.contact || ''} onChange={event => update('contact', event.target.value)} dir="auto" /></label>

@@ -1,18 +1,31 @@
 import { useLayoutEffect, useRef } from 'react'
-import { displayCategory } from './atcLayout.js'
-import { expand, isLayout, readCopy } from './weeklyCopy.js'
+import { groupEntries } from './weeklyData.js'
+import { expand, photoSource, readCopy } from './weeklyCopy.js'
 import './WeeklyEdition.css'
 
 export function WeeklyFields({ copy, change, disabled }) {
-  return <details className="atc-shabbos-editor">
-    <summary>Weekly wording &amp; layout</summary>
-    <p>Save with Save Draft. Use {'{phone}'} and {'{deadline}'} for shared details. Leave a field blank to omit it. Separate program and price with | and libraries with blank lines.</p>
-    {Object.entries(copy).map(([key, value]) =>
-      <label key={key}>{key.replace(/[A-Z]/g, c => ' ' + c).replace(/^./, c => c.toUpperCase())}
-        <textarea rows={Math.min(12, Math.max(value.split('\n').length, Math.ceil(value.length / 36)))} disabled={disabled}
-          value={value} onChange={event => change(key, event.target.value)} />
-      </label>)}
-  </details>
+  const contest = { contest: 'Contest heading', invitation: 'Contest wording', entry: 'How to enter',
+    disclaimer: 'Disclaimer', deadline: 'Shared deadline', phone: 'Weekly phone', masthead: 'Masthead', kicker: 'Masthead note' }
+  const field = key => {
+    const value = copy[key]
+    const label = contest[key] || key.replace(/[A-Z]/g, c => ' ' + c).replace(/^./, c => c.toUpperCase())
+    return <label key={key}>{label}
+      <textarea aria-label={label} rows={Math.min(12, Math.max(2, value.split('\n').length, Math.ceil(value.length / 36)))}
+        disabled={disabled} value={value} onChange={event => change(key, event.target.value)} />
+    </label>
+  }
+  return <>
+    <details className="atc-shabbos-editor" id="weekly-contest">
+      <summary>Weekly Contest</summary>
+      <p>Edit this week’s contest and masthead. Use {'{phone}'} and {'{deadline}'} to share details with the ads. Click Save Draft to keep changes.</p>
+      {Object.keys(contest).map(field)}
+    </details>
+    <details className="atc-shabbos-editor">
+      <summary>Weekly wording &amp; layout</summary>
+      <p>Leave fields blank to omit them. Separate program and price with | and libraries with blank lines.</p>
+      {Object.keys(copy).filter(key => !(key in contest) && key !== 'photos').map(field)}
+    </details>
+  </>
 }
 
 function Times({ value }) {
@@ -42,7 +55,7 @@ function Prices({ text }) {
   })
 }
 
-function Corner({ c, children }) {
+function Corner({ c, children, libraryPhotos }) {
   return <div className="nw-corner">
     <h3>{c.corner}</h3>
     {children}
@@ -50,28 +63,12 @@ function Corner({ c, children }) {
     <h5>{c.shabbosPrograms}</h5><Prices text={c.chaburos}/>
     <h5>{c.weeklyPrograms}</h5><Prices text={c.programs}/>
     {(c.sponsor || c.sponsorPhone) && <div className="nw-sponsor">{c.sponsor}<b>{c.sponsorPhone}</b></div>}
-    <h2>{c.libraries}</h2>
+    {libraryPhotos}<h2>{c.libraries}</h2>
     {c.libraryDetails.split(/\n\s*\n/).map((block,i) => {
       const [name,...details] = block.split('\n')
       return <p key={i}><b>{name}</b>{details.length > 0 && '\n' + details.join('\n')}</p>
     })}
   </div>
-}
-
-function groupEntries(entries) {
-  const result = { mazel: [], corner: [], free: [], ads: [], info: [] }
-  const visible = entries.filter(e => !isLayout(e) && !e.deleted_at && e.review_status !== 'EXCLUDE')
-  visible.sort((a,b) => Number(!!b.is_important) - Number(!!a.is_important) || Number(a.sort_order) - Number(b.sort_order))
-  for (const entry of visible) {
-    const category = displayCategory(entry.category)
-    if (category === 'Mazel Tovs') result.mazel.push(entry)
-    else if (category === 'Publication Info') result.info.push(entry)
-    else if (category === 'Neileich Updates') result.corner.push(entry)
-    else if (/^listings?( continued)?$/i.test(entry.category)) result.free.push(entry)
-    else if (['Classifieds & Services','Selling / For Rent','Looking For','Paid Classifieds'].includes(category)) result.ads.push(entry)
-    else result.free.push(entry)
-  }
-  return result
 }
 
 function Emphasis({ text }) {
@@ -83,16 +80,23 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
   const c = readCopy(entries, issue.week)
   const z = issue.shabbos || {}
   const groups = groupEntries(entries)
-  const render = group => groups[group].map((e,i) => {
+  const pictures = (place, index = 0) => c.photos.map((p,i) => {
+    if (p.place !== place || Math.min(p.after, groups[place]?.length || 0) !== index) return null
+    return <figure key={'photo-' + i} style={{ width: p.width + '%', marginLeft: p.align === 'left' ? 0 : 'auto', marginRight: p.align === 'right' ? 0 : 'auto' }}>
+      <img src={photoSource(p.id)} alt={p.alt}/>
+      {p.caption && <figcaption>{p.caption}</figcaption>}
+    </figure>
+  })
+  const render = group => [pictures(group), ...groups[group].map((e,i) => {
     const label = group === 'free' && /^(found|lost|gemach|lost & found)$/i.test(e.category) ? e.category : ''
-    return <p key={e.id || i} dir="auto" className={selected === e ? 'nw-picked' : ''}
+    return [<p key={e.id || i} dir="auto" className={selected === e ? 'nw-picked' : ''}
       {...(onSelect ? { role: 'button', tabIndex: 0, onClick: () => onSelect(e),
         onKeyDown: ev => { if (['Enter',' '].includes(ev.key)) { ev.preventDefault(); onSelect(e) } } } : {})}>
       {label && <small className="nw-tag">{label}</small>}
       {e.title && e.title !== e.body && <b>{e.title}{e.body && ' · '}</b>}{e.body}
       {[e.event_date,e.price,e.contact].filter(Boolean).map((v,j) => <b key={j}> · {v}</b>)}
-    </p>
-  })
+    </p>, pictures(group,i+1)]
+  })]
   useLayoutEffect(() => {
     const node = root.current
     let active = true
@@ -108,12 +112,15 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
           if (n === 34) overflow = true
         }
       }
-      onOverflow(overflow)
+      const missing = [...node.querySelectorAll('figure img')].some(img => !img.complete || !img.naturalWidth)
+      onOverflow(overflow || missing)
     }
+    node.addEventListener('load', fit, true)
+    node.addEventListener('error', fit, true)
     fit()
     document.fonts?.ready.then(fit)
     window.addEventListener('beforeprint', fit)
-    return () => { active = false; window.removeEventListener('beforeprint', fit) }
+    return () => { active = false; node.removeEventListener("load", fit, true); node.removeEventListener("error", fit, true); window.removeEventListener('beforeprint', fit) }
   }, [entries,issue,onOverflow])
 
   return <div ref={root} className="nw">
@@ -122,24 +129,24 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
       <div className="nw-head"><div><small>{c.kicker}</small><h1>{c.masthead}</h1></div>
         <div>{c.dates}</div><div className="nw-key"><small>{c.lecht}</small><Times value={z.candle_lighting}/></div>
       </div>
-      <Schedule c={c} z={z}/>
+      {pictures('top')}<Schedule c={c} z={z}/>
       <div className="nw-columns">
         <div>
           <h2>{c.contest}</h2><p>{c.invitation}</p>
           {c.entry && <p className="nw-entry"><Emphasis text={expand(c.entry,c)}/></p>}
-          <p>{c.disclaimer}</p>
+          <p>{c.disclaimer}</p>{pictures('contest')}
           <h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}
           <h2>{c.free}</h2>{render('free')}
         </div>
-        <Corner c={c}>{render('corner')}</Corner>
+        <Corner c={c} libraryPhotos={pictures('libraries')}>{render('corner')}</Corner>
       </div>
     </div>
     <div className="nw-sheet nw-back">
       <div className="nw-head">{c.paper}<small>{c.dates} · 02</small></div>
       <div className="nw-bar">{c.classified}<span>{expand(c.rate,c)}</span></div>
       <p className="nw-instructions"><Emphasis text={expand(c.instructions,c)}/></p>
-      <div className="nw-ads">{render('ads')}</div>
-      <div className="nw-foot">{render('info')}
+      {pictures('back')}<div className="nw-ads">{render('ads')}</div>
+      {pictures('bottom')}<div className="nw-foot">{render('info')}
         {[[c.textAds,c.subscribeText,c.textContact],[c.paperAds,c.subscribeEmail,c.paperContact]].map((row,i) =>
           <div key={i}>{row.map((text,j) => <span key={j}><Emphasis text={expand(text,c)}/></span>)}</div>)}
       </div>
