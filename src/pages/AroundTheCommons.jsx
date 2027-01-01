@@ -1,3 +1,4 @@
+import PasteAnnouncements from './PasteAnnouncements.jsx'
 import { cleanReceipt, correctedCopy, markRooms, publicationText } from './weeklyPrint.js'
 import DraftRecovery from './DraftRecovery.jsx'
 import { verifyDraft, restoreEntries, linkedCopy } from './draftRecovery.js'
@@ -69,6 +70,14 @@ export default function AroundTheCommons() {
   const current = selected && entries.find(item => item === selected)
   function update(field, value) { const next = { ...selected, [field]: value }; setEntries(old => old.map(item => item === selected ? next : item)); setSelected(next); setDirty(true) }
   function add() { const entry = emptyEntry(categories[0], entries.length + 1); setEntries(old => [...old, entry]); setSelected(entry); setDirty(true) }
+  function addPasted(rows) {
+    const order = Math.max(0,...entries.filter(e=>!isLayout(e)).map(e=>Number(e.sort_order)||0))
+    const added = rows.map((row,i)=>({...emptyEntry(row.category,order+i+1),...row}))
+    setEntries(old => [...old,...added])
+    setSelected(added[0])
+    setDirty(true)
+    setMessage(added.length+' added for review. Use Save Draft to keep the changes online.')
+  }
   function move(direction) {
     if (!selected) return
     const same = [...entries].filter(item => displayCategory(item.category) === displayCategory(selected.category) && Boolean(item.is_important) === Boolean(selected.is_important)).sort((a, b) => Number(a.sort_order) - Number(b.sort_order))
@@ -209,7 +218,10 @@ export default function AroundTheCommons() {
         if (recent) { setRecent(null); return }
         try { setRecent((await api('issue?recent=1')).drafts) }
         catch (error) { setMessage(error.message) }
-      }}>{recent ? 'Hide recent drafts' : 'Find saved drafts'}</button><button onClick={add} disabled={!issue || busy || publishedView || locked}>Add announcement</button><button onClick={save} disabled={busy || (!dirty && !shabbosDirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={!issue || busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
+      }}>{recent ? 'Hide recent drafts' : 'Find saved drafts'}</button><button onClick={add} disabled={!issue || busy || publishedView || locked}>Add announcement</button>
+      {issue && !publishedView && !locked && <PasteAnnouncements key={week} week={week} categories={categories}
+        entries={entries.filter(e=>!isLayout(e))} disabled={busy} addRows={addPasted}/>}
+      <button onClick={save} disabled={busy || (!dirty && !shabbosDirty && !needsTemplate) || publishedView || locked}>Save Draft</button><button onClick={approve} disabled={!issue || busy || dirty || shabbosDirty || needsTemplate || overflow || !user.approver || locked}>Approve Newsletter</button><button onClick={() => window.print()} disabled={!issue || (!legacy && overflow)}>Print / Save PDF</button>
       {entries.some(entry => entry.id && entry.is_test) && !publishedView && !locked && <button onClick={deleteAllTestEntries} disabled={busy || dirty}>Delete All Test Announcements ({entries.filter(entry => entry.id && entry.is_test).length})</button>}
       {issue?.published?.length > 0 && <button onClick={() => setPublishedView(value => !value)}>{publishedView ? 'View working sheet' : 'View approved edition'}</button>}
       <button onClick={async () => { try { const response = await fetch('/api/around-the-commons/auth/logout', { method: 'POST', credentials: 'same-origin' }); if (!response.ok) throw new Error('Sign-out is temporarily unavailable.'); navigate('/around-the-commons/login', { replace: true }) } catch (error) { setMessage(error.message) } }}>Sign out</button></div></div>
