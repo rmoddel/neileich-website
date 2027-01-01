@@ -38,13 +38,20 @@
 .nw-back .nw-instructions { margin:8px 0 14px; font-size:10pt; }
 .nw-ads { columns:2; column-rule:1px solid; column-gap:32px; font-size:var(--copy); line-height:1.27; margin-bottom:0; }
 .nw-ads p { break-inside:avoid; padding-bottom:var(--space); margin:0; }
-.nw-frame.nw-foot { margin-top:auto; padding:5px 4px; font:9pt/1.25 Arial,sans-serif; }
+.nw-frame.nw-foot { margin-top:auto; padding:6px 7px; font:9pt/1.25 Arial,sans-serif; }
 .nw-foot > div { display:grid; grid-template-columns:19% 53% 28%; align-items:center; }
-.nw-foot > div + div { border-top:1px dotted; margin-top:4px; padding-top:4px; }
-.nw-foot span { padding:2px 5px; }
-.nw-foot span:first-child { font-weight:bold; }
-.nw-foot span + span { border-left:1px solid; }
-.nw-foot span:last-child { text-align:right; }
+.nw-foot > div + div { border-top:3pt double #111; margin-top:5px; padding-top:5px; }
+.nw-foot > div > span { min-width:0; padding:2px 7px; }
+.nw-foot > div > span:first-child {
+  align-self:stretch; display:flex; align-items:center; justify-content:center;
+  padding:4px 3px; border:1.2pt solid #111; border-radius:3px;
+  text-align:center; font:800 8.5pt/1.15 Arial,sans-serif; letter-spacing:.25pt; text-transform:uppercase;
+}
+.nw-foot > div:first-of-type > span:first-child {
+  background:#111; color:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.nw-foot > div > span:last-child { border-left:1px solid #555; padding-right:2px; text-align:right; }
+.nw-foot > div > span:last-child b { white-space:nowrap; font-variant-numeric:tabular-nums; }
 /* The two offset rules keep their relief even without printed backgrounds. */
 .nw-frame {
   position:relative;
