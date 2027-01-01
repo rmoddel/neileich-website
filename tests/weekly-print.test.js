@@ -48,3 +48,12 @@ test('column layout weighs ad heights instead of ad counts',()=>{
   adColumns(heights).forEach((column,i)=>{totals[column]+=heights[i]})
   assert.deepEqual(totals,[210,210])
 })
+
+test('only the old Family Library rate at 161 changes and custom hours survive',()=>{
+  const copy={kicker:'',greeting:'',entry:'',disclaimer:'',
+    libraryDetails:'Other library\n$25/year · 8 books\n\nFamily Library · #161\nWednesday at 6\n$25/year · 8 books\nLittman · 732-556-7384\n\nUSB Library'}
+  const updated=correctedCopy(copy)
+  assert.match(updated.libraryDetails,/Wednesday at 6\nHundreds of books.*\n\$30\/year · 8 books for up to 2 weeks\nLittman · Call\/text 732-556-7384/)
+  assert.equal(updated.libraryDetails.split('\n\n')[0],copy.libraryDetails.split('\n\n')[0])
+  assert.deepEqual(correctedCopy(updated),updated)
+})

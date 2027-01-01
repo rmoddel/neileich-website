@@ -45,7 +45,7 @@ export function defaults(week) {
     sponsor: 'To sponsor, text Rabbi Englander',
     sponsorPhone: '848-226-7186',
     libraries: 'Our Libraries',
-    libraryDetails: 'Goldberg Libraries · #31\nMrs. Goldberg · 848-234-0655\n$20/year per library\n\nComic Library · 10 books\nEvery Thursday, 6:15–6:45 AM\n\nReading Library · 4 books\nMonday, 6:30–7:00 AM\n\nFamily Library · #161\nWednesday, 5:45–7:00 AM\n$25/year · 8 books\nLittman · 732-556-7384\n\nChildren’s USB Library\nBy arrangement · Rabbi Rubinson\nText only · 732-581-5851',
+    libraryDetails: 'Goldberg Libraries · #31\nMrs. Goldberg · 848-234-0655\n$20/year per library\n\nComic Library · 10 books\nEvery Thursday, 6:15–6:45 AM\n\nReading Library · 4 books\nMonday, 6:30–7:00 AM\n\nFamily Library · #161\nWednesday, 5:45–7:00 AM\nHundreds of books for all ages, including many new arrivals this season!\n$30/year · 8 books for up to 2 weeks\nLittman · Call/text 732-556-7384\n\nChildren’s USB Library\nBy arrangement · Rabbi Rubinson\nText only · 732-581-5851',
     classified: 'Paid Classifieds',
     rate: '$10 per ad · Due {deadline}',
     instructions: 'Text your ad or send a voice note to {phone}. Keep it brief. Payment instructions will follow by text.',

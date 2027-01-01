@@ -11,6 +11,12 @@ export function cleanReceipt(row) {
 
 export function correctedCopy(copy) {
   const out = { ...copy }
+  if (copy.libraryDetails) {
+    out.libraryDetails = copy.libraryDetails.replace(/^Family Library[^\n]*\b161\b[^\n]*(?:\n[^\n]+)*/gim, block =>
+      block.replace(/^\$25\/year · 8 books[ \t]*$/m, () =>
+        'Hundreds of books for all ages, including many new arrivals this season!\n$30/year · 8 books for up to 2 weeks')
+        .replace(/^Littman · 732-556-7384[ \t]*$/m, 'Littman · Call/text 732-556-7384'))
+  }
   out.kicker = copy.kicker.replace(/^\.*\s*boring name\.*\s*got and? idea\? join the contest!$/i,'Boring name? Got an idea? Join the contest!')
     .replace(/\bgot and idea\b/i,'Got an idea')
   if (/^a hartzige maz[ae]l (?:tov )?to all the baalei simcha!+$/i.test(copy.greeting.trim()))
