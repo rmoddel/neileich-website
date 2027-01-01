@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { readSheet } from 'read-excel-file/browser'
 import Papa from 'papaparse'
-import { detectMapping, findHeaderRow, importFields, mappedRows, mappingErrors, rowErrors } from './atcSpreadsheet.js'
+import { trackingHeader, detectMapping, findHeaderRow, importFields, mappedRows, mappingErrors, rowErrors } from './atcSpreadsheet.js'
 import './AroundTheCommons.css'
 
 async function api(path, options) {
@@ -103,7 +103,7 @@ export default function AtcSpreadsheet() {
           <div><strong>Required</strong><span>Category</span><span>Announcement wording</span></div>
           <div><strong>Optional</strong>{['Title','Contact','Phone','Price','Event date','Notes'].map(name => <span key={name}>{name}</span>)}</div>
         </div>
-        <p>Put headers in row 1 of the first sheet. Start entries in row 2. Use YYYY-MM-DD for event dates. Existing headers can be matched after upload.</p>
+        <p>Put headers in row 1 of the first sheet. Start entries in row 2. Use YYYY-MM-DD for event dates. Existing headers can be matched after upload. Receipt timestamps and message IDs are ignored.</p>
         <details>
           <summary>View accepted categories and example</summary>
           {categories.length ? <>
@@ -114,7 +114,7 @@ export default function AtcSpreadsheet() {
       </section>
       <div className="atc-import-controls"><label>Issue week <input type="date" value={week} onChange={event => setWeek(event.target.value)} disabled={busy} /></label><label className="atc-upload">Choose .xlsx or .csv <input ref={input} type="file" accept=".xlsx,.csv" onChange={event => selectFile(event.target.files?.[0])} disabled={busy} /></label></div>
       {headers.length > 0 && rows === null && <section className="atc-review"><h2>Map columns · {fileName}</h2><p>{sourceRows.filter(row => row.some(cell => String(cell ?? '').trim())).length} spreadsheet rows found. Map required fields, then continue.</p>
-        <div className="atc-mapping">{importFields.map(([field, label]) => <label key={field}>{label}{field === 'body' || field === 'category' ? ' *' : ''}<select value={mapping[field] ?? ''} onChange={event => updateMapping(field, event.target.value)}><option value="">Unmapped</option>{headers.map((header, index) => <option key={index} value={index}>{header || `Column ${index + 1}`}</option>)}</select></label>)}</div>
+        <div className="atc-mapping">{importFields.map(([field, label]) => <label key={field}>{label}{field === 'body' || field === 'category' ? ' *' : ''}<select value={mapping[field] ?? ''} onChange={event => updateMapping(field, event.target.value)}><option value="">Unmapped</option>{headers.map((header, index) => trackingHeader(header) ? null : <option key={index} value={index}>{header || `Column ${index + 1}`}</option>)}</select></label>)}</div>
         {mapErrors.map(error => <p className="atc-warning" key={error}>{error}</p>)}<button className="atc-primary" onClick={reviewRows} disabled={mapErrors.length > 0}>Review announcements</button>
       </section>}
       {rows !== null && <section className="atc-review"><div className="atc-review-head"><div><h2>Bulk entry · {rows.length} announcements</h2><p>{fileName} · Issue {week} · Changes here stay in this browser until Submit.</p></div><button onClick={() => setRows(old => [...old, { key: crypto.randomUUID(), sourceRow: null, originalCategory: '', category: '', title: '', body: '', original_text: '', contact: '', price: '', event_date: '', notes: '', review_status: 'NEEDS_REVIEW' }])} disabled={busy}>Add row</button></div>

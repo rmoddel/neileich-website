@@ -38,6 +38,9 @@ export const normalize = value => String(value ?? '').trim().toLowerCase().repla
 const withoutSeparators = key => key.replace(/[/&|,()]+/g, ' ').replace(/\s+/g, ' ').trim()
 const headerParts = key => key.split(/[/&|,()]+/).map(part => part.trim()).filter(Boolean)
 
+export function trackingHeader(header) {
+  return /^(?:(?:received|submitted|sent)(?: at| date| time)?(?: \(.*\))?|(?:submission )?timestamp|(?:gmail )?message id)$/i.test(normalize(header))
+}
 export function detectMapping(headers) {
   const found = {}
   const keys = headers.map(normalize)
@@ -46,7 +49,7 @@ export function detectMapping(headers) {
   // Pass 1: whole header (as written, then with separators removed). Pass 2: each part of a combined header.
   for (const candidates of [key => [key, withoutSeparators(key)], headerParts]) {
     keys.forEach((key, index) => {
-      if (used.has(index) || !key) return
+      if (used.has(index) || !key || trackingHeader(headers[index])) return
       for (const name of candidates(key)) {
         const field = Object.keys(aliases).find(item => found[item] === undefined && aliases[item].includes(name))
         if (field) { assign(field, index); return }
@@ -146,11 +149,12 @@ export function composeEntry(raw, category, week, { mergeTitle = true } = {}) {
   else if (isFooter || !description) body = description || title
   else body = mergeTitle && title && !includes(description, title) ? `${title} — ${description}` : description
   if (status && body && !body.toLowerCase().startsWith(status.toLowerCase())) body = `${status}: ${body}`
-  const extras = [value('when'), value('location')].filter(part => part && !includes(body, part))
+  const when = /^\d{4}-\d{2}-\d{2}[ T]\d\d:\d\d:\d\d/.test(value('when')) ? '' : value('when')
+  const extras = [when, value('location')].filter(part => part && !includes(body, part))
   if (body && extras.length) body = `${body} (${extras.join(' · ')})`
   const explicitDate = value('event_date')
   const event_date = /^\d{4}-\d{2}-\d{2}$/.test(explicitDate) ? explicitDate
-    : recurringCategories.includes(category) ? '' : parseEventDate(explicitDate || value('when'), week)
+    : recurringCategories.includes(category) ? '' : parseEventDate(explicitDate || when, week)
   return { title, body, contact, price: value('price'), event_date, notes: value('notes'), original_text: description || body }
 }
 

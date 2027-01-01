@@ -21,7 +21,7 @@ export function defaults(week) {
     phone: '732-334-8244',
     deadline: 'Thursday at 11 PM',
     mazel: 'Mazel Tovs',
-    greeting: 'A hearty mazel tov to all of this week’s baalei simcha!',
+    greeting: 'A hearty Mazel Tov to all of this week’s baalei simcha!',
     free: 'Free Listings',
     corner: 'Neileich Corner',
     appeal: 'Sponsor a siyum or kiddush',
@@ -49,9 +49,9 @@ export function defaults(week) {
     friday: 'Erev Shabbos',
     morning: 'Friday Night & Shabbos AM',
     afternoon: 'Shabbos PM & Motzai Shabbos',
-    mincha: 'Mincha', combined: 'Mincha / Maariv', sunset: 'Shekiah', maariv: 'Maariv',
+    mincha: 'Mincha', combined: 'Mincha / Maariv', sunset: 'Shkiah', maariv: 'Maariv',
     morningPrayer: 'Shacharis', shema: 'Shema', mga: 'M’A', gra: 'Gra',
-    motzai: 'Motzai Maariv', ends: 'Havdalah'
+    motzai: 'Maariv', ends: 'Havdalah'
   }
 }
 

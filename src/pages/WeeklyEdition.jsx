@@ -1,3 +1,4 @@
+import { adColumns, markRooms, publicationText } from './weeklyPrint.js'
 import { useLayoutEffect, useRef } from 'react'
 import { groupEntries } from './weeklyData.js'
 import { expand, photoSource, readCopy } from './weeklyCopy.js'
@@ -28,9 +29,14 @@ export function WeeklyFields({ copy, change, disabled }) {
   </>
 }
 
-function Times({ value }) {
-  return <b>{String(value || '').split(/\s*\/\s*/).map((part, i) =>
-    <span key={i}>{i > 0 && '   '}{part.endsWith('*') ? <u>{part.slice(0,-1)}</u> : part}</span>)}</b>
+function Times({ value, compact=false }) {
+  return <b>{String(value || '').trim().split(/\s*\/\s*/).map((part, i) =>
+    <span key={i}>{part.endsWith('*') ? <u>{timeLabel(part,compact)}</u> : timeLabel(part,compact)}</span>)}</b>
+}
+
+function timeLabel(part, compact) {
+  const clean = part.replace(/[*~]$/,'')
+  return compact ? clean.replace(/\s*[AP]M\b/gi,'') : clean
 }
 
 function Schedule({ c, z }) {
@@ -41,10 +47,10 @@ function Schedule({ c, z }) {
     [c.afternoon, [[c.mincha,z.shabbos_mincha],[c.motzai,z.motzai_maariv],[c.ends,z.shabbos_ends]]]
   ]
   return <>
-    <div className="nw-bar">{c.schedule}<small>{z.parsha_en} {z.parsha_he}</small><u>{c.legend}</u></div>
+    <div className="nw-bar">{c.schedule}<small>{z.parsha_en} {z.parsha_he}</small>{groups.some(([,rows])=>rows.some(([,value])=>String(value).includes('*'))) && <u>{c.legend}</u>}</div>
     <div className="nw-times">{groups.map(([title,rows],i) =>
       <div key={i}><h5>{title}</h5><div className="nw-rows">{rows.map(([label,value],j) =>
-        value ? <div key={j}><span>{label}</span><Times value={value}/></div> : null)}</div></div>)}</div>
+        value ? <div key={j}><span>{label}</span><Times value={value} compact/></div> : null)}</div></div>)}</div>
   </>
 }
 
@@ -79,10 +85,31 @@ function Emphasis({ text }) {
   return text.split(/(START|[\w.+-]+@[\w.-]+|\d{3}-\d{3}-\d{4})/).map((v,i) => i%2 ? <b key={i}>{v}</b> : v)
 }
 
+function balanceAds(page) {
+  const container=page.querySelector('.nw-ads')
+  if (!container) return
+  const cards=Array.from(container.children)
+  const balance=cards.length>1 && !container.querySelector('figure')
+  container.classList.toggle('nw-balanced', balance)
+  container.style.gridAutoRows = 'auto'
+  if (!balance) return
+  for (const card of cards) { card.style.gridRow='auto'; card.style.gridColumn='auto' }
+  const heights=cards.map(card=>card.offsetHeight+1)
+  container.style.gridAutoRows='1px'
+  const columns=adColumns(heights)
+  const starts=[1,1]
+  cards.forEach((card,i)=>{
+    const column=columns[i]
+    card.style.gridColumn=String(column+1)
+    card.style.gridRow=starts[column]+' / span '+Math.max(1,heights[i])
+    starts[column]+=heights[i]
+  })
+}
+
 export default function WeeklyEdition({ issue, entries, selected, onSelect, onOverflow }) {
   const root = useRef(null)
   const c = readCopy(entries, issue.week)
-  const z = issue.shabbos || {}
+  const z = markRooms(issue.shabbos || {},issue.week)
   const groups = groupEntries(entries)
   const pictures = (place, index = 0) => c.photos.map((p,i) => {
     if (p.place !== place || Math.min(p.after, groups[place]?.length || 0) !== index) return null
@@ -92,13 +119,14 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
     </figure>
   })
   const render = group => [pictures(group), ...groups[group].map((e,i) => {
-    const label = group === 'free' && /^(found|lost|gemach|lost & found)$/i.test(e.category) ? e.category : ''
+    const label = group==='free' ? (/^events?/i.test(e.category) ? 'Events' : /^(found|lost|gemach|lost & found)$/i.test(e.category) ? e.category : '') : ''
+    const {title,body,date,contact}=publicationText(e,group)
     return [<p key={e.id || i} dir="auto" className={selected === e ? 'nw-picked' : ''}
       {...(onSelect ? { role: 'button', tabIndex: 0, onClick: () => onSelect(e),
         onKeyDown: ev => { if (['Enter',' '].includes(ev.key)) { ev.preventDefault(); onSelect(e) } } } : {})}>
       {label && <small className="nw-tag">{label}</small>}
-      {e.title && e.title !== e.body && <b>{e.title}{e.body && ' · '}</b>}{e.body}
-      {[e.event_date,e.price,e.contact].filter(Boolean).map((v,j) => <b key={j}> · {v}</b>)}
+      {title && <b className="nw-lead">{title}</b>}{title && body && !/^[!.,?]/.test(body) && ' '}{body}
+      {[date,e.price,contact].filter(Boolean).map((v,j) => <span className="nw-detail" key={j}>{' · '}<b>{v}</b></span>)}
     </p>, pictures(group,i+1)]
   })]
   useLayoutEffect(() => {
@@ -109,9 +137,10 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
       let overflow = false
       for (const page of node.querySelectorAll('.nw-sheet')) {
         const back = page.classList.contains('nw-back')
-        for (let n = back ? 58 : 46; n >= 34; n--) {
+        for (let n = 46; n >= 34; n--) {
           page.style.setProperty('--copy', n/4 + 'pt')
-          page.style.setProperty('--space', Math.max(4,(n-32)*(back ? 1.15 : .55)) + 'px')
+          page.style.setProperty('--space', Math.max(4,(n-32)*(back ? .8 : .55)) + 'px')
+          if (back) balanceAds(page)
           if (page.scrollHeight <= page.clientHeight && page.scrollWidth <= page.clientWidth) break
           if (n === 34) overflow = true
         }
