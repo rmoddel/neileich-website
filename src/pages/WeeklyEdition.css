@@ -38,20 +38,15 @@
 .nw-back .nw-instructions { margin:8px 0 14px; font-size:10pt; }
 .nw-ads { columns:2; column-rule:1px solid; column-gap:32px; font-size:var(--copy); line-height:1.27; margin-bottom:0; }
 .nw-ads p { break-inside:avoid; padding-bottom:var(--space); margin:0; }
-.nw-frame.nw-foot { margin-top:auto; padding:6px 7px; font:9pt/1.25 Arial,sans-serif; }
-.nw-foot > div { display:grid; grid-template-columns:19% 53% 28%; align-items:center; }
-.nw-foot > div + div { border-top:3pt double #111; margin-top:5px; padding-top:5px; }
-.nw-foot > div > span { min-width:0; padding:2px 7px; }
-.nw-foot > div > span:first-child {
-  align-self:stretch; display:flex; align-items:center; justify-content:center;
-  padding:4px 3px; border:1.2pt solid #111; border-radius:3px;
-  text-align:center; font:800 8.5pt/1.15 Arial,sans-serif; letter-spacing:.25pt; text-transform:uppercase;
-}
-.nw-foot > div:first-of-type > span:first-child {
-  background:#111; color:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;
-}
-.nw-foot > div > span:last-child { border-left:1px solid #555; padding-right:2px; text-align:right; }
-.nw-foot > div > span:last-child b { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.nw-foot { margin-top:auto; flex:none; break-inside:avoid; font:9.5pt/1.25 Arial,sans-serif; }
+.nw-foot-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; align-items:stretch; }
+.nw-foot-pair .nw-ad-box { display:flex; flex-direction:column; padding:7px 11px; text-align:center; }
+.nw-ad-box h4 { margin:0; color:#111; font:800 10.5pt/1.15 Arial,sans-serif; letter-spacing:.6pt; text-transform:uppercase; }
+.nw-subscribe { flex:1; margin:5px 0 6px; text-wrap:balance; }
+.nw-subscribe b { display:inline-block; max-width:100%; overflow-wrap:anywhere; }
+.nw-ad-contact { border-top:1px solid #555; padding-top:5px; }
+.nw-ad-contact b { display:inline-block; font:bold 11.5pt/1.1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+.nw-ad-box > :empty { display:none; }
 /* The two offset rules keep their relief even without printed backgrounds. */
 .nw-frame {
   position:relative;
@@ -135,7 +130,7 @@
 .nw-ads .nw-detail:last-child b { font-size:var(--copy); }
 .nw-ads.nw-balanced { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1px; align-items:start; position:relative; columns:auto; }
 .nw-balanced::before { content:''; position:absolute; left:50%; inset-block:0; border-left:1px solid #888; }
-.nw-frame.nw-foot { flex:none; break-inside:avoid; }
+
 @media print {
   .nw .nw-sheet { box-sizing:border-box; }
   .nw .nw-picked,.nw [role=button]:focus { outline:none!important; background:transparent!important; }

@@ -211,9 +211,16 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
       {pictures('bottom')}
       </div>
       {pictures('blockFooter')}
-      <div className="nw-frame nw-foot">{render('info')}
-        {[[c.textAds,c.subscribeText,c.textContact],[c.paperAds,c.subscribeEmail,c.paperContact]].map((row,i) =>
-          <div key={i}>{row.map((text,j) => <span key={j}><Emphasis text={expand(text,c)}/></span>)}</div>)}
+      <div className="nw-foot">
+        {render('info')}
+        <div className="nw-foot-pair">
+          {[[c.textAds,c.subscribeText,c.textContact],[c.paperAds,c.subscribeEmail,c.paperContact]].map(([label,subscribe,contact],i) =>
+            <div className="nw-frame nw-ad-box" key={i}>
+              <h4>{label}</h4>
+              <div className="nw-subscribe"><Emphasis text={expand(subscribe,c)}/></div>
+              <div className="nw-ad-contact"><Emphasis text={expand(contact,c)}/></div>
+            </div>)}
+        </div>
       </div>
     </div>
   </div>
