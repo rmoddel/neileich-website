@@ -1,17 +1,17 @@
 import { adColumns, markRooms, publicationText } from './weeklyPrint.js'
 import { useLayoutEffect, useRef } from 'react'
 import { groupEntries } from './weeklyData.js'
-import { expand, photoSource, readCopy } from './weeklyCopy.js'
+import { expand, photoSource, readCopy, zmanimLabels } from './weeklyCopy.js'
 import './WeeklyEdition.css'
 
-export function WeeklyFields({ copy, change, disabled }) {
+export function WeeklyFields({ copy, change, disabled, save, pending }) {
   const contest = { contest: 'Contest heading', invitation: 'Contest wording', entry: 'How to enter',
     disclaimer: 'Disclaimer', deadline: 'Shared deadline', phone: 'Weekly phone', masthead: 'Masthead', kicker: 'Masthead note' }
   const field = key => {
     const value = copy[key]
-    const label = contest[key] || key.replace(/[A-Z]/g, c => ' ' + c).replace(/^./, c => c.toUpperCase())
+    const label = zmanimLabels[key] || contest[key] || key.replace(/[A-Z]/g, c => ' ' + c).replace(/^./, c => c.toUpperCase())
     return <label key={key}>{label}
-      <textarea aria-label={label} rows={Math.min(12, Math.max(2, value.split('\n').length, Math.ceil(value.length / 36)))}
+      <textarea dir="auto" aria-label={label} rows={Math.min(12, Math.max(2, value.split('\n').length, Math.ceil(value.length / 36)))}
         disabled={disabled} value={value} onChange={event => change(key, event.target.value)} />
     </label>
   }
@@ -22,15 +22,21 @@ export function WeeklyFields({ copy, change, disabled }) {
       {Object.keys(contest).map(field)}
     </details>
     <details className="atc-shabbos-editor">
+      <summary>Zmanim labels · זמני שבת</summary>
+      <p>Labels appear on the right. Edit the times below in Shabbos details. Save Draft stores both.</p>
+      {Object.keys(zmanimLabels).map(field)}
+      <button type="button" className="atc-save-shabbos" onClick={save} disabled={disabled || !pending}>Save Draft including zmanim</button>
+    </details>
+    <details className="atc-shabbos-editor">
       <summary>Weekly wording &amp; layout</summary>
       <p>Leave fields blank to omit them. Separate program and price with | and libraries with blank lines.</p>
-      {Object.keys(copy).filter(key => !(key in contest) && key !== 'photos').map(field)}
+      {Object.keys(copy).filter(key => !(key in contest) && !(key in zmanimLabels) && key !== 'photos').map(field)}
     </details>
   </>
 }
 
 function Times({ value, compact=false }) {
-  return <b>{String(value || '').trim().split(/\s*\/\s*/).map((part, i) =>
+  return <b dir="ltr">{String(value || '').trim().split(/\s*\/\s*/).map((part, i) =>
     <span key={i}>{part.endsWith('*') ? <u>{timeLabel(part,compact)}</u> : timeLabel(part,compact)}</span>)}</b>
 }
 
@@ -43,12 +49,13 @@ function Schedule({ c, z }) {
   const groups = [
     [c.friday, [[c.mincha,z.erev_shabbos_mincha],[c.lecht,z.candle_lighting],[c.combined,z.friday_mincha]]],
     [c.morning, [[c.sunset,z.friday_sunset],[c.maariv,z.friday_maariv],[c.morningPrayer,z.shacharis],
-      [c.shema,[[c.mga,z.sof_zman_shema_mga],[c.gra,z.sof_zman_shema_gra]].filter(pair => pair[1]).map(pair => pair.join(' ')).join('   ')]]],
+      [[c.shema,c.mga].filter(Boolean).join(' '),z.sof_zman_shema_mga],
+      [[c.shema,c.gra].filter(Boolean).join(' '),z.sof_zman_shema_gra]]],
     [c.afternoon, [[c.mincha,z.shabbos_mincha],[c.motzai,z.motzai_maariv],[c.ends,z.shabbos_ends]]]
   ]
   return <>
-    <div className="nw-bar">{c.schedule}<small>{z.parsha_en} {z.parsha_he}</small>{groups.some(([,rows])=>rows.some(([,value])=>String(value).includes('*'))) && <u>{c.legend}</u>}</div>
-    <div className="nw-times">{groups.map(([title,rows],i) =>
+    <div className="nw-bar" dir="rtl" lang="he"><span>{c.schedule}</span><small>{z.parsha_he || z.parsha_en}</small>{groups.some(([,rows])=>rows.some(([,value])=>String(value).includes('*'))) && <u>{c.legend}</u>}</div>
+    <div className="nw-times" dir="rtl" lang="he">{groups.map(([title,rows],i) =>
       <div key={i}><h5>{title}</h5><div className="nw-rows">{rows.map(([label,value],j) =>
         value ? <div key={j}><span>{label}</span><Times value={value} compact/></div> : null)}</div></div>)}</div>
   </>
@@ -108,7 +115,7 @@ function balanceAds(page) {
 
 export default function WeeklyEdition({ issue, entries, selected, onSelect, onOverflow }) {
   const root = useRef(null)
-  const c = readCopy(entries, issue.week)
+  const c = readCopy(entries, issue.week, issue.issue?.status === 'APPROVED' || !!issue.publishedMeta)
   const z = markRooms(issue.shabbos || {},issue.week)
   const groups = groupEntries(entries)
   const pictures = (place, index = 0) => c.photos.map((p,i) => {
@@ -160,7 +167,7 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
     {z.verification_status !== 'VERIFIED' && <p className="atc-overflow-warning">Shabbos times await verification.</p>}
     <div className="nw-sheet">
       <div className="nw-head"><div><small>{c.kicker}</small><h1>{c.masthead}</h1></div>
-        <div>{c.dates}</div><div className="nw-key"><small>{c.lecht}</small><Times value={z.candle_lighting}/></div>
+        <div>{c.dates}</div><div className="nw-key"><small dir="rtl" lang="he">{c.lecht}</small><Times value={z.candle_lighting}/></div>
       </div>
       {pictures('top')}<div className="nw-frame nw-schedule"><Schedule c={c} z={z}/></div>
       <div className="nw-columns">

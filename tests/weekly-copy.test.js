@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readCopy, withCopy, isLayout, expand } from '../src/pages/weeklyCopy.js'
+import { needsHebrewLayout, zmanimLabels, readCopy, withCopy, isLayout, expand } from '../src/pages/weeklyCopy.js'
 
 test('weekly text round-trips through the versioned draft and frozen entries', () => {
   const entry = { category: 'Publication Info', title: 'Notice', body: 'Text' }
@@ -26,4 +26,27 @@ test('private photo placements round-trip without persisting image bytes or remo
   const rows = withCopy([], { photos: [photo, { ...photo, id: 'https://example.com' }, { ...photo, place: 'invalid' }] })
   assert.deepEqual(readCopy(rows).photos, [photo])
   assert.deepEqual(readCopy(withCopy([], { photos: [] })).photos, [])
+})
+
+test('Hebrew zmanim survive saving, reloading and a second edit', () => {
+  const week='2027-01-01'
+  const initial=readCopy([],week)
+  for (const key of Object.keys(zmanimLabels)) assert.match(initial[key], /[א-ת]/)
+  const row=withCopy([],initial)[0]
+  row.notes=JSON.stringify({ lecht:'Lecht Benchin', mincha:'Mincha', sunset:'שקיעת החמה', deadline:'Wednesday' })
+  assert.equal(needsHebrewLayout([row]),true)
+  const copy=readCopy([row],week)
+  assert.equal(copy.lecht,'הדלקת נרות')
+  assert.equal(copy.mincha,'מנחה')
+  assert.equal(copy.sunset,'שקיעת החמה')
+  assert.equal(copy.deadline,'Wednesday')
+  assert.equal(readCopy([row],week,true).lecht,'Lecht Benchin')
+  const saved=JSON.parse(JSON.stringify(withCopy([row],{...copy, morningPrayer:'תפילת שחרית'})))
+  assert.equal(needsHebrewLayout(saved),false)
+  const again=readCopy(saved,week)
+  assert.equal(again.morningPrayer,'תפילת שחרית')
+  assert.equal(again.lecht,'הדלקת נרות')
+  const updated=withCopy(saved,{...again,deadline:'Thursday'})
+  assert.equal(readCopy(updated,week).morningPrayer,'תפילת שחרית')
+  assert.equal(readCopy(updated,week,true).lecht,'הדלקת נרות')
 })

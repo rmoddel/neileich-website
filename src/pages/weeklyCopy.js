@@ -1,3 +1,11 @@
+export const zmanimLabels = {
+  schedule: 'זמני שבת', legend: 'בית המדרש למטה', lecht: 'הדלקת נרות',
+  friday: 'ערב שבת', morning: 'ליל שבת ושבת בבוקר', afternoon: 'שבת אחר הצהריים ומוצאי שבת',
+  mincha: 'מנחה', combined: 'מנחה ומעריב', sunset: 'שקיעה', maariv: 'מעריב',
+  morningPrayer: 'שחרית', shema: 'סוף זמן ק״ש', mga: 'מג״א', gra: 'גר״א',
+  motzai: 'מעריב', ends: 'הבדלה'
+}
+
 // One versioned Publication Info row travels with the existing draft and approval
 // snapshot. Its template fields stay in notes, never in printable announcement text.
 const marker = 'ATC weekly layout / v1'
@@ -43,19 +51,17 @@ export function defaults(week) {
     paperAds: 'Weekly Paper Ads',
     subscribeEmail: 'To subscribe, email lc-families+subscribe@neileich.org & confirm.',
     paperContact: 'To advertise, text {phone}',
-    schedule: 'Shabbos Zmanim',
-    legend: "Downstairs B''M",
-    lecht: 'Lecht Benchin',
-    friday: 'Erev Shabbos',
-    morning: 'Friday Night & Shabbos AM',
-    afternoon: 'Shabbos PM & Motzai Shabbos',
-    mincha: 'Mincha', combined: 'Mincha / Maariv', sunset: 'Shkiah', maariv: 'Maariv',
-    morningPrayer: 'Shacharis', shema: 'Shema', mga: 'M’A', gra: 'Gra',
-    motzai: 'Maariv', ends: 'Havdalah'
+    ...zmanimLabels
   }
 }
 
-export function readCopy(entries, week) {
+export function needsHebrewLayout(entries) {
+  const row = entries.find(isLayout)
+  if (!row) return true
+  try { return JSON.parse(row.notes)?.zmanimVersion !== 2 } catch { return false }
+}
+
+export function readCopy(entries, week, frozen = false) {
   const row = entries.find(isLayout)
   const copy = defaults(week)
   if (!row) return copy
@@ -67,7 +73,11 @@ export function readCopy(entries, week) {
       if (Array.isArray(saved.photos)) copy.photos = saved.photos.filter(validPhoto)
       continue
     }
-    if (typeof saved[key] === 'string') copy[key] = saved[key]
+    if (typeof saved[key] !== 'string') continue
+    // Migrate older English labels once. Keep custom Hebrew and intentional blanks.
+    if (!frozen && saved.zmanimVersion !== 2 && Object.hasOwn(zmanimLabels,key)
+      && saved[key].trim() && (!/[א-ת]/.test(saved[key]) || key === 'lecht')) continue
+    copy[key] = saved[key]
   }
   return copy
 }
@@ -77,7 +87,7 @@ export function withCopy(entries, copy) {
     category: 'Publication Info', title: marker, body: 'Weekly edition settings',
     sort_order: 99999, review_status: 'READY'
   }
-  return [...entries.filter(e => !isLayout(e)), { ...record, notes: JSON.stringify(copy) }]
+  return [...entries.filter(e => !isLayout(e)), { ...record, notes: JSON.stringify({ ...copy, zmanimVersion: 2 }) }]
 }
 
 export function expand(text, copy) {

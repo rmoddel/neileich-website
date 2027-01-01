@@ -18,8 +18,6 @@ export function correctedCopy(copy) {
   out.entry = copy.entry.replace(/^Text,\s+or leave/i,'Text or leave').replace(/drop it off by (#\d+)\s+by /i,'drop it off at $1 by ')
   out.disclaimer = copy.disclaimer.replace(/^Final selection is the editors['’] discretion\.?$/i,'Final selection is at the editors’ discretion.')
   if (/^The Neileich Weekly$/i.test(copy.masthead) && /^Neileich Weekly$/i.test(copy.paper)) out.paper=copy.masthead
-  if (copy.sunset==='Shekiah') out.sunset='Shkiah'
-  if (copy.motzai==='Motzai Maariv') out.motzai='Maariv'
   return out
 }
 
