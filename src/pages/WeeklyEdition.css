@@ -144,3 +144,9 @@
 .nw-schedule .nw-rows b > span u { font-family:inherit; }
 .nw-schedule .nw-bar small { margin:0; font-size:10pt; }
 .nw-key small[lang=he] { font-size:10pt; }
+
+.nw-head .nw-dates { flex:0 0 auto; text-align:center; font:bold 11pt/1.25 Georgia,serif; max-width:42%; }
+.nw-dates [lang=he] { font:700 12pt/1.3 'Noto Sans Hebrew',Arial,sans-serif; margin-bottom:2px; }
+.nw-back .nw-dates { text-align:right; }
+.nw-back .nw-dates [lang=he] { font-size:10pt; }
+.nw-back .nw-dates small { margin:0; }

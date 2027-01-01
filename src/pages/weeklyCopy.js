@@ -21,6 +21,7 @@ export function defaults(week) {
     kicker: 'Weekly contest · Enter below',
     masthead: 'Name & Logo Contest',
     dates: Number.isNaN(+friday) ? week : 'Fri, ' + date(0) + ' · Shabbos, ' + date(1),
+    hebrewDate: '',
     paper: 'Neileich Weekly',
     contest: 'Weekly Contest',
     invitation: 'What should we call our paper? Send a name, a logo or both. You can also describe your logo idea in a voice note.',

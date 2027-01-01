@@ -1,3 +1,4 @@
+import { weeklyDates } from './weeklyDates.js'
 import { adColumns, markRooms, publicationText } from './weeklyPrint.js'
 import { useLayoutEffect, useRef } from 'react'
 import { groupEntries } from './weeklyData.js'
@@ -9,7 +10,7 @@ export function WeeklyFields({ copy, change, disabled, save, pending }) {
     disclaimer: 'Disclaimer', deadline: 'Shared deadline', phone: 'Weekly phone', masthead: 'Masthead', kicker: 'Masthead note' }
   const field = key => {
     const value = copy[key]
-    const label = zmanimLabels[key] || contest[key] || key.replace(/[A-Z]/g, c => ' ' + c).replace(/^./, c => c.toUpperCase())
+    const label = key === 'hebrewDate' ? 'Hebrew date override (blank for automatic)' : zmanimLabels[key] || contest[key] || key.replace(/[A-Z]/g, c => ' ' + c).replace(/^./, c => c.toUpperCase())
     return <label key={key}>{label}
       <textarea dir="auto" aria-label={label} rows={Math.min(12, Math.max(2, value.split('\n').length, Math.ceil(value.length / 36)))}
         disabled={disabled} value={value} onChange={event => change(key, event.target.value)} />
@@ -116,6 +117,7 @@ function balanceAds(page) {
 export default function WeeklyEdition({ issue, entries, selected, onSelect, onOverflow }) {
   const root = useRef(null)
   const c = readCopy(entries, issue.week, issue.issue?.status === 'APPROVED' || !!issue.publishedMeta)
+  const { english, hebrew } = weeklyDates(issue.week,c)
   const z = markRooms(issue.shabbos || {},issue.week)
   const groups = groupEntries(entries)
   const pictures = (place, index = 0) => c.photos.map((p,i) => {
@@ -167,7 +169,10 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
     {z.verification_status !== 'VERIFIED' && <p className="atc-overflow-warning">Shabbos times await verification.</p>}
     <div className="nw-sheet">
       <div className="nw-head"><div><small>{c.kicker}</small><h1>{c.masthead}</h1></div>
-        <div>{c.dates}</div><div className="nw-key"><small dir="rtl" lang="he">{c.lecht}</small><Times value={z.candle_lighting}/></div>
+        <div className="nw-dates">
+          {hebrew && <div lang="he" dir="rtl">{hebrew}</div>}
+          {english && <div dir="ltr">{english}</div>}
+        </div><div className="nw-key"><small dir="rtl" lang="he">{c.lecht}</small><Times value={z.candle_lighting}/></div>
       </div>
       {pictures('top')}<div className="nw-frame nw-schedule"><Schedule c={c} z={z}/></div>
       <div className="nw-columns">
@@ -184,7 +189,10 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
       </div>
     </div>
     <div className="nw-sheet nw-back">
-      <div className="nw-head">{c.paper}<small>{c.dates} · 02</small></div>
+      <div className="nw-head">{c.paper}<div className="nw-dates">
+        {hebrew && <div lang="he" dir="rtl">{hebrew}</div>}
+        <small dir="ltr">{english && english+' · '}02</small>
+      </div></div>
       <div className="nw-frame nw-classifieds">
       <div className="nw-bar">{c.classified}<span>{expand(c.rate,c)}</span></div>
       <p className="nw-instructions"><Emphasis text={expand(c.instructions,c)}/></p>
