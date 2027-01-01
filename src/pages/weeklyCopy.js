@@ -22,6 +22,7 @@ export function defaults(week) {
     masthead: 'Name & Logo Contest',
     dates: Number.isNaN(+friday) ? week : 'Fri, ' + date(0) + ' · Shabbos, ' + date(1),
     hebrewDate: '',
+    mevarchimTitle: '', roshChodesh: '', molad: '',
     paper: 'Neileich Weekly',
     contest: 'Weekly Contest',
     invitation: 'What should we call our paper? Send a name, a logo or both. You can also describe your logo idea in a voice note.',
@@ -69,6 +70,8 @@ export function readCopy(entries, week, frozen = false) {
   let saved
   try { saved = JSON.parse(row.notes) } catch { return copy }
   if (!saved || typeof saved !== 'object') return copy
+  // Show the preview on older approved issues without altering their printout.
+  if (frozen && !Object.hasOwn(saved,'mevarchimTitle')) delete copy.mevarchimTitle
   for (const key of Object.keys(copy)) {
     if (key === 'photos') {
       if (Array.isArray(saved.photos)) copy.photos = saved.photos.filter(validPhoto)
