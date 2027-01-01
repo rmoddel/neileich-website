@@ -193,3 +193,10 @@
 .nw-corner .nw-card .nw-price { line-height:1.25; }
 .nw-corner .nw-card .nw-sponsor { margin:5px 0 0; padding:4px 0 0; }
 .nw-corner .nw-card .nw-sponsor b { font-size:1.1em; }
+
+.nw-sheet .nw-columns p.nw-mazel-greeting {
+  font:italic 1.07em/1.24 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  text-align:center;
+  text-wrap:balance;
+  font-kerning:normal;
+}

@@ -219,7 +219,7 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
           {c.disclaimer && <p><small><i>{c.disclaimer}</i></small></p>}{pictures('contest')}
           </div>
           {pictures('blockContest')}
-          <div className="nw-frame"><h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}</div>
+          <div className="nw-frame"><h2>{c.mazel}</h2><p className="nw-mazel-greeting">{c.greeting}</p>{render('mazel')}</div>
           {pictures('blockMazel')}
           {Boolean(hasListings) && <div className="nw-frame nw-group nw-listings">
             <h2>{c.free}</h2>
