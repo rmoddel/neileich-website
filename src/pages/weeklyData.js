@@ -23,3 +23,26 @@ export function groupEntries(entries) {
   for (const entry of visible) result[weeklySection(entry)].push(entry)
   return result
 }
+
+// Subsections share the parent's photo sequence and retain the editor's sort
+// order inside each card. Keep the original row references for click-to-edit.
+export function listingCards(rows) {
+  const cards = { lostFound: [], events: [], gemachim: [], notices: [] }
+  for (const row of rows) {
+    const category = displayCategory(row.category)
+    if (/^(lost|found|lost (?:&|and) found)$/i.test(category)) cards.lostFound.push(row)
+    else if (/^(?:events?|shiurim)\b/i.test(category)) cards.events.push(row)
+    else if (/^g[e]?ma(?:ch|chim)s?$/i.test(category) || /^(?:gemach|gmach|gemachim)\b/i.test((row.title || row.body || '').trim())) cards.gemachim.push(row)
+    else cards.notices.push(row)
+  }
+  return Object.entries(cards).filter(([,items])=>items.length)
+}
+
+export function cornerCards(rows) {
+  const updates=[], libraries=[]
+  for (const row of rows) {
+    if (/^librar/i.test(row.category) || /\blibrar(?:y|ies)\b/i.test(row.title || '')) libraries.push(row)
+    else updates.push(row)
+  }
+  return { updates, libraries }
+}

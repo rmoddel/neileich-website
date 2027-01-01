@@ -2,7 +2,7 @@ import { mevarchim } from './mevarchim.js'
 import { weeklyDates } from './weeklyDates.js'
 import { adColumns, markRooms, publicationText } from './weeklyPrint.js'
 import { useLayoutEffect, useRef } from 'react'
-import { groupEntries } from './weeklyData.js'
+import { groupEntries, listingCards, cornerCards } from './weeklyData.js'
 import { expand, photoSource, photoBlocks, readCopy, zmanimLabels } from './weeklyCopy.js'
 import './WeeklyEdition.css'
 
@@ -85,24 +85,34 @@ function Prices({ text }) {
   })
 }
 
-function Corner({ c, children, pictures }) {
+function Corner({ c, pictures, rows, renderRows }) {
+  const {updates,libraries}=cornerCards(rows)
   return <div className="nw-stack nw-side">
     {pictures('blockRightTop')}
-    <div className="nw-frame nw-corner">
-    <h3>{c.corner}</h3>
-    {children}
-    <b>{c.appeal}</b><p>{c.sponsorship}</p>
-    <h5>{c.shabbosPrograms}</h5><Prices text={c.chaburos}/>
-    <h5>{c.weeklyPrograms}</h5><Prices text={c.programs}/>
-    {(c.sponsor || c.sponsorPhone) && <div className="nw-sponsor">{c.sponsor}<b>{c.sponsorPhone}</b></div>}
-    </div>
-    {pictures('blockCorner')}
-    <div className="nw-frame nw-libraries">
-    {pictures('libraries')}<h2>{c.libraries}</h2>
-    {c.libraryDetails.split(/\n\s*\n/).map((block,i) => {
-      const [name,...details] = block.split('\n')
-      return <p key={i}><b>{name}</b>{details.length > 0 && '\n' + details.join('\n')}</p>
-    })}
+    <div className="nw-frame nw-corner nw-group">
+      <h3>{c.corner}</h3>
+      {pictures('corner')}
+      {updates.length>0 && <div className="nw-card">
+        <h4>{c.cornerUpdates}</h4>
+        {renderRows('corner',updates)}
+      </div>}
+      <div className="nw-card nw-programs">
+        <h4>{c.appeal}</h4>
+        <p>{c.sponsorship}</p>
+        <h5>{c.shabbosPrograms}</h5><Prices text={c.chaburos}/>
+        <h5>{c.weeklyPrograms}</h5><Prices text={c.programs}/>
+        {(c.sponsor || c.sponsorPhone) && <div className="nw-sponsor">{c.sponsor}<b>{c.sponsorPhone}</b></div>}
+      </div>
+      {pictures('blockCorner')}
+      <div className="nw-card nw-libraries">
+        <h4>{c.libraries}</h4>
+        {pictures('libraries')}
+        {renderRows('corner',libraries,updates.length)}
+        {c.libraryDetails.split(/\n\s*\n/).filter(Boolean).map((block,i) => {
+          const [name,...details] = block.split('\n')
+          return <p key={i}><b>{name}</b>{details.length > 0 && '\n' + details.join('\n')}</p>
+        })}
+      </div>
     </div>
     {pictures('blockLibraries')}
   </div>
@@ -149,17 +159,19 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
       {p.caption && <figcaption>{p.caption}</figcaption>}
     </figure>
   })
-  const render = group => [pictures(group), ...groups[group].map((e,i) => {
-    const label = group==='free' ? (/^events?/i.test(e.category) ? 'Events' : /^(found|lost|gemach|lost & found)$/i.test(e.category) ? e.category : '') : ''
+  const renderRows = (group,rows,offset=0) => rows.map((e,i) => {
     const {title,body,date,contact}=publicationText(e,group)
     return [<p key={e.id || i} dir="auto" className={selected === e ? 'nw-picked' : ''}
       {...(onSelect ? { role: 'button', tabIndex: 0, onClick: () => onSelect(e),
         onKeyDown: ev => { if (['Enter',' '].includes(ev.key)) { ev.preventDefault(); onSelect(e) } } } : {})}>
-      {label && <small className="nw-tag">{label}</small>}
+      {group==='free' && /^(lost|found)$/i.test(e.category) && !/^(lost|found)\b/i.test(title || body) && <b>{e.category} · </b>}
       {title && <b className="nw-lead">{title}</b>}{title && body && !/^[!.,?]/.test(body) && ' '}{body}
       {[date,e.price,contact].filter(Boolean).map((v,j) => <span className="nw-detail" key={j}>{' · '}<b>{v}</b></span>)}
-    </p>, pictures(group,i+1)]
-  })]
+    </p>, pictures(group,offset+i+1)]
+  })
+  const render = group => [pictures(group), ...renderRows(group,groups[group])]
+  const listings = listingCards(groups.free)
+  const hasListings = listings.length || c.photos.some(p=>p.place==='free')
   useLayoutEffect(() => {
     const node = root.current
     let active = true
@@ -209,10 +221,17 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
           {pictures('blockContest')}
           <div className="nw-frame"><h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}</div>
           {pictures('blockMazel')}
-          <div className="nw-frame"><h2>{c.free}</h2>{render('free')}</div>
+          {Boolean(hasListings) && <div className="nw-frame nw-group nw-listings">
+            <h2>{c.free}</h2>
+            {pictures('free')}
+            {listings.map(([key,items],index) => <div className="nw-card" key={key}>
+              <h4>{c[key]}</h4>
+              {renderRows('free',items,listings.slice(0,index).reduce((sum,[,rows])=>sum+rows.length,0))}
+            </div>)}
+          </div>}
           {pictures('blockFree')}
         </div>
-        <Corner c={c} pictures={pictures}>{render('corner')}</Corner>
+        <Corner c={c} pictures={pictures} rows={groups.corner} renderRows={renderRows}/>
       </div>
       {pictures('blockFrontEnd')}
     </div>

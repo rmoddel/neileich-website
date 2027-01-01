@@ -169,3 +169,27 @@
 }
 .nw-mevarchim > div:first-child { font-weight:700; }
 @media print { .nw .nw-screen-only { display:none!important; } }
+
+/* One beveled parent. Thin, flat cards keep the section hierarchy clear on paper. */
+.nw .nw-columns .nw-stack > .nw-frame.nw-group {
+  justify-content:flex-start; gap:6px; padding:6px;
+}
+.nw-group > h3,.nw-group > h2 { margin:0; }
+.nw .nw-frame.nw-listings > h2 { border:0; margin:0; padding:0 3px; }
+.nw-card {
+  border:.7pt solid #555; border-radius:5px; padding:5px 7px;
+  min-width:0; break-inside:avoid; flex:1 0 auto;
+}
+.nw-card > h4 {
+  margin:0 0 4px; padding:0 0 3px; border-bottom:.6pt solid #888;
+  font:bold 11pt/1.15 Georgia,serif; color:#111;
+}
+.nw-card > h4:empty,.nw-group > .nw-card:not(:has(> :not(:empty))) { display:none; }
+.nw-listings .nw-card > h4 { font:800 9pt/1.2 Arial,sans-serif; letter-spacing:.5pt; text-transform:uppercase; }
+.nw-card > p { margin:0; }
+.nw-card > p + p { margin-top:5px; }
+.nw-listings .nw-card > p + p { border-top:.6pt dotted #888; padding-top:5px; }
+.nw-corner .nw-card h5 { margin:6px 0 2px; }
+.nw-corner .nw-card .nw-price { line-height:1.25; }
+.nw-corner .nw-card .nw-sponsor { margin:5px 0 0; padding:4px 0 0; }
+.nw-corner .nw-card .nw-sponsor b { font-size:1.1em; }
