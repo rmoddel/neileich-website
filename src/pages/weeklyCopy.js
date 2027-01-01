@@ -95,10 +95,26 @@ export function expand(text, copy) {
   return text.replace(/\{(phone|deadline)\}/g, (_, key) => copy[key])
 }
 
+export const photoBlocks = {
+  blockHeader: 'Front · Below masthead',
+  blockSchedule: 'Front · Below zmanim',
+  blockLeftTop: 'Left · Above contest',
+  blockContest: 'Left · Below contest',
+  blockMazel: 'Left · Below Mazel Tovs',
+  blockFree: 'Left · Below free listings',
+  blockRightTop: 'Right · Above Neileich Corner',
+  blockCorner: 'Right · Between Corner and libraries',
+  blockLibraries: 'Right · Below libraries',
+  blockFrontEnd: 'Front · Across bottom',
+  blockBack: 'Back · Above classifieds',
+  blockFooter: 'Back · Between classifieds and footer',
+}
+
 export const positions = {
+  ...photoBlocks,
   top: 'Below masthead', contest: 'After contest', mazel: 'Mazel Tovs',
   free: 'Free listings', corner: 'Neileich Corner', libraries: 'Above libraries',
-  back: 'Above classifieds', ads: 'Inside classifieds', bottom: 'Above footer',
+  back: 'Classifieds · Before ads', ads: 'Inside classifieds', bottom: 'Classifieds · After ads',
 }
 
 function validPhoto(p) {

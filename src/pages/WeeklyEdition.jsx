@@ -2,7 +2,7 @@ import { weeklyDates } from './weeklyDates.js'
 import { adColumns, markRooms, publicationText } from './weeklyPrint.js'
 import { useLayoutEffect, useRef } from 'react'
 import { groupEntries } from './weeklyData.js'
-import { expand, photoSource, readCopy, zmanimLabels } from './weeklyCopy.js'
+import { expand, photoSource, photoBlocks, readCopy, zmanimLabels } from './weeklyCopy.js'
 import './WeeklyEdition.css'
 
 export function WeeklyFields({ copy, change, disabled, save, pending }) {
@@ -69,8 +69,9 @@ function Prices({ text }) {
   })
 }
 
-function Corner({ c, children, libraryPhotos }) {
+function Corner({ c, children, pictures }) {
   return <div className="nw-stack nw-side">
+    {pictures('blockRightTop')}
     <div className="nw-frame nw-corner">
     <h3>{c.corner}</h3>
     {children}
@@ -79,13 +80,15 @@ function Corner({ c, children, libraryPhotos }) {
     <h5>{c.weeklyPrograms}</h5><Prices text={c.programs}/>
     {(c.sponsor || c.sponsorPhone) && <div className="nw-sponsor">{c.sponsor}<b>{c.sponsorPhone}</b></div>}
     </div>
+    {pictures('blockCorner')}
     <div className="nw-frame nw-libraries">
-    {libraryPhotos}<h2>{c.libraries}</h2>
+    {pictures('libraries')}<h2>{c.libraries}</h2>
     {c.libraryDetails.split(/\n\s*\n/).map((block,i) => {
       const [name,...details] = block.split('\n')
       return <p key={i}><b>{name}</b>{details.length > 0 && '\n' + details.join('\n')}</p>
     })}
     </div>
+    {pictures('blockLibraries')}
   </div>
 }
 
@@ -122,7 +125,8 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
   const groups = groupEntries(entries)
   const pictures = (place, index = 0) => c.photos.map((p,i) => {
     if (p.place !== place || Math.min(p.after, groups[place]?.length || 0) !== index) return null
-    return <figure key={'photo-' + i} style={{ width: p.width + '%', marginLeft: p.align === 'left' ? 0 : 'auto', marginRight: p.align === 'right' ? 0 : 'auto' }}>
+    const block=Object.hasOwn(photoBlocks,place)
+    return <figure key={'photo-' + i} className={block ? 'nw-frame nw-photo-block' : undefined} style={{ width: block ? 'calc(' + p.width + '% - 3px)' : p.width + '%', marginLeft: p.align === 'left' ? 0 : 'auto', marginRight: p.align === 'right' ? 0 : 'auto' }}>
       <img src={photoSource(p.id)} alt={p.alt}/>
       {p.caption && <figcaption>{p.caption}</figcaption>}
     </figure>
@@ -174,31 +178,39 @@ export default function WeeklyEdition({ issue, entries, selected, onSelect, onOv
           {english && <div dir="ltr">{english}</div>}
         </div><div className="nw-key"><small dir="rtl" lang="he">{c.lecht}</small><Times value={z.candle_lighting}/></div>
       </div>
-      {pictures('top')}<div className="nw-frame nw-schedule"><Schedule c={c} z={z}/></div>
+      {pictures('top')}{pictures('blockHeader')}<div className="nw-frame nw-schedule"><Schedule c={c} z={z}/></div>
+      {pictures('blockSchedule')}
       <div className="nw-columns">
         <div className="nw-stack">
+          {pictures('blockLeftTop')}
           <div className="nw-frame">
           <h2>{c.contest}</h2><p>{c.invitation}</p>
           {c.entry && <p className="nw-entry"><Emphasis text={expand(c.entry,c)}/></p>}
           {c.disclaimer && <p><small><i>{c.disclaimer}</i></small></p>}{pictures('contest')}
           </div>
+          {pictures('blockContest')}
           <div className="nw-frame"><h2>{c.mazel}</h2><p>{c.greeting}</p>{render('mazel')}</div>
+          {pictures('blockMazel')}
           <div className="nw-frame"><h2>{c.free}</h2>{render('free')}</div>
+          {pictures('blockFree')}
         </div>
-        <Corner c={c} libraryPhotos={pictures('libraries')}>{render('corner')}</Corner>
+        <Corner c={c} pictures={pictures}>{render('corner')}</Corner>
       </div>
+      {pictures('blockFrontEnd')}
     </div>
     <div className="nw-sheet nw-back">
       <div className="nw-head">{c.paper}<div className="nw-dates">
         {hebrew && <div lang="he" dir="rtl">{hebrew}</div>}
         <small dir="ltr">{english && english+' · '}02</small>
       </div></div>
+      {pictures('blockBack')}
       <div className="nw-frame nw-classifieds">
       <div className="nw-bar">{c.classified}<span>{expand(c.rate,c)}</span></div>
       <p className="nw-instructions"><Emphasis text={expand(c.instructions,c)}/></p>
       {pictures('back')}<div className="nw-ads">{render('ads')}</div>
       {pictures('bottom')}
       </div>
+      {pictures('blockFooter')}
       <div className="nw-frame nw-foot">{render('info')}
         {[[c.textAds,c.subscribeText,c.textContact],[c.paperAds,c.subscribeEmail,c.paperContact]].map((row,i) =>
           <div key={i}>{row.map((text,j) => <span key={j}><Emphasis text={expand(text,c)}/></span>)}</div>)}

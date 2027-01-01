@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { needsHebrewLayout, zmanimLabels, readCopy, withCopy, isLayout, expand } from '../src/pages/weeklyCopy.js'
+import { photoBlocks, positions, needsHebrewLayout, zmanimLabels, readCopy, withCopy, isLayout, expand } from '../src/pages/weeklyCopy.js'
 
 test('weekly text round-trips through the versioned draft and frozen entries', () => {
   const entry = { category: 'Publication Info', title: 'Notice', body: 'Text' }
@@ -49,4 +49,14 @@ test('Hebrew zmanim survive saving, reloading and a second edit', () => {
   const updated=withCopy(saved,{...again,deadline:'Thursday'})
   assert.equal(readCopy(updated,week).morningPrayer,'תפילת שחרית')
   assert.equal(readCopy(updated,week,true).lecht,'הדלקת נרות')
+})
+
+test('inline and framed photo positions survive draft and snapshot round trips',()=>{
+  const photos=Object.keys(positions).map(place=>({
+    id:'12345678-1234-1234-1234-123456789abc', place, after:0,
+    caption:'',alt:'Photo',align:'center',width:Object.hasOwn(photoBlocks,place) ? 100 : 60
+  }))
+  const saved=JSON.parse(JSON.stringify(withCopy([],{photos})))
+  assert.deepEqual(readCopy(saved,'2027-01-01').photos,photos)
+  assert.deepEqual(readCopy(saved,'2027-01-01',true).photos,photos)
 })

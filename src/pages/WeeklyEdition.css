@@ -150,3 +150,13 @@
 .nw-back .nw-dates { text-align:right; }
 .nw-back .nw-dates [lang=he] { font-size:10pt; }
 .nw-back .nw-dates small { margin:0; }
+
+/* Standalone figures keep their natural height and reserve the bevel edge. */
+.nw .nw-sheet figure.nw-photo-block {
+  box-sizing:border-box; flex:0 0 auto; margin-block:0 3px; padding:7px;
+  display:block; break-inside:avoid;
+}
+.nw .nw-sheet > figure.nw-photo-block { margin-bottom:12px; }
+.nw .nw-columns + figure.nw-photo-block { margin-top:9px; }
+.nw .nw-photo-block img { border-radius:3px; }
+.nw .nw-photo-block figcaption { padding:4px 2px 0; border-top:1px solid #999; }
